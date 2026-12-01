@@ -13,7 +13,7 @@ This repository is the official code implementation of SuperPro. SuperPro revisi
 Results on S3DIS, ScanNetV2, and SemanticKITTI (mIoU, %).
 
 | Dataset           | Sparse annotations | Backbone  | SuperPro mIoU (%) | Log                                                       |
-| :---------------- | :----------------: | :-------: | :---------------: | :-------------------------------------------------------: |
+| :----------------: | :----------------: | :-------: | :---------------: | :-------------------------------------------------------: |
 | S3DIS Area 5      | 0.1%               | PointNeXt | 68.94             | [Run log](logs/superpro-s3dis-01.log)                     |
 | S3DIS Area 5      | 0.01%              | PointNeXt | 64.28             | [Run log](logs/superpro-s3dis-001.log)                    |
 | ScanNetV2 val     | 20 points (OTOC)   | PointNeXt | 64.83             | [Run log](logs/superpro-scannet-20pts-otoc-pointnext.log) |
