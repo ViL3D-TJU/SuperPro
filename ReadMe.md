@@ -37,7 +37,7 @@ unzip s3dis.zip
 
 ### Training
 
-For example, train SuperPro on the dataset with 0.01% annotations.
+For example, train SuperPro on the S3DIS dataset with 0.01% annotations.
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python examples/segmentation/main.py --cfg cfgs/s3dis/pointnext-l-uni-001.yaml
