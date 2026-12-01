@@ -1,0 +1,1469 @@
+[07/15 15:56:47] S3DIS INFO: dist_url: tcp://localhost:8888
+dist_backend: nccl
+multiprocessing_distributed: False
+ngpus_per_node: 1
+world_size: 1
+launcher: mp
+local_rank: 0
+use_gpu: True
+seed: 8838
+epoch: 0
+epochs: 100
+ignore_index: -100
+val_fn: validate
+deterministic: False
+sync_bn: False
+criterion_args:
+  NAME: CrossEntropy
+  label_smoothing: 0.2
+use_mask: False
+grad_norm_clip: 10
+layer_decay: 0
+step_per_update: 1
+start_epoch: 1
+sched_on_epoch: True
+wandb:
+  use_wandb: False
+  project: PointNeXt-S3DIS
+  tags: ['s3dis', 'train', 'pointnext-l-uni-01', 'ngpus1']
+  name: s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN
+use_amp: False
+use_voting: False
+val_freq: 1
+resume: False
+test: False
+finetune: False
+mode: train
+logname: None
+load_path: None
+print_freq: 50
+save_freq: -1
+root_dir: log/s3dis
+pretrained_path: None
+datatransforms:
+  train: ['ChromaticAutoContrast', 'PointsToTensor', 'PointCloudScaling', 'PointCloudXYZAlign', 'PointCloudRotation', 'PointCloudJitter', 'ChromaticDropGPU', 'ChromaticNormalize']
+  val: ['PointsToTensor', 'PointCloudXYZAlign', 'ChromaticNormalize']
+  vote: ['ChromaticDropGPU']
+  kwargs:
+    color_drop: 0.2
+    gravity_dim: 2
+    scale: [0.9, 1.1]
+    angle: [0, 0, 1]
+    jitter_sigma: 0.005
+    jitter_clip: 0.02
+feature_keys: x,heights
+dataset:
+  common:
+    NAME: S3DIS
+    data_root: /root/autodl-tmp/S3DIS_dataset
+    test_area: 5
+    voxel_size: 0.04
+    data_raw: sparse_0001
+    rate: 3
+  train:
+    split: train
+    voxel_max: 24000
+    loop: 30
+    presample: False
+  val:
+    split: val
+    voxel_max: None
+    presample: True
+  test:
+    split: test
+    voxel_max: None
+    presample: False
+num_classes: 13
+batch_size: 8
+val_batch_size: 1
+dataloader:
+  num_workers: 6
+cls_weighed_loss: False
+optimizer:
+  NAME: adamw
+  weight_decay: 0.0001
+sched: cosine
+warmup_epochs: 0
+min_lr: 1e-05
+lr: 0.01
+log_dir: log/s3dis/s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN
+model:
+  NAME: BaseSeg
+  encoder_args:
+    NAME: PointNextEncoder
+    blocks: [1, 3, 5, 3, 3]
+    strides: [1, 4, 4, 4, 4]
+    sa_layers: 1
+    sa_use_res: False
+    width: 32
+    in_channels: 4
+    expansion: 4
+    radius: 0.1
+    nsample: 32
+    aggr_args:
+      feature_type: dp_fj
+      reduction: max
+    group_args:
+      NAME: ballquery
+      normalize_dp: True
+    conv_args:
+      order: conv-norm-act
+    act_args:
+      act: relu
+    norm_args:
+      norm: bn
+  decoder_args:
+    NAME: PointNextDecoder
+  cls_args:
+    NAME: SegHead
+    num_classes: 13
+    in_channels: None
+    norm_args:
+      norm: bn
+rank: 0
+distributed: False
+mp: False
+task_name: s3dis
+cfg_basename: pointnext-l-uni-01
+opts: 
+is_training: True
+run_name: s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN
+run_dir: log/s3dis/s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN
+exp_dir: log/s3dis/s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN
+ckpt_dir: log/s3dis/s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN/checkpoint
+log_path: log/s3dis/s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN/s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN.log
+cfg_path: log/s3dis/s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN/cfg.yaml
+[07/15 15:56:47] S3DIS INFO: radius: [[0.1], [0.1, 0.2, 0.2], [0.2, 0.4, 0.4, 0.4, 0.4], [0.4, 0.8, 0.8], [0.8, 1.6, 1.6]],
+ nsample: [[32], [32, 32, 32], [32, 32, 32, 32, 32], [32, 32, 32], [32, 32, 32]]
+[07/15 15:56:47] S3DIS INFO: NAME: ballquery
+normalize_dp: True
+radius: 0.1
+nsample: 32
+[07/15 15:56:47] S3DIS INFO: NAME: ballquery
+normalize_dp: True
+radius: 0.2
+nsample: 32
+[07/15 15:56:47] S3DIS INFO: NAME: ballquery
+normalize_dp: True
+radius: 0.2
+nsample: 32
+[07/15 15:56:47] S3DIS INFO: NAME: ballquery
+normalize_dp: True
+radius: 0.2
+nsample: 32
+[07/15 15:56:47] S3DIS INFO: NAME: ballquery
+normalize_dp: True
+radius: 0.4
+nsample: 32
+[07/15 15:56:47] S3DIS INFO: NAME: ballquery
+normalize_dp: True
+radius: 0.4
+nsample: 32
+[07/15 15:56:47] S3DIS INFO: NAME: ballquery
+normalize_dp: True
+radius: 0.4
+nsample: 32
+[07/15 15:56:47] S3DIS INFO: NAME: ballquery
+normalize_dp: True
+radius: 0.4
+nsample: 32
+[07/15 15:56:47] S3DIS INFO: NAME: ballquery
+normalize_dp: True
+radius: 0.4
+nsample: 32
+[07/15 15:56:47] S3DIS INFO: NAME: ballquery
+normalize_dp: True
+radius: 0.8
+nsample: 32
+[07/15 15:56:47] S3DIS INFO: NAME: ballquery
+normalize_dp: True
+radius: 0.8
+nsample: 32
+[07/15 15:56:47] S3DIS INFO: NAME: ballquery
+normalize_dp: True
+radius: 0.8
+nsample: 32
+[07/15 15:56:47] S3DIS INFO: NAME: ballquery
+normalize_dp: True
+radius: 1.6
+nsample: 32
+[07/15 15:56:47] S3DIS INFO: NAME: ballquery
+normalize_dp: True
+radius: 1.6
+nsample: 32
+[07/15 15:56:47] S3DIS INFO: PropagationModule initialized with k=256, k1=32, init_mu=0.1,radius_1=0.4,radius_2=0.2
+[07/15 15:56:48] S3DIS INFO: BaseSeg(
+  (encoder): PointNextEncoder(
+    (abs_pos_encoder): Sequential(
+      (0): Sequential(
+        (0): Conv1d(3, 16, kernel_size=(1,), stride=(1,), bias=False)
+        (1): BatchNorm1d(16, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (2): ReLU(inplace=True)
+      )
+      (1): Sequential(
+        (0): Conv1d(16, 4, kernel_size=(1,), stride=(1,), bias=False)
+        (1): BatchNorm1d(4, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      )
+    )
+    (encoder): Sequential(
+      (0): Sequential(
+        (0): SetAbstraction(
+          (convs): Sequential(
+            (0): Sequential(
+              (0): Conv1d(4, 32, kernel_size=(1,), stride=(1,))
+            )
+          )
+        )
+      )
+      (1): Sequential(
+        (0): SetAbstraction(
+          (posencoder): Sequential(
+            (0): Sequential(
+              (0): Conv2d(3, 16, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (1): BatchNorm2d(16, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv2d(16, 32, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (1): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+            )
+          )
+          (convs): Sequential(
+            (0): Sequential(
+              (0): Conv2d(35, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+          )
+          (grouper): QueryAndGroup()
+        )
+        (1): InvResMLP(
+          (convs): LocalAggregation(
+            (posencoder): Sequential(
+              (0): Sequential(
+                (0): Conv2d(3, 32, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+              (1): Sequential(
+                (0): Conv2d(32, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+            )
+            (convs): Sequential(
+              (0): Sequential(
+                (0): Conv2d(67, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+            )
+            (grouper): QueryAndGroup()
+          )
+          (pwconv): Sequential(
+            (0): Sequential(
+              (0): Conv1d(64, 256, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv1d(256, 64, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+            )
+          )
+          (act): ReLU(inplace=True)
+        )
+        (2): InvResMLP(
+          (convs): LocalAggregation(
+            (posencoder): Sequential(
+              (0): Sequential(
+                (0): Conv2d(3, 32, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+              (1): Sequential(
+                (0): Conv2d(32, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+            )
+            (convs): Sequential(
+              (0): Sequential(
+                (0): Conv2d(67, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+            )
+            (grouper): QueryAndGroup()
+          )
+          (pwconv): Sequential(
+            (0): Sequential(
+              (0): Conv1d(64, 256, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv1d(256, 64, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+            )
+          )
+          (act): ReLU(inplace=True)
+        )
+      )
+      (2): Sequential(
+        (0): SetAbstraction(
+          (posencoder): Sequential(
+            (0): Sequential(
+              (0): Conv2d(3, 32, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (1): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv2d(32, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+            )
+          )
+          (convs): Sequential(
+            (0): Sequential(
+              (0): Conv2d(67, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+          )
+          (grouper): QueryAndGroup()
+        )
+        (1): InvResMLP(
+          (convs): LocalAggregation(
+            (posencoder): Sequential(
+              (0): Sequential(
+                (0): Conv2d(3, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+              (1): Sequential(
+                (0): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+            )
+            (convs): Sequential(
+              (0): Sequential(
+                (0): Conv2d(131, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+            )
+            (grouper): QueryAndGroup()
+          )
+          (pwconv): Sequential(
+            (0): Sequential(
+              (0): Conv1d(128, 512, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv1d(512, 128, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+            )
+          )
+          (act): ReLU(inplace=True)
+        )
+        (2): InvResMLP(
+          (convs): LocalAggregation(
+            (posencoder): Sequential(
+              (0): Sequential(
+                (0): Conv2d(3, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+              (1): Sequential(
+                (0): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+            )
+            (convs): Sequential(
+              (0): Sequential(
+                (0): Conv2d(131, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+            )
+            (grouper): QueryAndGroup()
+          )
+          (pwconv): Sequential(
+            (0): Sequential(
+              (0): Conv1d(128, 512, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv1d(512, 128, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+            )
+          )
+          (act): ReLU(inplace=True)
+        )
+        (3): InvResMLP(
+          (convs): LocalAggregation(
+            (posencoder): Sequential(
+              (0): Sequential(
+                (0): Conv2d(3, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+              (1): Sequential(
+                (0): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+            )
+            (convs): Sequential(
+              (0): Sequential(
+                (0): Conv2d(131, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+            )
+            (grouper): QueryAndGroup()
+          )
+          (pwconv): Sequential(
+            (0): Sequential(
+              (0): Conv1d(128, 512, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv1d(512, 128, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+            )
+          )
+          (act): ReLU(inplace=True)
+        )
+        (4): InvResMLP(
+          (convs): LocalAggregation(
+            (posencoder): Sequential(
+              (0): Sequential(
+                (0): Conv2d(3, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+              (1): Sequential(
+                (0): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+            )
+            (convs): Sequential(
+              (0): Sequential(
+                (0): Conv2d(131, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+            )
+            (grouper): QueryAndGroup()
+          )
+          (pwconv): Sequential(
+            (0): Sequential(
+              (0): Conv1d(128, 512, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv1d(512, 128, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+            )
+          )
+          (act): ReLU(inplace=True)
+        )
+      )
+      (3): Sequential(
+        (0): SetAbstraction(
+          (posencoder): Sequential(
+            (0): Sequential(
+              (0): Conv2d(3, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+            )
+          )
+          (convs): Sequential(
+            (0): Sequential(
+              (0): Conv2d(131, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+          )
+          (grouper): QueryAndGroup()
+        )
+        (1): InvResMLP(
+          (convs): LocalAggregation(
+            (posencoder): Sequential(
+              (0): Sequential(
+                (0): Conv2d(3, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+              (1): Sequential(
+                (0): Conv2d(128, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+            )
+            (convs): Sequential(
+              (0): Sequential(
+                (0): Conv2d(259, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+            )
+            (grouper): QueryAndGroup()
+          )
+          (pwconv): Sequential(
+            (0): Sequential(
+              (0): Conv1d(256, 1024, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv1d(1024, 256, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+            )
+          )
+          (act): ReLU(inplace=True)
+        )
+        (2): InvResMLP(
+          (convs): LocalAggregation(
+            (posencoder): Sequential(
+              (0): Sequential(
+                (0): Conv2d(3, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+              (1): Sequential(
+                (0): Conv2d(128, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+            )
+            (convs): Sequential(
+              (0): Sequential(
+                (0): Conv2d(259, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+            )
+            (grouper): QueryAndGroup()
+          )
+          (pwconv): Sequential(
+            (0): Sequential(
+              (0): Conv1d(256, 1024, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv1d(1024, 256, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+            )
+          )
+          (act): ReLU(inplace=True)
+        )
+      )
+      (4): Sequential(
+        (0): SetAbstraction(
+          (posencoder): Sequential(
+            (0): Sequential(
+              (0): Conv2d(3, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv2d(128, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+            )
+          )
+          (convs): Sequential(
+            (0): Sequential(
+              (0): Conv2d(259, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+          )
+          (grouper): QueryAndGroup()
+        )
+        (1): InvResMLP(
+          (convs): LocalAggregation(
+            (posencoder): Sequential(
+              (0): Sequential(
+                (0): Conv2d(3, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+              (1): Sequential(
+                (0): Conv2d(256, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+            )
+            (convs): Sequential(
+              (0): Sequential(
+                (0): Conv2d(515, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+            )
+            (grouper): QueryAndGroup()
+          )
+          (pwconv): Sequential(
+            (0): Sequential(
+              (0): Conv1d(512, 2048, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv1d(2048, 512, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+            )
+          )
+          (act): ReLU(inplace=True)
+        )
+        (2): InvResMLP(
+          (convs): LocalAggregation(
+            (posencoder): Sequential(
+              (0): Sequential(
+                (0): Conv2d(3, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+              (1): Sequential(
+                (0): Conv2d(256, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+            )
+            (convs): Sequential(
+              (0): Sequential(
+                (0): Conv2d(515, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+            )
+            (grouper): QueryAndGroup()
+          )
+          (pwconv): Sequential(
+            (0): Sequential(
+              (0): Conv1d(512, 2048, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv1d(2048, 512, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+            )
+          )
+          (act): ReLU(inplace=True)
+        )
+      )
+    )
+  )
+  (decoder): PointNextDecoder(
+    (decoder): Sequential(
+      (0): Sequential(
+        (0): FeaturePropogation(
+          (convs): Sequential(
+            (0): Sequential(
+              (0): Conv1d(96, 32, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv1d(32, 32, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+          )
+        )
+      )
+      (1): Sequential(
+        (0): FeaturePropogation(
+          (convs): Sequential(
+            (0): Sequential(
+              (0): Conv1d(192, 64, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv1d(64, 64, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+          )
+        )
+      )
+      (2): Sequential(
+        (0): FeaturePropogation(
+          (convs): Sequential(
+            (0): Sequential(
+              (0): Conv1d(384, 128, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv1d(128, 128, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+          )
+        )
+      )
+      (3): Sequential(
+        (0): FeaturePropogation(
+          (convs): Sequential(
+            (0): Sequential(
+              (0): Conv1d(768, 256, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv1d(256, 256, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+          )
+        )
+      )
+    )
+  )
+  (propagation): PropagationModule(
+    (pos_encoder): Sequential(
+      (0): Sequential(
+        (0): Conv1d(3, 16, kernel_size=(1,), stride=(1,), bias=False)
+        (1): BatchNorm1d(16, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (2): ReLU(inplace=True)
+      )
+      (1): Sequential(
+        (0): Conv1d(16, 32, kernel_size=(1,), stride=(1,), bias=False)
+        (1): BatchNorm1d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      )
+    )
+    (pos_encoder_1): Sequential(
+      (0): Sequential(
+        (0): Conv1d(3, 16, kernel_size=(1,), stride=(1,), bias=False)
+        (1): BatchNorm1d(16, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (2): ReLU(inplace=True)
+      )
+      (1): Sequential(
+        (0): Conv1d(16, 32, kernel_size=(1,), stride=(1,), bias=False)
+        (1): BatchNorm1d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      )
+    )
+    (mlp_proj1): Sequential(
+      (0): Linear(in_features=32, out_features=8, bias=True)
+      (1): ReLU(inplace=True)
+      (2): Linear(in_features=8, out_features=8, bias=True)
+    )
+    (mlp_proj2): Sequential(
+      (0): Linear(in_features=32, out_features=8, bias=True)
+      (1): ReLU(inplace=True)
+      (2): Linear(in_features=8, out_features=8, bias=True)
+    )
+  )
+  (head): SegHead(
+    (head): Sequential(
+      (0): Sequential(
+        (0): Conv1d(32, 32, kernel_size=(1,), stride=(1,), bias=False)
+        (1): BatchNorm1d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (2): ReLU(inplace=True)
+      )
+      (1): Dropout(p=0.5, inplace=False)
+      (2): Sequential(
+        (0): Conv1d(32, 13, kernel_size=(1,), stride=(1,))
+      )
+    )
+  )
+)
+[07/15 15:56:48] S3DIS INFO: Number of params: 7.5472 M
+[07/15 15:56:48] S3DIS INFO: Param groups = {
+  "decay": {
+    "weight_decay": 0.0001,
+    "params": [
+      "encoder.abs_pos_encoder.0.0.weight",
+      "encoder.abs_pos_encoder.1.0.weight",
+      "encoder.encoder.0.0.convs.0.0.weight",
+      "encoder.encoder.1.0.posencoder.0.0.weight",
+      "encoder.encoder.1.0.posencoder.1.0.weight",
+      "encoder.encoder.1.0.convs.0.0.weight",
+      "encoder.encoder.1.1.convs.posencoder.0.0.weight",
+      "encoder.encoder.1.1.convs.posencoder.1.0.weight",
+      "encoder.encoder.1.1.convs.convs.0.0.weight",
+      "encoder.encoder.1.1.pwconv.0.0.weight",
+      "encoder.encoder.1.1.pwconv.1.0.weight",
+      "encoder.encoder.1.2.convs.posencoder.0.0.weight",
+      "encoder.encoder.1.2.convs.posencoder.1.0.weight",
+      "encoder.encoder.1.2.convs.convs.0.0.weight",
+      "encoder.encoder.1.2.pwconv.0.0.weight",
+      "encoder.encoder.1.2.pwconv.1.0.weight",
+      "encoder.encoder.2.0.posencoder.0.0.weight",
+      "encoder.encoder.2.0.posencoder.1.0.weight",
+      "encoder.encoder.2.0.convs.0.0.weight",
+      "encoder.encoder.2.1.convs.posencoder.0.0.weight",
+      "encoder.encoder.2.1.convs.posencoder.1.0.weight",
+      "encoder.encoder.2.1.convs.convs.0.0.weight",
+      "encoder.encoder.2.1.pwconv.0.0.weight",
+      "encoder.encoder.2.1.pwconv.1.0.weight",
+      "encoder.encoder.2.2.convs.posencoder.0.0.weight",
+      "encoder.encoder.2.2.convs.posencoder.1.0.weight",
+      "encoder.encoder.2.2.convs.convs.0.0.weight",
+      "encoder.encoder.2.2.pwconv.0.0.weight",
+      "encoder.encoder.2.2.pwconv.1.0.weight",
+      "encoder.encoder.2.3.convs.posencoder.0.0.weight",
+      "encoder.encoder.2.3.convs.posencoder.1.0.weight",
+      "encoder.encoder.2.3.convs.convs.0.0.weight",
+      "encoder.encoder.2.3.pwconv.0.0.weight",
+      "encoder.encoder.2.3.pwconv.1.0.weight",
+      "encoder.encoder.2.4.convs.posencoder.0.0.weight",
+      "encoder.encoder.2.4.convs.posencoder.1.0.weight",
+      "encoder.encoder.2.4.convs.convs.0.0.weight",
+      "encoder.encoder.2.4.pwconv.0.0.weight",
+      "encoder.encoder.2.4.pwconv.1.0.weight",
+      "encoder.encoder.3.0.posencoder.0.0.weight",
+      "encoder.encoder.3.0.posencoder.1.0.weight",
+      "encoder.encoder.3.0.convs.0.0.weight",
+      "encoder.encoder.3.1.convs.posencoder.0.0.weight",
+      "encoder.encoder.3.1.convs.posencoder.1.0.weight",
+      "encoder.encoder.3.1.convs.convs.0.0.weight",
+      "encoder.encoder.3.1.pwconv.0.0.weight",
+      "encoder.encoder.3.1.pwconv.1.0.weight",
+      "encoder.encoder.3.2.convs.posencoder.0.0.weight",
+      "encoder.encoder.3.2.convs.posencoder.1.0.weight",
+      "encoder.encoder.3.2.convs.convs.0.0.weight",
+      "encoder.encoder.3.2.pwconv.0.0.weight",
+      "encoder.encoder.3.2.pwconv.1.0.weight",
+      "encoder.encoder.4.0.posencoder.0.0.weight",
+      "encoder.encoder.4.0.posencoder.1.0.weight",
+      "encoder.encoder.4.0.convs.0.0.weight",
+      "encoder.encoder.4.1.convs.posencoder.0.0.weight",
+      "encoder.encoder.4.1.convs.posencoder.1.0.weight",
+      "encoder.encoder.4.1.convs.convs.0.0.weight",
+      "encoder.encoder.4.1.pwconv.0.0.weight",
+      "encoder.encoder.4.1.pwconv.1.0.weight",
+      "encoder.encoder.4.2.convs.posencoder.0.0.weight",
+      "encoder.encoder.4.2.convs.posencoder.1.0.weight",
+      "encoder.encoder.4.2.convs.convs.0.0.weight",
+      "encoder.encoder.4.2.pwconv.0.0.weight",
+      "encoder.encoder.4.2.pwconv.1.0.weight",
+      "decoder.decoder.0.0.convs.0.0.weight",
+      "decoder.decoder.0.0.convs.1.0.weight",
+      "decoder.decoder.1.0.convs.0.0.weight",
+      "decoder.decoder.1.0.convs.1.0.weight",
+      "decoder.decoder.2.0.convs.0.0.weight",
+      "decoder.decoder.2.0.convs.1.0.weight",
+      "decoder.decoder.3.0.convs.0.0.weight",
+      "decoder.decoder.3.0.convs.1.0.weight",
+      "propagation.mu_raw",
+      "propagation.pos_encoder.0.0.weight",
+      "propagation.pos_encoder.1.0.weight",
+      "propagation.pos_encoder_1.0.0.weight",
+      "propagation.pos_encoder_1.1.0.weight",
+      "propagation.mlp_proj1.0.weight",
+      "propagation.mlp_proj1.2.weight",
+      "propagation.mlp_proj2.0.weight",
+      "propagation.mlp_proj2.2.weight",
+      "head.head.0.0.weight",
+      "head.head.2.0.weight"
+    ],
+    "lr_scale": 1.0
+  },
+  "no_decay": {
+    "weight_decay": 0.0,
+    "params": [
+      "encoder.abs_pos_encoder.0.1.weight",
+      "encoder.abs_pos_encoder.0.1.bias",
+      "encoder.abs_pos_encoder.1.1.weight",
+      "encoder.abs_pos_encoder.1.1.bias",
+      "encoder.encoder.0.0.convs.0.0.bias",
+      "encoder.encoder.1.0.posencoder.0.1.weight",
+      "encoder.encoder.1.0.posencoder.0.1.bias",
+      "encoder.encoder.1.0.posencoder.1.1.weight",
+      "encoder.encoder.1.0.posencoder.1.1.bias",
+      "encoder.encoder.1.0.convs.0.1.weight",
+      "encoder.encoder.1.0.convs.0.1.bias",
+      "encoder.encoder.1.1.convs.posencoder.0.1.weight",
+      "encoder.encoder.1.1.convs.posencoder.0.1.bias",
+      "encoder.encoder.1.1.convs.posencoder.1.1.weight",
+      "encoder.encoder.1.1.convs.posencoder.1.1.bias",
+      "encoder.encoder.1.1.convs.convs.0.1.weight",
+      "encoder.encoder.1.1.convs.convs.0.1.bias",
+      "encoder.encoder.1.1.pwconv.0.1.weight",
+      "encoder.encoder.1.1.pwconv.0.1.bias",
+      "encoder.encoder.1.1.pwconv.1.1.weight",
+      "encoder.encoder.1.1.pwconv.1.1.bias",
+      "encoder.encoder.1.2.convs.posencoder.0.1.weight",
+      "encoder.encoder.1.2.convs.posencoder.0.1.bias",
+      "encoder.encoder.1.2.convs.posencoder.1.1.weight",
+      "encoder.encoder.1.2.convs.posencoder.1.1.bias",
+      "encoder.encoder.1.2.convs.convs.0.1.weight",
+      "encoder.encoder.1.2.convs.convs.0.1.bias",
+      "encoder.encoder.1.2.pwconv.0.1.weight",
+      "encoder.encoder.1.2.pwconv.0.1.bias",
+      "encoder.encoder.1.2.pwconv.1.1.weight",
+      "encoder.encoder.1.2.pwconv.1.1.bias",
+      "encoder.encoder.2.0.posencoder.0.1.weight",
+      "encoder.encoder.2.0.posencoder.0.1.bias",
+      "encoder.encoder.2.0.posencoder.1.1.weight",
+      "encoder.encoder.2.0.posencoder.1.1.bias",
+      "encoder.encoder.2.0.convs.0.1.weight",
+      "encoder.encoder.2.0.convs.0.1.bias",
+      "encoder.encoder.2.1.convs.posencoder.0.1.weight",
+      "encoder.encoder.2.1.convs.posencoder.0.1.bias",
+      "encoder.encoder.2.1.convs.posencoder.1.1.weight",
+      "encoder.encoder.2.1.convs.posencoder.1.1.bias",
+      "encoder.encoder.2.1.convs.convs.0.1.weight",
+      "encoder.encoder.2.1.convs.convs.0.1.bias",
+      "encoder.encoder.2.1.pwconv.0.1.weight",
+      "encoder.encoder.2.1.pwconv.0.1.bias",
+      "encoder.encoder.2.1.pwconv.1.1.weight",
+      "encoder.encoder.2.1.pwconv.1.1.bias",
+      "encoder.encoder.2.2.convs.posencoder.0.1.weight",
+      "encoder.encoder.2.2.convs.posencoder.0.1.bias",
+      "encoder.encoder.2.2.convs.posencoder.1.1.weight",
+      "encoder.encoder.2.2.convs.posencoder.1.1.bias",
+      "encoder.encoder.2.2.convs.convs.0.1.weight",
+      "encoder.encoder.2.2.convs.convs.0.1.bias",
+      "encoder.encoder.2.2.pwconv.0.1.weight",
+      "encoder.encoder.2.2.pwconv.0.1.bias",
+      "encoder.encoder.2.2.pwconv.1.1.weight",
+      "encoder.encoder.2.2.pwconv.1.1.bias",
+      "encoder.encoder.2.3.convs.posencoder.0.1.weight",
+      "encoder.encoder.2.3.convs.posencoder.0.1.bias",
+      "encoder.encoder.2.3.convs.posencoder.1.1.weight",
+      "encoder.encoder.2.3.convs.posencoder.1.1.bias",
+      "encoder.encoder.2.3.convs.convs.0.1.weight",
+      "encoder.encoder.2.3.convs.convs.0.1.bias",
+      "encoder.encoder.2.3.pwconv.0.1.weight",
+      "encoder.encoder.2.3.pwconv.0.1.bias",
+      "encoder.encoder.2.3.pwconv.1.1.weight",
+      "encoder.encoder.2.3.pwconv.1.1.bias",
+      "encoder.encoder.2.4.convs.posencoder.0.1.weight",
+      "encoder.encoder.2.4.convs.posencoder.0.1.bias",
+      "encoder.encoder.2.4.convs.posencoder.1.1.weight",
+      "encoder.encoder.2.4.convs.posencoder.1.1.bias",
+      "encoder.encoder.2.4.convs.convs.0.1.weight",
+      "encoder.encoder.2.4.convs.convs.0.1.bias",
+      "encoder.encoder.2.4.pwconv.0.1.weight",
+      "encoder.encoder.2.4.pwconv.0.1.bias",
+      "encoder.encoder.2.4.pwconv.1.1.weight",
+      "encoder.encoder.2.4.pwconv.1.1.bias",
+      "encoder.encoder.3.0.posencoder.0.1.weight",
+      "encoder.encoder.3.0.posencoder.0.1.bias",
+      "encoder.encoder.3.0.posencoder.1.1.weight",
+      "encoder.encoder.3.0.posencoder.1.1.bias",
+      "encoder.encoder.3.0.convs.0.1.weight",
+      "encoder.encoder.3.0.convs.0.1.bias",
+      "encoder.encoder.3.1.convs.posencoder.0.1.weight",
+      "encoder.encoder.3.1.convs.posencoder.0.1.bias",
+      "encoder.encoder.3.1.convs.posencoder.1.1.weight",
+      "encoder.encoder.3.1.convs.posencoder.1.1.bias",
+      "encoder.encoder.3.1.convs.convs.0.1.weight",
+      "encoder.encoder.3.1.convs.convs.0.1.bias",
+      "encoder.encoder.3.1.pwconv.0.1.weight",
+      "encoder.encoder.3.1.pwconv.0.1.bias",
+      "encoder.encoder.3.1.pwconv.1.1.weight",
+      "encoder.encoder.3.1.pwconv.1.1.bias",
+      "encoder.encoder.3.2.convs.posencoder.0.1.weight",
+      "encoder.encoder.3.2.convs.posencoder.0.1.bias",
+      "encoder.encoder.3.2.convs.posencoder.1.1.weight",
+      "encoder.encoder.3.2.convs.posencoder.1.1.bias",
+      "encoder.encoder.3.2.convs.convs.0.1.weight",
+      "encoder.encoder.3.2.convs.convs.0.1.bias",
+      "encoder.encoder.3.2.pwconv.0.1.weight",
+      "encoder.encoder.3.2.pwconv.0.1.bias",
+      "encoder.encoder.3.2.pwconv.1.1.weight",
+      "encoder.encoder.3.2.pwconv.1.1.bias",
+      "encoder.encoder.4.0.posencoder.0.1.weight",
+      "encoder.encoder.4.0.posencoder.0.1.bias",
+      "encoder.encoder.4.0.posencoder.1.1.weight",
+      "encoder.encoder.4.0.posencoder.1.1.bias",
+      "encoder.encoder.4.0.convs.0.1.weight",
+      "encoder.encoder.4.0.convs.0.1.bias",
+      "encoder.encoder.4.1.convs.posencoder.0.1.weight",
+      "encoder.encoder.4.1.convs.posencoder.0.1.bias",
+      "encoder.encoder.4.1.convs.posencoder.1.1.weight",
+      "encoder.encoder.4.1.convs.posencoder.1.1.bias",
+      "encoder.encoder.4.1.convs.convs.0.1.weight",
+      "encoder.encoder.4.1.convs.convs.0.1.bias",
+      "encoder.encoder.4.1.pwconv.0.1.weight",
+      "encoder.encoder.4.1.pwconv.0.1.bias",
+      "encoder.encoder.4.1.pwconv.1.1.weight",
+      "encoder.encoder.4.1.pwconv.1.1.bias",
+      "encoder.encoder.4.2.convs.posencoder.0.1.weight",
+      "encoder.encoder.4.2.convs.posencoder.0.1.bias",
+      "encoder.encoder.4.2.convs.posencoder.1.1.weight",
+      "encoder.encoder.4.2.convs.posencoder.1.1.bias",
+      "encoder.encoder.4.2.convs.convs.0.1.weight",
+      "encoder.encoder.4.2.convs.convs.0.1.bias",
+      "encoder.encoder.4.2.pwconv.0.1.weight",
+      "encoder.encoder.4.2.pwconv.0.1.bias",
+      "encoder.encoder.4.2.pwconv.1.1.weight",
+      "encoder.encoder.4.2.pwconv.1.1.bias",
+      "decoder.decoder.0.0.convs.0.1.weight",
+      "decoder.decoder.0.0.convs.0.1.bias",
+      "decoder.decoder.0.0.convs.1.1.weight",
+      "decoder.decoder.0.0.convs.1.1.bias",
+      "decoder.decoder.1.0.convs.0.1.weight",
+      "decoder.decoder.1.0.convs.0.1.bias",
+      "decoder.decoder.1.0.convs.1.1.weight",
+      "decoder.decoder.1.0.convs.1.1.bias",
+      "decoder.decoder.2.0.convs.0.1.weight",
+      "decoder.decoder.2.0.convs.0.1.bias",
+      "decoder.decoder.2.0.convs.1.1.weight",
+      "decoder.decoder.2.0.convs.1.1.bias",
+      "decoder.decoder.3.0.convs.0.1.weight",
+      "decoder.decoder.3.0.convs.0.1.bias",
+      "decoder.decoder.3.0.convs.1.1.weight",
+      "decoder.decoder.3.0.convs.1.1.bias",
+      "propagation.pos_encoder.0.1.weight",
+      "propagation.pos_encoder.0.1.bias",
+      "propagation.pos_encoder.1.1.weight",
+      "propagation.pos_encoder.1.1.bias",
+      "propagation.pos_encoder_1.0.1.weight",
+      "propagation.pos_encoder_1.0.1.bias",
+      "propagation.pos_encoder_1.1.1.weight",
+      "propagation.pos_encoder_1.1.1.bias",
+      "propagation.mlp_proj1.0.bias",
+      "propagation.mlp_proj1.2.bias",
+      "propagation.mlp_proj2.0.bias",
+      "propagation.mlp_proj2.2.bias",
+      "head.head.0.1.weight",
+      "head.head.0.1.bias",
+      "head.head.2.0.bias"
+    ],
+    "lr_scale": 1.0
+  }
+}
+[07/15 15:56:48] S3DIS INFO: 
+Totally 68 samples in val set
+[07/15 15:56:48] S3DIS INFO: length of validation dataset: 68
+[07/15 15:56:48] S3DIS INFO: number of classes of the dataset: 13
+[07/15 15:56:48] S3DIS INFO: Training from scratch
+[07/15 15:56:48] S3DIS INFO: 
+Totally 204 samples in train set
+[07/15 15:56:48] S3DIS INFO: length of training dataset: 6120
+[07/15 16:04:37] S3DIS INFO: Find a better ckpt @E1, val_miou 39.77 val_macc 46.86, val_oa 80.01
+mious: [89.95 96.97 68.45  0.    0.   10.02 18.23 64.43 65.13  0.   65.06  0.
+ 38.78]
+[07/15 16:04:37] S3DIS INFO: Epoch 1 LR 0.010000 mu 0.0468, train_miou 37.78, val_miou 39.77, best val miou 39.77
+[07/15 16:04:37] S3DIS INFO: Found the best model and saved in log/s3dis/s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN/checkpoint/s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN_ckpt_best.pth
+[07/15 16:11:43] S3DIS INFO: Find a better ckpt @E2, val_miou 42.81 val_macc 49.44, val_oa 81.41
+mious: [91.5  96.97 69.63  0.    0.   24.36 23.46 68.9  74.4   0.   60.37  0.
+ 46.89]
+[07/15 16:11:43] S3DIS INFO: Epoch 2 LR 0.009998 mu 0.0415, train_miou 49.31, val_miou 42.81, best val miou 42.81
+[07/15 16:11:43] S3DIS INFO: Found the best model and saved in log/s3dis/s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN/checkpoint/s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN_ckpt_best.pth
+[07/15 16:19:01] S3DIS INFO: Find a better ckpt @E3, val_miou 52.67 val_macc 59.96, val_oa 85.16
+mious: [92.02 97.36 77.01  0.    0.   44.02 49.71 75.05 80.01  0.01 63.34 53.83
+ 52.4 ]
+[07/15 16:19:01] S3DIS INFO: Epoch 3 LR 0.009990 mu 0.0408, train_miou 54.45, val_miou 52.67, best val miou 52.67
+[07/15 16:19:01] S3DIS INFO: Found the best model and saved in log/s3dis/s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN/checkpoint/s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN_ckpt_best.pth
+[07/15 16:26:31] S3DIS INFO: Find a better ckpt @E4, val_miou 57.98 val_macc 64.96, val_oa 86.04
+mious: [92.16 97.4  76.94  0.    0.   46.   43.16 78.38 84.23 56.7  71.84 53.02
+ 53.95]
+[07/15 16:26:31] S3DIS INFO: Epoch 4 LR 0.009978 mu 0.0425, train_miou 61.19, val_miou 57.98, best val miou 57.98
+[07/15 16:26:31] S3DIS INFO: Found the best model and saved in log/s3dis/s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN/checkpoint/s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN_ckpt_best.pth
+[07/15 16:34:06] S3DIS INFO: Find a better ckpt @E5, val_miou 59.19 val_macc 66.87, val_oa 85.89
+mious: [92.03 97.5  76.67  0.   32.29 49.92 42.33 74.51 84.96 37.97 69.6  57.71
+ 53.94]
+[07/15 16:34:06] S3DIS INFO: Epoch 5 LR 0.009961 mu 0.0506, train_miou 67.38, val_miou 59.19, best val miou 59.19
+[07/15 16:34:07] S3DIS INFO: Found the best model and saved in log/s3dis/s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN/checkpoint/s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN_ckpt_best.pth
+[07/15 16:41:38] S3DIS INFO: Epoch 6 LR 0.009939 mu 0.0550, train_miou 72.49, val_miou 55.89, best val miou 59.19
+[07/15 16:49:13] S3DIS INFO: Find a better ckpt @E7, val_miou 62.11 val_macc 70.13, val_oa 86.63
+mious: [91.82 97.41 78.35  0.   34.   49.78 46.47 79.17 86.3  65.1  70.25 53.66
+ 55.12]
+[07/15 16:49:13] S3DIS INFO: Epoch 7 LR 0.009912 mu 0.0570, train_miou 74.55, val_miou 62.11, best val miou 62.11
+[07/15 16:49:14] S3DIS INFO: Found the best model and saved in log/s3dis/s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN/checkpoint/s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN_ckpt_best.pth
+[07/15 16:57:02] S3DIS INFO: Epoch 8 LR 0.009880 mu 0.0521, train_miou 76.32, val_miou 60.90, best val miou 62.11
+[07/15 17:01:46] S3DIS INFO: 检测到场景处理缓慢 (11.81s)，正在执行强力清理...
+[07/15 17:01:46] S3DIS INFO: 清理完成，系统已恢复。
+[07/15 17:04:39] S3DIS INFO: Epoch 9 LR 0.009843 mu 0.0504, train_miou 77.74, val_miou 60.54, best val miou 62.11
+[07/15 17:12:07] S3DIS INFO: Epoch 10 LR 0.009802 mu 0.0517, train_miou 79.60, val_miou 62.09, best val miou 62.11
+[07/15 17:19:42] S3DIS INFO: Find a better ckpt @E11, val_miou 65.49 val_macc 72.96, val_oa 87.74
+mious: [91.88 97.39 80.05  0.   42.25 52.37 65.07 76.16 89.44 59.37 74.55 67.83
+ 54.97]
+[07/15 17:19:42] S3DIS INFO: Epoch 11 LR 0.009756 mu 0.0445, train_miou 81.05, val_miou 65.49, best val miou 65.49
+[07/15 17:19:42] S3DIS INFO: Found the best model and saved in log/s3dis/s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN/checkpoint/s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN_ckpt_best.pth
+[07/15 17:27:17] S3DIS INFO: Find a better ckpt @E12, val_miou 66.63 val_macc 74.67, val_oa 87.67
+mious: [93.48 97.68 81.24  0.   33.84 56.96 71.7  73.32 88.32 75.22 69.4  69.96
+ 55.07]
+[07/15 17:27:17] S3DIS INFO: Epoch 12 LR 0.009705 mu 0.0432, train_miou 81.56, val_miou 66.63, best val miou 66.63
+[07/15 17:27:17] S3DIS INFO: Found the best model and saved in log/s3dis/s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN/checkpoint/s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN_ckpt_best.pth
+[07/15 17:34:53] S3DIS INFO: Epoch 13 LR 0.009649 mu 0.0417, train_miou 82.77, val_miou 64.44, best val miou 66.63
+[07/15 17:42:42] S3DIS INFO: Epoch 14 LR 0.009589 mu 0.0402, train_miou 83.71, val_miou 66.28, best val miou 66.63
+[07/15 17:50:24] S3DIS INFO: Epoch 15 LR 0.009525 mu 0.0350, train_miou 84.32, val_miou 64.18, best val miou 66.63
+[07/15 17:57:54] S3DIS INFO: Epoch 16 LR 0.009456 mu 0.0352, train_miou 84.83, val_miou 65.06, best val miou 66.63
+[07/15 18:05:27] S3DIS INFO: Epoch 17 LR 0.009382 mu 0.0331, train_miou 85.26, val_miou 64.25, best val miou 66.63
+[07/15 18:13:10] S3DIS INFO: Epoch 18 LR 0.009304 mu 0.0323, train_miou 85.91, val_miou 64.48, best val miou 66.63
+[07/15 18:20:35] S3DIS INFO: Epoch 19 LR 0.009222 mu 0.0300, train_miou 86.18, val_miou 64.87, best val miou 66.63
+[07/15 18:28:26] S3DIS INFO: Epoch 20 LR 0.009136 mu 0.0254, train_miou 86.16, val_miou 65.22, best val miou 66.63
+[07/15 18:35:53] S3DIS INFO: Epoch 21 LR 0.009046 mu 0.0275, train_miou 86.84, val_miou 65.38, best val miou 66.63
+[07/15 18:43:31] S3DIS INFO: Epoch 22 LR 0.008952 mu 0.0240, train_miou 87.25, val_miou 66.49, best val miou 66.63
+[07/15 18:51:09] S3DIS INFO: Epoch 23 LR 0.008854 mu 0.0212, train_miou 87.45, val_miou 64.40, best val miou 66.63
+[07/15 18:58:33] S3DIS INFO: Epoch 24 LR 0.008752 mu 0.0216, train_miou 87.51, val_miou 64.65, best val miou 66.63
+[07/15 19:06:04] S3DIS INFO: Epoch 25 LR 0.008646 mu 0.0204, train_miou 88.08, val_miou 65.40, best val miou 66.63
+[07/15 19:13:42] S3DIS INFO: Epoch 26 LR 0.008537 mu 0.0185, train_miou 88.31, val_miou 65.21, best val miou 66.63
+[07/15 19:21:27] S3DIS INFO: Find a better ckpt @E27, val_miou 67.32 val_macc 74.36, val_oa 88.97
+mious: [93.21 97.55 81.58  0.   26.76 54.54 74.99 78.29 87.36 73.05 74.98 72.85
+ 60.02]
+[07/15 19:21:27] S3DIS INFO: Epoch 27 LR 0.008424 mu 0.0205, train_miou 88.57, val_miou 67.32, best val miou 67.32
+[07/15 19:21:27] S3DIS INFO: Found the best model and saved in log/s3dis/s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN/checkpoint/s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN_ckpt_best.pth
+[07/15 19:29:01] S3DIS INFO: Epoch 28 LR 0.008308 mu 0.0193, train_miou 88.78, val_miou 66.75, best val miou 67.32
+[07/15 19:36:25] S3DIS INFO: Epoch 29 LR 0.008189 mu 0.0195, train_miou 88.89, val_miou 66.49, best val miou 67.32
+[07/15 19:44:02] S3DIS INFO: Epoch 30 LR 0.008066 mu 0.0203, train_miou 89.17, val_miou 65.56, best val miou 67.32
+[07/15 19:51:31] S3DIS INFO: Epoch 31 LR 0.007941 mu 0.0140, train_miou 89.15, val_miou 66.25, best val miou 67.32
+[07/15 19:58:52] S3DIS INFO: Epoch 32 LR 0.007813 mu 0.0148, train_miou 89.45, val_miou 66.56, best val miou 67.32
+[07/15 20:06:27] S3DIS INFO: Epoch 33 LR 0.007681 mu 0.0152, train_miou 89.64, val_miou 66.05, best val miou 67.32
+[07/15 20:13:54] S3DIS INFO: Epoch 34 LR 0.007548 mu 0.0157, train_miou 90.02, val_miou 66.08, best val miou 67.32
+[07/15 20:21:33] S3DIS INFO: Epoch 35 LR 0.007411 mu 0.0139, train_miou 90.01, val_miou 63.07, best val miou 67.32
+[07/15 20:29:08] S3DIS INFO: Epoch 36 LR 0.007273 mu 0.0146, train_miou 90.25, val_miou 66.09, best val miou 67.32
+[07/15 20:36:31] S3DIS INFO: Epoch 37 LR 0.007132 mu 0.0120, train_miou 90.26, val_miou 66.73, best val miou 67.32
+[07/15 20:44:03] S3DIS INFO: Epoch 38 LR 0.006989 mu 0.0120, train_miou 90.37, val_miou 65.65, best val miou 67.32
+[07/15 20:51:41] S3DIS INFO: Epoch 39 LR 0.006844 mu 0.0114, train_miou 90.69, val_miou 66.28, best val miou 67.32
+[07/15 20:59:16] S3DIS INFO: Epoch 40 LR 0.006697 mu 0.0110, train_miou 90.54, val_miou 67.18, best val miou 67.32
+[07/15 21:06:36] S3DIS INFO: Epoch 41 LR 0.006549 mu 0.0101, train_miou 90.84, val_miou 65.63, best val miou 67.32
+[07/15 21:14:18] S3DIS INFO: Epoch 42 LR 0.006399 mu 0.0106, train_miou 90.89, val_miou 65.85, best val miou 67.32
+[07/15 21:21:40] S3DIS INFO: Epoch 43 LR 0.006247 mu 0.0109, train_miou 90.97, val_miou 66.29, best val miou 67.32
+[07/15 21:29:05] S3DIS INFO: Epoch 44 LR 0.006095 mu 0.0112, train_miou 91.18, val_miou 65.96, best val miou 67.32
+[07/15 21:36:45] S3DIS INFO: Epoch 45 LR 0.005941 mu 0.0099, train_miou 91.24, val_miou 66.63, best val miou 67.32
+[07/15 21:44:18] S3DIS INFO: Epoch 46 LR 0.005786 mu 0.0117, train_miou 91.09, val_miou 66.22, best val miou 67.32
+[07/15 21:52:02] S3DIS INFO: Epoch 47 LR 0.005631 mu 0.0112, train_miou 91.54, val_miou 65.84, best val miou 67.32
+[07/15 21:59:39] S3DIS INFO: Epoch 48 LR 0.005475 mu 0.0100, train_miou 91.38, val_miou 66.58, best val miou 67.32
+[07/15 22:07:16] S3DIS INFO: Epoch 49 LR 0.005319 mu 0.0107, train_miou 91.65, val_miou 66.73, best val miou 67.32
+[07/15 22:14:52] S3DIS INFO: Epoch 50 LR 0.005162 mu 0.0104, train_miou 91.57, val_miou 66.61, best val miou 67.32
+[07/15 22:22:21] S3DIS INFO: Epoch 51 LR 0.005005 mu 0.0104, train_miou 91.73, val_miou 66.50, best val miou 67.32
+[07/15 22:29:51] S3DIS INFO: Epoch 52 LR 0.004848 mu 0.0106, train_miou 91.78, val_miou 66.30, best val miou 67.32
+[07/15 22:37:30] S3DIS INFO: Epoch 53 LR 0.004691 mu 0.0108, train_miou 91.90, val_miou 66.96, best val miou 67.32
+[07/15 22:45:05] S3DIS INFO: Find a better ckpt @E54, val_miou 67.54 val_macc 74.12, val_oa 88.52
+mious: [91.22 96.27 81.33  0.   32.34 55.08 78.32 78.35 88.94 72.78 74.43 71.06
+ 57.88]
+[07/15 22:45:05] S3DIS INFO: Epoch 54 LR 0.004535 mu 0.0099, train_miou 91.95, val_miou 67.54, best val miou 67.54
+[07/15 22:45:05] S3DIS INFO: Found the best model and saved in log/s3dis/s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN/checkpoint/s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN_ckpt_best.pth
+[07/15 22:52:37] S3DIS INFO: Epoch 55 LR 0.004379 mu 0.0105, train_miou 92.12, val_miou 67.10, best val miou 67.54
+[07/15 23:00:20] S3DIS INFO: Epoch 56 LR 0.004224 mu 0.0104, train_miou 92.16, val_miou 66.67, best val miou 67.54
+[07/15 23:08:06] S3DIS INFO: Epoch 57 LR 0.004069 mu 0.0094, train_miou 92.26, val_miou 67.29, best val miou 67.54
+[07/15 23:15:48] S3DIS INFO: Epoch 58 LR 0.003915 mu 0.0087, train_miou 92.31, val_miou 65.83, best val miou 67.54
+[07/15 23:23:39] S3DIS INFO: Epoch 59 LR 0.003763 mu 0.0082, train_miou 92.38, val_miou 65.35, best val miou 67.54
+[07/15 23:31:13] S3DIS INFO: Epoch 60 LR 0.003611 mu 0.0081, train_miou 92.46, val_miou 65.80, best val miou 67.54
+[07/15 23:39:07] S3DIS INFO: Epoch 61 LR 0.003461 mu 0.0083, train_miou 92.50, val_miou 66.37, best val miou 67.54
+[07/15 23:46:59] S3DIS INFO: Epoch 62 LR 0.003313 mu 0.0087, train_miou 92.47, val_miou 66.35, best val miou 67.54
+[07/15 23:54:48] S3DIS INFO: Epoch 63 LR 0.003166 mu 0.0076, train_miou 92.63, val_miou 66.68, best val miou 67.54
+[07/16 00:02:46] S3DIS INFO: Epoch 64 LR 0.003021 mu 0.0079, train_miou 92.63, val_miou 66.57, best val miou 67.54
+[07/16 00:10:29] S3DIS INFO: Epoch 65 LR 0.002878 mu 0.0083, train_miou 92.69, val_miou 66.07, best val miou 67.54
+[07/16 00:18:08] S3DIS INFO: Epoch 66 LR 0.002737 mu 0.0079, train_miou 92.80, val_miou 65.88, best val miou 67.54
+[07/16 00:25:56] S3DIS INFO: Epoch 67 LR 0.002599 mu 0.0077, train_miou 92.77, val_miou 67.30, best val miou 67.54
+[07/16 00:33:41] S3DIS INFO: Epoch 68 LR 0.002462 mu 0.0077, train_miou 92.77, val_miou 65.81, best val miou 67.54
+[07/16 00:41:18] S3DIS INFO: Epoch 69 LR 0.002329 mu 0.0075, train_miou 92.77, val_miou 66.67, best val miou 67.54
+[07/16 00:41:29] S3DIS INFO: 检测到场景处理缓慢 (10.59s)，正在执行强力清理...
+[07/16 00:41:29] S3DIS INFO: 清理完成，系统已恢复。
+[07/16 00:49:15] S3DIS INFO: Epoch 70 LR 0.002197 mu 0.0076, train_miou 92.89, val_miou 65.87, best val miou 67.54
+[07/16 00:56:52] S3DIS INFO: Epoch 71 LR 0.002069 mu 0.0075, train_miou 92.95, val_miou 66.59, best val miou 67.54
+[07/16 01:04:39] S3DIS INFO: Epoch 72 LR 0.001944 mu 0.0078, train_miou 92.95, val_miou 66.81, best val miou 67.54
+[07/16 01:12:25] S3DIS INFO: Epoch 73 LR 0.001821 mu 0.0076, train_miou 92.94, val_miou 66.47, best val miou 67.54
+[07/16 01:20:02] S3DIS INFO: Epoch 74 LR 0.001702 mu 0.0076, train_miou 93.05, val_miou 67.03, best val miou 67.54
+[07/16 01:27:34] S3DIS INFO: Epoch 75 LR 0.001586 mu 0.0075, train_miou 93.23, val_miou 66.05, best val miou 67.54
+[07/16 01:35:19] S3DIS INFO: Epoch 76 LR 0.001473 mu 0.0073, train_miou 93.18, val_miou 66.49, best val miou 67.54
+[07/16 01:43:10] S3DIS INFO: Epoch 77 LR 0.001364 mu 0.0073, train_miou 93.24, val_miou 66.71, best val miou 67.54
+[07/16 01:50:52] S3DIS INFO: Epoch 78 LR 0.001258 mu 0.0073, train_miou 93.23, val_miou 66.72, best val miou 67.54
+[07/16 01:58:40] S3DIS INFO: Epoch 79 LR 0.001156 mu 0.0072, train_miou 93.23, val_miou 66.45, best val miou 67.54
+[07/16 02:06:26] S3DIS INFO: Epoch 80 LR 0.001058 mu 0.0073, train_miou 93.31, val_miou 66.64, best val miou 67.54
+[07/16 02:14:18] S3DIS INFO: Epoch 81 LR 0.000964 mu 0.0071, train_miou 93.29, val_miou 66.94, best val miou 67.54
+[07/16 02:22:11] S3DIS INFO: Epoch 82 LR 0.000874 mu 0.0071, train_miou 93.32, val_miou 66.51, best val miou 67.54
+[07/16 02:29:37] S3DIS INFO: Epoch 83 LR 0.000788 mu 0.0072, train_miou 93.27, val_miou 66.56, best val miou 67.54
+[07/16 02:37:17] S3DIS INFO: Epoch 84 LR 0.000706 mu 0.0073, train_miou 93.51, val_miou 66.63, best val miou 67.54
+[07/16 02:45:11] S3DIS INFO: Epoch 85 LR 0.000628 mu 0.0074, train_miou 93.42, val_miou 66.54, best val miou 67.54
+[07/16 02:52:55] S3DIS INFO: Epoch 86 LR 0.000554 mu 0.0074, train_miou 93.45, val_miou 66.54, best val miou 67.54
+[07/16 03:00:40] S3DIS INFO: Epoch 87 LR 0.000485 mu 0.0074, train_miou 93.38, val_miou 66.80, best val miou 67.54
+[07/16 03:08:21] S3DIS INFO: Epoch 88 LR 0.000421 mu 0.0074, train_miou 93.41, val_miou 66.91, best val miou 67.54
+[07/16 03:16:03] S3DIS INFO: Epoch 89 LR 0.000361 mu 0.0074, train_miou 93.51, val_miou 66.55, best val miou 67.54
+[07/16 03:23:48] S3DIS INFO: Epoch 90 LR 0.000305 mu 0.0074, train_miou 93.49, val_miou 66.56, best val miou 67.54
+[07/16 03:31:35] S3DIS INFO: Epoch 91 LR 0.000254 mu 0.0073, train_miou 93.50, val_miou 66.82, best val miou 67.54
+[07/16 03:39:21] S3DIS INFO: Epoch 92 LR 0.000208 mu 0.0074, train_miou 93.53, val_miou 67.00, best val miou 67.54
+[07/16 03:46:59] S3DIS INFO: Epoch 93 LR 0.000167 mu 0.0074, train_miou 93.50, val_miou 66.83, best val miou 67.54
+[07/16 03:54:35] S3DIS INFO: Epoch 94 LR 0.000130 mu 0.0074, train_miou 93.42, val_miou 66.88, best val miou 67.54
+[07/16 04:02:12] S3DIS INFO: Epoch 95 LR 0.000098 mu 0.0074, train_miou 93.42, val_miou 66.84, best val miou 67.54
+[07/16 04:09:56] S3DIS INFO: Epoch 96 LR 0.000071 mu 0.0074, train_miou 93.58, val_miou 66.74, best val miou 67.54
+[07/16 04:17:33] S3DIS INFO: Epoch 97 LR 0.000049 mu 0.0074, train_miou 93.59, val_miou 66.78, best val miou 67.54
+[07/16 04:25:11] S3DIS INFO: Epoch 98 LR 0.000032 mu 0.0074, train_miou 93.52, val_miou 66.66, best val miou 67.54
+[07/16 04:32:54] S3DIS INFO: Epoch 99 LR 0.000020 mu 0.0074, train_miou 93.57, val_miou 66.77, best val miou 67.54
+[07/16 04:40:44] S3DIS INFO: Epoch 100 LR 0.000012 mu 0.0074, train_miou 93.60, val_miou 66.67, best val miou 67.54
+[07/16 04:40:44] S3DIS INFO: Best ckpt @E54,  val_oa 88.52, val_macc 74.12, val_miou 67.54, 
+iou per cls is: [91.22 96.27 81.33  0.   32.34 55.08 78.32 78.35 88.94 72.78 74.43 71.06
+ 57.88]
+[07/16 04:40:44] S3DIS INFO: Successful Loading the ckpt from log/s3dis/s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN/checkpoint/s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN_ckpt_best.pth
+[07/16 04:40:44] S3DIS INFO: ckpts @ 54 epoch( {'best_val': 67.53733825683594} )
+[07/16 04:40:44] S3DIS INFO: Test [0]/[68] cloud
+[07/16 04:40:56] S3DIS INFO: [0]/[68] cloud,  test_oa , test_macc, test_miou: 92.10 97.55 72.42, 
+iou per cls is: [ 95.26  98.89  79.48 100.     0.   100.    97.09   0.   100.   100.
+   0.   100.    70.78]
+[07/16 04:40:56] S3DIS INFO: Test [1]/[68] cloud
+[07/16 04:41:04] S3DIS INFO: [1]/[68] cloud,  test_oa , test_macc, test_miou: 88.80 96.24 93.82, 
+iou per cls is: [ 95.99  98.68  70.88 100.   100.   100.    92.79 100.   100.   100.
+ 100.   100.    61.38]
+[07/16 04:41:04] S3DIS INFO: Test [2]/[68] cloud
+[07/16 04:41:22] S3DIS INFO: [2]/[68] cloud,  test_oa , test_macc, test_miou: 90.51 90.54 71.17, 
+iou per cls is: [ 96.37  98.87  80.63   0.    32.54  69.05  95.65  92.78  94.88 100.
+   0.    94.32  70.15]
+[07/16 04:41:22] S3DIS INFO: Test [3]/[68] cloud
+[07/16 04:43:00] S3DIS INFO: [3]/[68] cloud,  test_oa , test_macc, test_miou: 92.01 90.06 77.34, 
+iou per cls is: [ 95.77  97.23  85.73 100.    48.17   0.    93.49  92.37  90.79  99.59
+  68.45  67.34  66.43]
+[07/16 04:43:00] S3DIS INFO: Test [4]/[68] cloud
+[07/16 04:43:38] S3DIS INFO: [4]/[68] cloud,  test_oa , test_macc, test_miou: 89.04 85.99 58.14, 
+iou per cls is: [96.21 99.31 73.34  0.   66.72 67.81 77.65 70.07 95.84  0.    0.   46.42
+ 62.39]
+[07/16 04:43:38] S3DIS INFO: Test [5]/[68] cloud
+[07/16 04:47:04] S3DIS INFO: [5]/[68] cloud,  test_oa , test_macc, test_miou: 75.64 77.78 32.15, 
+iou per cls is: [78.84 94.44 47.73  0.    2.99  4.72 28.08  0.    0.   70.68 70.1   0.
+ 20.34]
+[07/16 04:47:04] S3DIS INFO: Test [6]/[68] cloud
+[07/16 04:47:31] S3DIS INFO: [6]/[68] cloud,  test_oa , test_macc, test_miou: 98.73 98.90 98.48, 
+iou per cls is: [ 97.65  99.22  97.7  100.   100.   100.    86.85 100.   100.   100.
+ 100.   100.    98.86]
+[07/16 04:47:31] S3DIS INFO: Test [7]/[68] cloud
+[07/16 04:47:45] S3DIS INFO: [7]/[68] cloud,  test_oa , test_macc, test_miou: 98.08 98.39 90.47, 
+iou per cls is: [ 96.84  99.27  96.74 100.   100.   100.    83.19 100.   100.   100.
+ 100.   100.     0.  ]
+[07/16 04:47:45] S3DIS INFO: Test [8]/[68] cloud
+[07/16 04:48:00] S3DIS INFO: [8]/[68] cloud,  test_oa , test_macc, test_miou: 98.22 98.16 96.95, 
+iou per cls is: [ 97.57  98.71  96.91 100.   100.   100.    80.51 100.   100.   100.
+ 100.   100.    86.65]
+[07/16 04:48:00] S3DIS INFO: Test [9]/[68] cloud
+[07/16 04:48:31] S3DIS INFO: [9]/[68] cloud,  test_oa , test_macc, test_miou: 90.51 91.90 53.79, 
+iou per cls is: [ 97.85  99.09  90.78   0.     0.     5.83  50.07   0.   100.   100.
+   0.   100.    55.71]
+[07/16 04:48:31] S3DIS INFO: Test [10]/[68] cloud
+[07/16 04:48:41] S3DIS INFO: [10]/[68] cloud,  test_oa , test_macc, test_miou: 93.53 95.30 79.00, 
+iou per cls is: [ 98.17  98.38  91.24 100.     0.   100.    56.84 100.   100.   100.
+   0.   100.    82.36]
+[07/16 04:48:41] S3DIS INFO: Test [11]/[68] cloud
+[07/16 04:49:15] S3DIS INFO: [11]/[68] cloud,  test_oa , test_macc, test_miou: 85.80 84.65 45.48, 
+iou per cls is: [ 97.78  99.18  78.26   0.    14.21   4.85  35.73   0.     0.   100.
+   0.   100.    61.23]
+[07/16 04:49:15] S3DIS INFO: Test [12]/[68] cloud
+[07/16 04:54:34] S3DIS INFO: [12]/[68] cloud,  test_oa , test_macc, test_miou: 92.79 95.28 55.03, 
+iou per cls is: [ 85.74  89.01  90.86   0.     0.     0.    56.79   0.   100.   100.
+   0.   100.    92.99]
+[07/16 04:54:34] S3DIS INFO: Test [13]/[68] cloud
+[07/16 04:54:57] S3DIS INFO: [13]/[68] cloud,  test_oa , test_macc, test_miou: 96.15 95.27 63.87, 
+iou per cls is: [ 97.08  97.58  95.99 100.     0.     0.    59.49 100.   100.   100.
+   0.     0.    80.16]
+[07/16 04:54:57] S3DIS INFO: Test [14]/[68] cloud
+[07/16 04:55:14] S3DIS INFO: [14]/[68] cloud,  test_oa , test_macc, test_miou: 95.05 85.92 69.46, 
+iou per cls is: [ 98.16  99.02  94.29 100.   100.   100.    81.44   0.     0.    83.44
+  45.99 100.     0.57]
+[07/16 04:55:14] S3DIS INFO: Test [15]/[68] cloud
+[07/16 04:57:07] S3DIS INFO: [15]/[68] cloud,  test_oa , test_macc, test_miou: 96.30 90.85 56.27, 
+iou per cls is: [ 98.49  99.21  94.69   0.   100.     0.    81.68   0.     0.    56.99
+  52.38 100.    48.11]
+[07/16 04:57:07] S3DIS INFO: Test [16]/[68] cloud
+[07/16 04:57:22] S3DIS INFO: [16]/[68] cloud,  test_oa , test_macc, test_miou: 95.89 98.27 96.42, 
+iou per cls is: [ 98.01  98.12  92.13 100.   100.   100.    90.05 100.   100.   100.
+ 100.   100.    75.17]
+[07/16 04:57:22] S3DIS INFO: Test [17]/[68] cloud
+[07/16 04:57:48] S3DIS INFO: [17]/[68] cloud,  test_oa , test_macc, test_miou: 95.73 97.39 73.40, 
+iou per cls is: [ 98.6   98.83  92.49 100.   100.   100.    81.63   0.     0.   100.
+   0.   100.    82.6 ]
+[07/16 04:57:48] S3DIS INFO: Test [18]/[68] cloud
+[07/16 04:57:54] S3DIS INFO: [18]/[68] cloud,  test_oa , test_macc, test_miou: 97.16 94.85 86.07, 
+iou per cls is: [ 96.77  99.07  95.06 100.   100.   100.    81.03   0.   100.   100.
+ 100.   100.    47.01]
+[07/16 04:57:54] S3DIS INFO: Test [19]/[68] cloud
+[07/16 04:58:23] S3DIS INFO: [19]/[68] cloud,  test_oa , test_macc, test_miou: 96.75 86.09 76.80, 
+iou per cls is: [ 96.15  98.15  94.76 100.    28.76   7.3   82.59 100.   100.   100.
+   0.   100.    90.73]
+[07/16 04:58:23] S3DIS INFO: Test [20]/[68] cloud
+[07/16 04:58:45] S3DIS INFO: [20]/[68] cloud,  test_oa , test_macc, test_miou: 94.40 93.82 69.38, 
+iou per cls is: [ 98.14  98.48  92.65 100.     0.   100.     0.    87.35  94.09 100.
+ 100.     0.    31.27]
+[07/16 04:58:45] S3DIS INFO: Test [21]/[68] cloud
+[07/16 04:58:57] S3DIS INFO: [21]/[68] cloud,  test_oa , test_macc, test_miou: 90.36 86.86 66.51, 
+iou per cls is: [97.42 97.62 64.03  0.   51.43 83.28 96.57 86.29 94.76  0.   87.73 41.52
+ 63.91]
+[07/16 04:58:57] S3DIS INFO: Test [22]/[68] cloud
+[07/16 04:59:09] S3DIS INFO: [22]/[68] cloud,  test_oa , test_macc, test_miou: 92.16 88.67 76.78, 
+iou per cls is: [ 98.1   98.52  74.79   0.    25.23  84.01  94.22  78.59  96.66 100.
+  88.6   91.99  67.46]
+[07/16 04:59:09] S3DIS INFO: Test [23]/[68] cloud
+[07/16 04:59:23] S3DIS INFO: [23]/[68] cloud,  test_oa , test_macc, test_miou: 93.93 89.05 74.66, 
+iou per cls is: [ 96.47  97.77  77.78   0.    40.43  55.65  96.39  64.01  80.85 100.
+  97.13  94.32  69.84]
+[07/16 04:59:23] S3DIS INFO: Test [24]/[68] cloud
+[07/16 04:59:36] S3DIS INFO: [24]/[68] cloud,  test_oa , test_macc, test_miou: 90.13 89.55 68.97, 
+iou per cls is: [ 96.36  97.06  75.39   0.    45.91  72.32  93.41  84.35  82.53   0.
+  92.   100.    57.22]
+[07/16 04:59:36] S3DIS INFO: Test [25]/[68] cloud
+[07/16 04:59:54] S3DIS INFO: [25]/[68] cloud,  test_oa , test_macc, test_miou: 89.93 88.71 76.29, 
+iou per cls is: [ 97.77  97.76  67.76   0.    41.98  83.31  84.58  84.97  94.81 100.
+  86.84  90.89  61.08]
+[07/16 04:59:54] S3DIS INFO: Test [26]/[68] cloud
+[07/16 05:00:23] S3DIS INFO: [26]/[68] cloud,  test_oa , test_macc, test_miou: 85.47 83.82 61.91, 
+iou per cls is: [96.08 97.8  67.98  0.    8.03 40.52 94.86 68.64 92.18  0.   81.46 93.6
+ 63.64]
+[07/16 05:00:23] S3DIS INFO: Test [27]/[68] cloud
+[07/16 05:00:54] S3DIS INFO: [27]/[68] cloud,  test_oa , test_macc, test_miou: 88.58 87.73 74.62, 
+iou per cls is: [ 96.17  97.94  72.8    0.    13.17  75.59  90.09  86.88  96.13 100.
+  84.67  87.97  68.73]
+[07/16 05:00:54] S3DIS INFO: Test [28]/[68] cloud
+[07/16 05:01:06] S3DIS INFO: [28]/[68] cloud,  test_oa , test_macc, test_miou: 88.91 79.70 58.55, 
+iou per cls is: [ 98.07  97.41  85.28   0.    51.76   0.    94.6   84.35  92.21 100.
+   9.85   0.79  46.76]
+[07/16 05:01:06] S3DIS INFO: Test [29]/[68] cloud
+[07/16 05:01:23] S3DIS INFO: [29]/[68] cloud,  test_oa , test_macc, test_miou: 87.40 92.13 63.95, 
+iou per cls is: [ 97.62  97.9   93.58   0.     0.   100.    93.36  42.31   0.   100.
+  59.   100.    47.56]
+[07/16 05:01:23] S3DIS INFO: Test [30]/[68] cloud
+[07/16 05:01:50] S3DIS INFO: [30]/[68] cloud,  test_oa , test_macc, test_miou: 94.73 88.89 69.81, 
+iou per cls is: [ 99.26  98.03  91.36   0.    36.65   0.    83.59  96.06  90.69 100.
+  89.02  54.6   68.22]
+[07/16 05:01:50] S3DIS INFO: Test [31]/[68] cloud
+[07/16 05:02:39] S3DIS INFO: [31]/[68] cloud,  test_oa , test_macc, test_miou: 85.31 85.89 56.49, 
+iou per cls is: [ 93.82  98.27  77.68   0.     0.     0.    74.38  86.79  91.65 100.
+  49.25  24.03  38.47]
+[07/16 05:02:39] S3DIS INFO: Test [32]/[68] cloud
+[07/16 05:02:54] S3DIS INFO: [32]/[68] cloud,  test_oa , test_macc, test_miou: 93.52 90.25 78.16, 
+iou per cls is: [ 97.53  97.4   78.77   0.    41.95  81.69  94.09  82.97  94.64 100.
+  92.38  74.47  80.15]
+[07/16 05:02:54] S3DIS INFO: Test [33]/[68] cloud
+[07/16 05:03:00] S3DIS INFO: [33]/[68] cloud,  test_oa , test_macc, test_miou: 86.56 89.81 57.80, 
+iou per cls is: [ 97.9   95.97  79.81   0.    53.06   0.    55.65  90.76  90.66 100.
+  51.09   0.    36.51]
+[07/16 05:03:00] S3DIS INFO: Test [34]/[68] cloud
+[07/16 05:04:09] S3DIS INFO: [34]/[68] cloud,  test_oa , test_macc, test_miou: 90.29 90.03 67.79, 
+iou per cls is: [ 98.45  98.81  83.02   0.    62.37   0.    95.92  90.85  93.69 100.
+  27.23  94.2   36.78]
+[07/16 05:04:09] S3DIS INFO: Test [35]/[68] cloud
+[07/16 05:04:22] S3DIS INFO: [35]/[68] cloud,  test_oa , test_macc, test_miou: 92.44 87.39 76.05, 
+iou per cls is: [ 96.25  97.44  76.78   0.     3.6   76.25  96.01  84.26  92.7  100.
+  95.89  88.42  81.02]
+[07/16 05:04:22] S3DIS INFO: Test [36]/[68] cloud
+[07/16 05:04:38] S3DIS INFO: [36]/[68] cloud,  test_oa , test_macc, test_miou: 92.16 92.16 78.26, 
+iou per cls is: [ 97.31  96.4   79.47   0.    42.68  70.97  95.39  82.96  89.45 100.
+  95.16  90.03  77.51]
+[07/16 05:04:38] S3DIS INFO: Test [37]/[68] cloud
+[07/16 05:05:24] S3DIS INFO: [37]/[68] cloud,  test_oa , test_macc, test_miou: 83.06 84.79 69.23, 
+iou per cls is: [96.11 95.5  64.94  0.   60.5  71.6  88.47 77.   85.72 70.29 48.42 92.63
+ 48.81]
+[07/16 05:05:24] S3DIS INFO: Test [38]/[68] cloud
+[07/16 05:05:32] S3DIS INFO: [38]/[68] cloud,  test_oa , test_macc, test_miou: 87.04 86.36 65.34, 
+iou per cls is: [ 96.16  95.72  74.1    0.     0.    74.56  91.6   66.11  96.15 100.
+  84.5   13.62  56.94]
+[07/16 05:05:32] S3DIS INFO: Test [39]/[68] cloud
+[07/16 05:05:44] S3DIS INFO: [39]/[68] cloud,  test_oa , test_macc, test_miou: 84.39 79.95 65.51, 
+iou per cls is: [ 94.66  95.86  76.72   0.    46.96  74.99  93.94  68.01  89.91 100.
+  65.72   0.    44.91]
+[07/16 05:05:44] S3DIS INFO: Test [40]/[68] cloud
+[07/16 05:05:57] S3DIS INFO: [40]/[68] cloud,  test_oa , test_macc, test_miou: 91.13 88.44 76.45, 
+iou per cls is: [ 95.35  98.59  80.82   0.    29.53  86.21  86.12  87.74  94.22 100.
+  88.47  83.27  63.54]
+[07/16 05:05:57] S3DIS INFO: Test [41]/[68] cloud
+[07/16 05:06:09] S3DIS INFO: [41]/[68] cloud,  test_oa , test_macc, test_miou: 93.00 92.17 80.23, 
+iou per cls is: [ 96.37  98.91  85.55   0.    72.74  91.54  95.48  81.15  94.07 100.
+  89.05  82.32  55.85]
+[07/16 05:06:09] S3DIS INFO: Test [42]/[68] cloud
+[07/16 05:06:58] S3DIS INFO: [42]/[68] cloud,  test_oa , test_macc, test_miou: 78.20 82.61 67.58, 
+iou per cls is: [ 95.9   96.93  55.36   0.    53.74  63.83  93.48  85.6   86.16 100.
+  17.02  90.36  40.11]
+[07/16 05:06:58] S3DIS INFO: Test [43]/[68] cloud
+[07/16 05:07:10] S3DIS INFO: [43]/[68] cloud,  test_oa , test_macc, test_miou: 92.74 93.14 74.14, 
+iou per cls is: [ 97.62  98.54  72.94   0.     0.    84.11  95.45  83.68  96.38 100.
+  94.17  80.24  60.68]
+[07/16 05:07:10] S3DIS INFO: Test [44]/[68] cloud
+[07/16 05:07:15] S3DIS INFO: [44]/[68] cloud,  test_oa , test_macc, test_miou: 96.39 96.51 86.29, 
+iou per cls is: [ 92.53  97.18  94.68 100.     0.   100.    96.43  85.31  94.41 100.
+  95.23  92.92  73.13]
+[07/16 05:07:15] S3DIS INFO: Test [45]/[68] cloud
+[07/16 05:07:32] S3DIS INFO: [45]/[68] cloud,  test_oa , test_macc, test_miou: 89.73 91.01 70.62, 
+iou per cls is: [ 97.19  99.36  65.47   0.    41.39  89.26  88.91  86.13  94.67 100.
+  85.52   0.    70.17]
+[07/16 05:07:32] S3DIS INFO: Test [46]/[68] cloud
+[07/16 05:07:43] S3DIS INFO: [46]/[68] cloud,  test_oa , test_macc, test_miou: 90.59 90.92 78.74, 
+iou per cls is: [ 94.06  98.45  74.46   0.    47.49  86.66  86.13  86.98  89.97 100.
+  85.27 100.    74.21]
+[07/16 05:07:43] S3DIS INFO: Test [47]/[68] cloud
+[07/16 05:08:02] S3DIS INFO: [47]/[68] cloud,  test_oa , test_macc, test_miou: 94.00 91.71 80.42, 
+iou per cls is: [ 96.14  98.99  85.89   0.    40.28  89.62  96.09  91.94  95.47 100.
+  89.31  91.09  70.68]
+[07/16 05:08:02] S3DIS INFO: Test [48]/[68] cloud
+[07/16 05:08:20] S3DIS INFO: [48]/[68] cloud,  test_oa , test_macc, test_miou: 85.36 87.44 72.55, 
+iou per cls is: [ 94.48  95.84  62.16   0.    49.53  61.85  91.97  68.02  94.29 100.
+  80.72  85.18  59.08]
+[07/16 05:08:20] S3DIS INFO: Test [49]/[68] cloud
+[07/16 05:08:37] S3DIS INFO: [49]/[68] cloud,  test_oa , test_macc, test_miou: 96.64 97.04 87.72, 
+iou per cls is: [ 97.83  96.36  92.08   0.   100.   100.    98.19  94.85  93.09 100.
+  94.24  93.31  80.43]
+[07/16 05:08:37] S3DIS INFO: Test [50]/[68] cloud
+[07/16 05:09:04] S3DIS INFO: [50]/[68] cloud,  test_oa , test_macc, test_miou: 89.38 90.49 53.22, 
+iou per cls is: [98.12 94.8  92.32  0.    0.    0.   94.92 74.92 92.81  0.   19.62 94.09
+ 30.3 ]
+[07/16 05:09:04] S3DIS INFO: Test [51]/[68] cloud
+[07/16 05:11:06] S3DIS INFO: [51]/[68] cloud,  test_oa , test_macc, test_miou: 84.14 82.11 60.03, 
+iou per cls is: [ 74.93  95.06  80.81   0.     8.73 100.    69.14  75.21  83.59   0.
+  74.21  64.35  54.32]
+[07/16 05:11:06] S3DIS INFO: Test [52]/[68] cloud
+[07/16 05:13:33] S3DIS INFO: [52]/[68] cloud,  test_oa , test_macc, test_miou: 76.51 81.79 48.82, 
+iou per cls is: [70.18 94.71 57.52  0.    8.05  0.   84.66 61.85 73.06 68.36 67.04  0.
+ 49.21]
+[07/16 05:13:33] S3DIS INFO: Test [53]/[68] cloud
+[07/16 05:13:49] S3DIS INFO: [53]/[68] cloud,  test_oa , test_macc, test_miou: 89.38 83.95 70.71, 
+iou per cls is: [ 92.06  97.38  92.37   0.   100.     0.    88.99  87.95  92.56 100.
+  36.51  84.88  46.61]
+[07/16 05:13:49] S3DIS INFO: Test [54]/[68] cloud
+[07/16 05:14:02] S3DIS INFO: [54]/[68] cloud,  test_oa , test_macc, test_miou: 94.72 92.23 72.91, 
+iou per cls is: [96.95 98.07 81.78  0.   49.6  85.46 94.12 90.91 96.82  0.   95.75 85.44
+ 72.92]
+[07/16 05:14:02] S3DIS INFO: Test [55]/[68] cloud
+[07/16 05:16:20] S3DIS INFO: [55]/[68] cloud,  test_oa , test_macc, test_miou: 91.37 87.63 59.59, 
+iou per cls is: [96.37 96.99 87.35  0.   48.71  0.   92.5  68.55 81.86  0.   81.55 58.94
+ 61.79]
+[07/16 05:16:20] S3DIS INFO: Test [56]/[68] cloud
+[07/16 05:17:03] S3DIS INFO: [56]/[68] cloud,  test_oa , test_macc, test_miou: 90.76 92.12 68.85, 
+iou per cls is: [97.04 97.81 67.41  0.   37.61 84.4  92.35 88.55 83.62  0.   81.49 87.65
+ 77.13]
+[07/16 05:17:03] S3DIS INFO: Test [57]/[68] cloud
+[07/16 05:17:20] S3DIS INFO: [57]/[68] cloud,  test_oa , test_macc, test_miou: 91.92 91.66 72.32, 
+iou per cls is: [ 96.66  97.91  75.29   0.    53.46  73.45  95.14  86.96  96.71 100.
+  89.31   0.    75.27]
+[07/16 05:17:20] S3DIS INFO: Test [58]/[68] cloud
+[07/16 05:17:31] S3DIS INFO: [58]/[68] cloud,  test_oa , test_macc, test_miou: 95.07 96.87 70.79, 
+iou per cls is: [ 96.33  97.98  87.46   0.     0.    79.58  90.47  91.35  98.9  100.
+  95.04   0.    83.18]
+[07/16 05:17:31] S3DIS INFO: Test [59]/[68] cloud
+[07/16 05:17:43] S3DIS INFO: [59]/[68] cloud,  test_oa , test_macc, test_miou: 91.43 91.73 71.90, 
+iou per cls is: [ 97.54  97.85  71.71   0.     0.    57.89  89.24  83.11  82.18 100.
+  89.26  93.17  72.69]
+[07/16 05:17:43] S3DIS INFO: Test [60]/[68] cloud
+[07/16 05:17:59] S3DIS INFO: [60]/[68] cloud,  test_oa , test_macc, test_miou: 92.13 85.86 73.92, 
+iou per cls is: [ 97.04  97.88  70.63   0.    20.78  69.88  77.95  83.47  93.96 100.
+  95.47  78.21  75.72]
+[07/16 05:17:59] S3DIS INFO: Test [61]/[68] cloud
+[07/16 05:18:17] S3DIS INFO: [61]/[68] cloud,  test_oa , test_macc, test_miou: 93.58 90.26 77.02, 
+iou per cls is: [ 96.49  96.64  80.88   0.    41.52  60.62  96.1   93.38  94.78 100.
+  95.94  93.65  51.2 ]
+[07/16 05:18:17] S3DIS INFO: Test [62]/[68] cloud
+[07/16 05:18:30] S3DIS INFO: [62]/[68] cloud,  test_oa , test_macc, test_miou: 91.97 93.92 65.12, 
+iou per cls is: [95.97 96.76 84.96  0.    0.   73.33 88.97 64.31 96.97 85.43 87.69  0.
+ 72.23]
+[07/16 05:18:30] S3DIS INFO: Test [63]/[68] cloud
+[07/16 05:18:39] S3DIS INFO: [63]/[68] cloud,  test_oa , test_macc, test_miou: 72.68 92.70 46.18, 
+iou per cls is: [ 93.6   97.61  88.89   0.     0.   100.     0.     0.     0.   100.
+   0.   100.    20.31]
+[07/16 05:18:39] S3DIS INFO: Test [64]/[68] cloud
+[07/16 05:18:48] S3DIS INFO: [64]/[68] cloud,  test_oa , test_macc, test_miou: 74.40 76.44 47.12, 
+iou per cls is: [ 87.47  95.87  76.37   0.     1.34   0.    65.4    0.     0.   100.
+  66.63 100.    19.42]
+[07/16 05:18:48] S3DIS INFO: Test [65]/[68] cloud
+[07/16 05:19:03] S3DIS INFO: [65]/[68] cloud,  test_oa , test_macc, test_miou: 76.87 89.71 53.88, 
+iou per cls is: [ 63.59  95.47  62.22   0.     0.     0.    80.64   0.   100.   100.
+  36.14 100.    62.33]
+[07/16 05:19:03] S3DIS INFO: Test [66]/[68] cloud
+[07/16 05:19:05] S3DIS INFO: [66]/[68] cloud,  test_oa , test_macc, test_miou: 90.35 96.89 48.78, 
+iou per cls is: [ 76.56  99.28  92.49   0.     0.     0.    97.28 100.     0.   100.
+   0.     0.    68.51]
+[07/16 05:19:05] S3DIS INFO: Test [67]/[68] cloud
+[07/16 05:19:16] S3DIS INFO: [67]/[68] cloud,  test_oa , test_macc, test_miou: 90.50 90.45 64.13, 
+iou per cls is: [ 86.82  97.33  89.39   0.   100.   100.    43.43  60.98  77.57 100.
+   0.     0.    78.12]
+[07/16 05:19:16] S3DIS INFO: Best ckpt @E54,  test_oa 89.54, test_macc 75.10, test_miou 68.94, 
+iou per cls is: [92.55 96.96 83.15  0.   34.34 58.36 78.44 80.73 89.98 76.35 74.56 73.13
+ 57.66]
+[07/16 05:19:16] S3DIS INFO: save results in log/s3dis/s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN/s3dis-train-pointnext-l-uni-01-ngpus1-20260715-155647-QDVWG4Afgs3tMZqvj7nFsN.csv

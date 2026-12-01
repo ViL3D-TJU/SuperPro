@@ -1,0 +1,2299 @@
+[07/02 14:07:22] ScanNet INFO: dist_url: tcp://localhost:8888
+dist_backend: nccl
+multiprocessing_distributed: False
+ngpus_per_node: 1
+world_size: 1
+launcher: mp
+local_rank: 0
+use_gpu: True
+seed: 8838
+epoch: 0
+epochs: 100
+ignore_index: -100
+val_fn: validate
+deterministic: False
+sync_bn: False
+criterion_args:
+  NAME: CrossEntropy
+  label_smoothing: 0.0
+  ignore_index: -100
+use_mask: False
+grad_norm_clip: 10
+layer_decay: 0
+step_per_update: 1
+start_epoch: 1
+sched_on_epoch: True
+wandb:
+  use_wandb: False
+  project: PointNeXt-ScanNet
+  tags: ['test']
+  name: scannet-train-pointnext-l-20p-OTOC-ngpus2-20260630-194526-XzfVez5x6trnwRUX9CKWKr
+use_amp: False
+use_voting: False
+val_freq: 1
+resume: False
+test: False
+finetune: False
+mode: test
+logname: None
+load_path: None
+print_freq: 50
+save_freq: -1
+root_dir: log/scannet
+pretrained_path: log/scannet/scannet-train-pointnext-l-20p-OTOC-ngpus2-20260630-194526-XzfVez5x6trnwRUX9CKWKr/checkpoint/scannet-train-pointnext-l-20p-OTOC-ngpus2-20260630-194526-XzfVez5x6trnwRUX9CKWKr_ckpt_best.pth
+datatransforms:
+  train: ['RandomRotateZ', 'RandomScale', 'ChromaticAutoContrast', 'RandomDropFeature', 'NumpyChromaticNormalize']
+  val: ['NumpyChromaticNormalize']
+  test: ['PointsToTensor', 'NumpyChromaticNormalize']
+  vote: ['ChromaticDropGPU']
+  kwargs:
+    color_drop: 0.2
+    gravity_dim: 2
+    rotate_dim: 2
+    scale: [0.8, 1.2]
+    mirror: [0.2, -1, -1]
+    angle: 1
+    color_mean: [0.46259782, 0.46253258, 0.46253258]
+    color_std: [0.693565, 0.6852543, 0.68061745]
+feature_keys: pos,x,heights
+dataset:
+  common:
+    NAME: ScanNet
+    data_root: /root/autodl-tmp/ScanNet
+    voxel_size: 0.02
+    rate: 3
+    ignore_index: -100
+  train:
+    split: train
+    voxel_max: 64000
+    loop: 6
+  val:
+    split: val
+    voxel_max: None
+    presample: True
+  test:
+    split: val
+    voxel_max: None
+no_label: False
+num_classes: 20
+batch_size: 2
+val_batch_size: 1
+dataloader:
+  num_workers: 6
+cls_weighed_loss: False
+optimizer:
+  NAME: adamw
+  weight_decay: 0.0001
+lr: 0.001
+min_lr: None
+sched: multistep
+decay_epochs: [70, 90]
+decay_rate: 0.1
+warmup_epochs: 0
+model:
+  NAME: BaseSeg
+  encoder_args:
+    NAME: PointNextEncoder
+    blocks: [1, 3, 5, 3, 3]
+    strides: [1, 4, 4, 4, 4]
+    sa_layers: 1
+    sa_use_res: False
+    width: 32
+    in_channels: 7
+    expansion: 4
+    radius: 0.05
+    nsample: 32
+    aggr_args:
+      feature_type: dp_fj
+      reduction: max
+    group_args:
+      NAME: ballquery
+      normalize_dp: True
+    conv_args:
+      order: conv-norm-act
+    act_args:
+      act: relu
+    norm_args:
+      norm: bn
+  decoder_args:
+    NAME: PointNextDecoder
+  cls_args:
+    NAME: SegHead
+    global_feat: max
+    num_classes: 20
+    in_channels: None
+    norm_args:
+      norm: bn
+rank: 0
+distributed: False
+mp: False
+task_name: scannet
+cfg_basename: pointnext-l-20p-OTOC
+opts: mode=test-dataset.test.split=val
+is_training: False
+run_dir: log/scannet/scannet-train-pointnext-l-20p-OTOC-ngpus2-20260630-194526-XzfVez5x6trnwRUX9CKWKr
+log_dir: log/scannet/scannet-train-pointnext-l-20p-OTOC-ngpus2-20260630-194526-XzfVez5x6trnwRUX9CKWKr
+run_name: scannet-train-pointnext-l-20p-OTOC-ngpus2-20260630-194526-XzfVez5x6trnwRUX9CKWKr
+ckpt_dir: log/scannet/scannet-train-pointnext-l-20p-OTOC-ngpus2-20260630-194526-XzfVez5x6trnwRUX9CKWKr/checkpoint
+code_dir: log/scannet/scannet-train-pointnext-l-20p-OTOC-ngpus2-20260630-194526-XzfVez5x6trnwRUX9CKWKr/code
+log_path: log/scannet/scannet-train-pointnext-l-20p-OTOC-ngpus2-20260630-194526-XzfVez5x6trnwRUX9CKWKr/scannet-train-pointnext-l-20p-OTOC-ngpus2-20260630-194526-XzfVez5x6trnwRUX9CKWKr20260702-140722-7XorLtmEVVSLPbG8RH3CYo.log
+cfg_path: log/scannet/scannet-train-pointnext-l-20p-OTOC-ngpus2-20260630-194526-XzfVez5x6trnwRUX9CKWKr/cfg.yaml
+[07/02 14:07:22] ScanNet INFO: radius: [[0.05], [0.05, 0.1, 0.1], [0.1, 0.2, 0.2, 0.2, 0.2], [0.2, 0.4, 0.4], [0.4, 0.8, 0.8]],
+ nsample: [[32], [32, 32, 32], [32, 32, 32, 32, 32], [32, 32, 32], [32, 32, 32]]
+[07/02 14:07:22] ScanNet INFO: NAME: ballquery
+normalize_dp: True
+radius: 0.05
+nsample: 32
+[07/02 14:07:22] ScanNet INFO: NAME: ballquery
+normalize_dp: True
+radius: 0.1
+nsample: 32
+[07/02 14:07:22] ScanNet INFO: NAME: ballquery
+normalize_dp: True
+radius: 0.1
+nsample: 32
+[07/02 14:07:22] ScanNet INFO: NAME: ballquery
+normalize_dp: True
+radius: 0.1
+nsample: 32
+[07/02 14:07:22] ScanNet INFO: NAME: ballquery
+normalize_dp: True
+radius: 0.2
+nsample: 32
+[07/02 14:07:22] ScanNet INFO: NAME: ballquery
+normalize_dp: True
+radius: 0.2
+nsample: 32
+[07/02 14:07:22] ScanNet INFO: NAME: ballquery
+normalize_dp: True
+radius: 0.2
+nsample: 32
+[07/02 14:07:22] ScanNet INFO: NAME: ballquery
+normalize_dp: True
+radius: 0.2
+nsample: 32
+[07/02 14:07:22] ScanNet INFO: NAME: ballquery
+normalize_dp: True
+radius: 0.2
+nsample: 32
+[07/02 14:07:22] ScanNet INFO: NAME: ballquery
+normalize_dp: True
+radius: 0.4
+nsample: 32
+[07/02 14:07:22] ScanNet INFO: NAME: ballquery
+normalize_dp: True
+radius: 0.4
+nsample: 32
+[07/02 14:07:22] ScanNet INFO: NAME: ballquery
+normalize_dp: True
+radius: 0.4
+nsample: 32
+[07/02 14:07:22] ScanNet INFO: NAME: ballquery
+normalize_dp: True
+radius: 0.8
+nsample: 32
+[07/02 14:07:22] ScanNet INFO: NAME: ballquery
+normalize_dp: True
+radius: 0.8
+nsample: 32
+[07/02 14:07:22] ScanNet INFO: PropagationModule initialized with k=256, k1=32, init_mu=0.1,radius_1=0.4,radius_2=0.2
+[07/02 14:07:23] ScanNet INFO: BaseSeg(
+  (encoder): PointNextEncoder(
+    (abs_pos_encoder): Sequential(
+      (0): Sequential(
+        (0): Conv1d(3, 16, kernel_size=(1,), stride=(1,), bias=False)
+        (1): BatchNorm1d(16, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (2): ReLU(inplace=True)
+      )
+      (1): Sequential(
+        (0): Conv1d(16, 7, kernel_size=(1,), stride=(1,), bias=False)
+        (1): BatchNorm1d(7, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      )
+    )
+    (encoder): Sequential(
+      (0): Sequential(
+        (0): SetAbstraction(
+          (convs): Sequential(
+            (0): Sequential(
+              (0): Conv1d(7, 32, kernel_size=(1,), stride=(1,))
+            )
+          )
+        )
+      )
+      (1): Sequential(
+        (0): SetAbstraction(
+          (posencoder): Sequential(
+            (0): Sequential(
+              (0): Conv2d(3, 16, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (1): BatchNorm2d(16, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv2d(16, 32, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (1): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+            )
+          )
+          (convs): Sequential(
+            (0): Sequential(
+              (0): Conv2d(35, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+          )
+          (grouper): QueryAndGroup()
+        )
+        (1): InvResMLP(
+          (convs): LocalAggregation(
+            (posencoder): Sequential(
+              (0): Sequential(
+                (0): Conv2d(3, 32, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+              (1): Sequential(
+                (0): Conv2d(32, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+            )
+            (convs): Sequential(
+              (0): Sequential(
+                (0): Conv2d(67, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+            )
+            (grouper): QueryAndGroup()
+          )
+          (pwconv): Sequential(
+            (0): Sequential(
+              (0): Conv1d(64, 256, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv1d(256, 64, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+            )
+          )
+          (act): ReLU(inplace=True)
+        )
+        (2): InvResMLP(
+          (convs): LocalAggregation(
+            (posencoder): Sequential(
+              (0): Sequential(
+                (0): Conv2d(3, 32, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+              (1): Sequential(
+                (0): Conv2d(32, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+            )
+            (convs): Sequential(
+              (0): Sequential(
+                (0): Conv2d(67, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+            )
+            (grouper): QueryAndGroup()
+          )
+          (pwconv): Sequential(
+            (0): Sequential(
+              (0): Conv1d(64, 256, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv1d(256, 64, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+            )
+          )
+          (act): ReLU(inplace=True)
+        )
+      )
+      (2): Sequential(
+        (0): SetAbstraction(
+          (posencoder): Sequential(
+            (0): Sequential(
+              (0): Conv2d(3, 32, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (1): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv2d(32, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+            )
+          )
+          (convs): Sequential(
+            (0): Sequential(
+              (0): Conv2d(67, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+          )
+          (grouper): QueryAndGroup()
+        )
+        (1): InvResMLP(
+          (convs): LocalAggregation(
+            (posencoder): Sequential(
+              (0): Sequential(
+                (0): Conv2d(3, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+              (1): Sequential(
+                (0): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+            )
+            (convs): Sequential(
+              (0): Sequential(
+                (0): Conv2d(131, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+            )
+            (grouper): QueryAndGroup()
+          )
+          (pwconv): Sequential(
+            (0): Sequential(
+              (0): Conv1d(128, 512, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv1d(512, 128, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+            )
+          )
+          (act): ReLU(inplace=True)
+        )
+        (2): InvResMLP(
+          (convs): LocalAggregation(
+            (posencoder): Sequential(
+              (0): Sequential(
+                (0): Conv2d(3, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+              (1): Sequential(
+                (0): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+            )
+            (convs): Sequential(
+              (0): Sequential(
+                (0): Conv2d(131, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+            )
+            (grouper): QueryAndGroup()
+          )
+          (pwconv): Sequential(
+            (0): Sequential(
+              (0): Conv1d(128, 512, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv1d(512, 128, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+            )
+          )
+          (act): ReLU(inplace=True)
+        )
+        (3): InvResMLP(
+          (convs): LocalAggregation(
+            (posencoder): Sequential(
+              (0): Sequential(
+                (0): Conv2d(3, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+              (1): Sequential(
+                (0): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+            )
+            (convs): Sequential(
+              (0): Sequential(
+                (0): Conv2d(131, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+            )
+            (grouper): QueryAndGroup()
+          )
+          (pwconv): Sequential(
+            (0): Sequential(
+              (0): Conv1d(128, 512, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv1d(512, 128, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+            )
+          )
+          (act): ReLU(inplace=True)
+        )
+        (4): InvResMLP(
+          (convs): LocalAggregation(
+            (posencoder): Sequential(
+              (0): Sequential(
+                (0): Conv2d(3, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+              (1): Sequential(
+                (0): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+            )
+            (convs): Sequential(
+              (0): Sequential(
+                (0): Conv2d(131, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+            )
+            (grouper): QueryAndGroup()
+          )
+          (pwconv): Sequential(
+            (0): Sequential(
+              (0): Conv1d(128, 512, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv1d(512, 128, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+            )
+          )
+          (act): ReLU(inplace=True)
+        )
+      )
+      (3): Sequential(
+        (0): SetAbstraction(
+          (posencoder): Sequential(
+            (0): Sequential(
+              (0): Conv2d(3, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+            )
+          )
+          (convs): Sequential(
+            (0): Sequential(
+              (0): Conv2d(131, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+          )
+          (grouper): QueryAndGroup()
+        )
+        (1): InvResMLP(
+          (convs): LocalAggregation(
+            (posencoder): Sequential(
+              (0): Sequential(
+                (0): Conv2d(3, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+              (1): Sequential(
+                (0): Conv2d(128, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+            )
+            (convs): Sequential(
+              (0): Sequential(
+                (0): Conv2d(259, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+            )
+            (grouper): QueryAndGroup()
+          )
+          (pwconv): Sequential(
+            (0): Sequential(
+              (0): Conv1d(256, 1024, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv1d(1024, 256, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+            )
+          )
+          (act): ReLU(inplace=True)
+        )
+        (2): InvResMLP(
+          (convs): LocalAggregation(
+            (posencoder): Sequential(
+              (0): Sequential(
+                (0): Conv2d(3, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+              (1): Sequential(
+                (0): Conv2d(128, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+            )
+            (convs): Sequential(
+              (0): Sequential(
+                (0): Conv2d(259, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+            )
+            (grouper): QueryAndGroup()
+          )
+          (pwconv): Sequential(
+            (0): Sequential(
+              (0): Conv1d(256, 1024, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv1d(1024, 256, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+            )
+          )
+          (act): ReLU(inplace=True)
+        )
+      )
+      (4): Sequential(
+        (0): SetAbstraction(
+          (posencoder): Sequential(
+            (0): Sequential(
+              (0): Conv2d(3, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv2d(128, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+            )
+          )
+          (convs): Sequential(
+            (0): Sequential(
+              (0): Conv2d(259, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+          )
+          (grouper): QueryAndGroup()
+        )
+        (1): InvResMLP(
+          (convs): LocalAggregation(
+            (posencoder): Sequential(
+              (0): Sequential(
+                (0): Conv2d(3, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+              (1): Sequential(
+                (0): Conv2d(256, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+            )
+            (convs): Sequential(
+              (0): Sequential(
+                (0): Conv2d(515, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+            )
+            (grouper): QueryAndGroup()
+          )
+          (pwconv): Sequential(
+            (0): Sequential(
+              (0): Conv1d(512, 2048, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv1d(2048, 512, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+            )
+          )
+          (act): ReLU(inplace=True)
+        )
+        (2): InvResMLP(
+          (convs): LocalAggregation(
+            (posencoder): Sequential(
+              (0): Sequential(
+                (0): Conv2d(3, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+              (1): Sequential(
+                (0): Conv2d(256, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+            )
+            (convs): Sequential(
+              (0): Sequential(
+                (0): Conv2d(515, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (2): ReLU(inplace=True)
+              )
+            )
+            (grouper): QueryAndGroup()
+          )
+          (pwconv): Sequential(
+            (0): Sequential(
+              (0): Conv1d(512, 2048, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv1d(2048, 512, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+            )
+          )
+          (act): ReLU(inplace=True)
+        )
+      )
+    )
+  )
+  (decoder): PointNextDecoder(
+    (decoder): Sequential(
+      (0): Sequential(
+        (0): FeaturePropogation(
+          (convs): Sequential(
+            (0): Sequential(
+              (0): Conv1d(96, 32, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv1d(32, 32, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+          )
+        )
+      )
+      (1): Sequential(
+        (0): FeaturePropogation(
+          (convs): Sequential(
+            (0): Sequential(
+              (0): Conv1d(192, 64, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv1d(64, 64, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+          )
+        )
+      )
+      (2): Sequential(
+        (0): FeaturePropogation(
+          (convs): Sequential(
+            (0): Sequential(
+              (0): Conv1d(384, 128, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv1d(128, 128, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+          )
+        )
+      )
+      (3): Sequential(
+        (0): FeaturePropogation(
+          (convs): Sequential(
+            (0): Sequential(
+              (0): Conv1d(768, 256, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (1): Sequential(
+              (0): Conv1d(256, 256, kernel_size=(1,), stride=(1,), bias=False)
+              (1): BatchNorm1d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+          )
+        )
+      )
+    )
+  )
+  (propagation): PropagationModule(
+    (pos_encoder): Sequential(
+      (0): Sequential(
+        (0): Conv1d(3, 16, kernel_size=(1,), stride=(1,), bias=False)
+        (1): BatchNorm1d(16, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (2): ReLU(inplace=True)
+      )
+      (1): Sequential(
+        (0): Conv1d(16, 32, kernel_size=(1,), stride=(1,), bias=False)
+        (1): BatchNorm1d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      )
+    )
+    (pos_encoder_1): Sequential(
+      (0): Sequential(
+        (0): Conv1d(3, 16, kernel_size=(1,), stride=(1,), bias=False)
+        (1): BatchNorm1d(16, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (2): ReLU(inplace=True)
+      )
+      (1): Sequential(
+        (0): Conv1d(16, 32, kernel_size=(1,), stride=(1,), bias=False)
+        (1): BatchNorm1d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      )
+    )
+    (mlp_proj1): Sequential(
+      (0): Linear(in_features=32, out_features=8, bias=True)
+      (1): ReLU(inplace=True)
+      (2): Linear(in_features=8, out_features=8, bias=True)
+    )
+    (mlp_proj2): Sequential(
+      (0): Linear(in_features=32, out_features=8, bias=True)
+      (1): ReLU(inplace=True)
+      (2): Linear(in_features=8, out_features=8, bias=True)
+    )
+  )
+  (head): SegHead(
+    (head): Sequential(
+      (0): Sequential(
+        (0): Conv1d(64, 64, kernel_size=(1,), stride=(1,), bias=False)
+        (1): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (2): ReLU(inplace=True)
+      )
+      (1): Dropout(p=0.5, inplace=False)
+      (2): Sequential(
+        (0): Conv1d(64, 20, kernel_size=(1,), stride=(1,))
+      )
+    )
+  )
+)
+[07/02 14:07:23] ScanNet INFO: Number of params: 7.5514 M
+[07/02 14:07:23] ScanNet INFO: Param groups = {
+  "decay": {
+    "weight_decay": 0.0001,
+    "params": [
+      "encoder.abs_pos_encoder.0.0.weight",
+      "encoder.abs_pos_encoder.1.0.weight",
+      "encoder.encoder.0.0.convs.0.0.weight",
+      "encoder.encoder.1.0.posencoder.0.0.weight",
+      "encoder.encoder.1.0.posencoder.1.0.weight",
+      "encoder.encoder.1.0.convs.0.0.weight",
+      "encoder.encoder.1.1.convs.posencoder.0.0.weight",
+      "encoder.encoder.1.1.convs.posencoder.1.0.weight",
+      "encoder.encoder.1.1.convs.convs.0.0.weight",
+      "encoder.encoder.1.1.pwconv.0.0.weight",
+      "encoder.encoder.1.1.pwconv.1.0.weight",
+      "encoder.encoder.1.2.convs.posencoder.0.0.weight",
+      "encoder.encoder.1.2.convs.posencoder.1.0.weight",
+      "encoder.encoder.1.2.convs.convs.0.0.weight",
+      "encoder.encoder.1.2.pwconv.0.0.weight",
+      "encoder.encoder.1.2.pwconv.1.0.weight",
+      "encoder.encoder.2.0.posencoder.0.0.weight",
+      "encoder.encoder.2.0.posencoder.1.0.weight",
+      "encoder.encoder.2.0.convs.0.0.weight",
+      "encoder.encoder.2.1.convs.posencoder.0.0.weight",
+      "encoder.encoder.2.1.convs.posencoder.1.0.weight",
+      "encoder.encoder.2.1.convs.convs.0.0.weight",
+      "encoder.encoder.2.1.pwconv.0.0.weight",
+      "encoder.encoder.2.1.pwconv.1.0.weight",
+      "encoder.encoder.2.2.convs.posencoder.0.0.weight",
+      "encoder.encoder.2.2.convs.posencoder.1.0.weight",
+      "encoder.encoder.2.2.convs.convs.0.0.weight",
+      "encoder.encoder.2.2.pwconv.0.0.weight",
+      "encoder.encoder.2.2.pwconv.1.0.weight",
+      "encoder.encoder.2.3.convs.posencoder.0.0.weight",
+      "encoder.encoder.2.3.convs.posencoder.1.0.weight",
+      "encoder.encoder.2.3.convs.convs.0.0.weight",
+      "encoder.encoder.2.3.pwconv.0.0.weight",
+      "encoder.encoder.2.3.pwconv.1.0.weight",
+      "encoder.encoder.2.4.convs.posencoder.0.0.weight",
+      "encoder.encoder.2.4.convs.posencoder.1.0.weight",
+      "encoder.encoder.2.4.convs.convs.0.0.weight",
+      "encoder.encoder.2.4.pwconv.0.0.weight",
+      "encoder.encoder.2.4.pwconv.1.0.weight",
+      "encoder.encoder.3.0.posencoder.0.0.weight",
+      "encoder.encoder.3.0.posencoder.1.0.weight",
+      "encoder.encoder.3.0.convs.0.0.weight",
+      "encoder.encoder.3.1.convs.posencoder.0.0.weight",
+      "encoder.encoder.3.1.convs.posencoder.1.0.weight",
+      "encoder.encoder.3.1.convs.convs.0.0.weight",
+      "encoder.encoder.3.1.pwconv.0.0.weight",
+      "encoder.encoder.3.1.pwconv.1.0.weight",
+      "encoder.encoder.3.2.convs.posencoder.0.0.weight",
+      "encoder.encoder.3.2.convs.posencoder.1.0.weight",
+      "encoder.encoder.3.2.convs.convs.0.0.weight",
+      "encoder.encoder.3.2.pwconv.0.0.weight",
+      "encoder.encoder.3.2.pwconv.1.0.weight",
+      "encoder.encoder.4.0.posencoder.0.0.weight",
+      "encoder.encoder.4.0.posencoder.1.0.weight",
+      "encoder.encoder.4.0.convs.0.0.weight",
+      "encoder.encoder.4.1.convs.posencoder.0.0.weight",
+      "encoder.encoder.4.1.convs.posencoder.1.0.weight",
+      "encoder.encoder.4.1.convs.convs.0.0.weight",
+      "encoder.encoder.4.1.pwconv.0.0.weight",
+      "encoder.encoder.4.1.pwconv.1.0.weight",
+      "encoder.encoder.4.2.convs.posencoder.0.0.weight",
+      "encoder.encoder.4.2.convs.posencoder.1.0.weight",
+      "encoder.encoder.4.2.convs.convs.0.0.weight",
+      "encoder.encoder.4.2.pwconv.0.0.weight",
+      "encoder.encoder.4.2.pwconv.1.0.weight",
+      "decoder.decoder.0.0.convs.0.0.weight",
+      "decoder.decoder.0.0.convs.1.0.weight",
+      "decoder.decoder.1.0.convs.0.0.weight",
+      "decoder.decoder.1.0.convs.1.0.weight",
+      "decoder.decoder.2.0.convs.0.0.weight",
+      "decoder.decoder.2.0.convs.1.0.weight",
+      "decoder.decoder.3.0.convs.0.0.weight",
+      "decoder.decoder.3.0.convs.1.0.weight",
+      "propagation.mu_raw",
+      "propagation.pos_encoder.0.0.weight",
+      "propagation.pos_encoder.1.0.weight",
+      "propagation.pos_encoder_1.0.0.weight",
+      "propagation.pos_encoder_1.1.0.weight",
+      "propagation.mlp_proj1.0.weight",
+      "propagation.mlp_proj1.2.weight",
+      "propagation.mlp_proj2.0.weight",
+      "propagation.mlp_proj2.2.weight",
+      "head.head.0.0.weight",
+      "head.head.2.0.weight"
+    ],
+    "lr_scale": 1.0
+  },
+  "no_decay": {
+    "weight_decay": 0.0,
+    "params": [
+      "encoder.abs_pos_encoder.0.1.weight",
+      "encoder.abs_pos_encoder.0.1.bias",
+      "encoder.abs_pos_encoder.1.1.weight",
+      "encoder.abs_pos_encoder.1.1.bias",
+      "encoder.encoder.0.0.convs.0.0.bias",
+      "encoder.encoder.1.0.posencoder.0.1.weight",
+      "encoder.encoder.1.0.posencoder.0.1.bias",
+      "encoder.encoder.1.0.posencoder.1.1.weight",
+      "encoder.encoder.1.0.posencoder.1.1.bias",
+      "encoder.encoder.1.0.convs.0.1.weight",
+      "encoder.encoder.1.0.convs.0.1.bias",
+      "encoder.encoder.1.1.convs.posencoder.0.1.weight",
+      "encoder.encoder.1.1.convs.posencoder.0.1.bias",
+      "encoder.encoder.1.1.convs.posencoder.1.1.weight",
+      "encoder.encoder.1.1.convs.posencoder.1.1.bias",
+      "encoder.encoder.1.1.convs.convs.0.1.weight",
+      "encoder.encoder.1.1.convs.convs.0.1.bias",
+      "encoder.encoder.1.1.pwconv.0.1.weight",
+      "encoder.encoder.1.1.pwconv.0.1.bias",
+      "encoder.encoder.1.1.pwconv.1.1.weight",
+      "encoder.encoder.1.1.pwconv.1.1.bias",
+      "encoder.encoder.1.2.convs.posencoder.0.1.weight",
+      "encoder.encoder.1.2.convs.posencoder.0.1.bias",
+      "encoder.encoder.1.2.convs.posencoder.1.1.weight",
+      "encoder.encoder.1.2.convs.posencoder.1.1.bias",
+      "encoder.encoder.1.2.convs.convs.0.1.weight",
+      "encoder.encoder.1.2.convs.convs.0.1.bias",
+      "encoder.encoder.1.2.pwconv.0.1.weight",
+      "encoder.encoder.1.2.pwconv.0.1.bias",
+      "encoder.encoder.1.2.pwconv.1.1.weight",
+      "encoder.encoder.1.2.pwconv.1.1.bias",
+      "encoder.encoder.2.0.posencoder.0.1.weight",
+      "encoder.encoder.2.0.posencoder.0.1.bias",
+      "encoder.encoder.2.0.posencoder.1.1.weight",
+      "encoder.encoder.2.0.posencoder.1.1.bias",
+      "encoder.encoder.2.0.convs.0.1.weight",
+      "encoder.encoder.2.0.convs.0.1.bias",
+      "encoder.encoder.2.1.convs.posencoder.0.1.weight",
+      "encoder.encoder.2.1.convs.posencoder.0.1.bias",
+      "encoder.encoder.2.1.convs.posencoder.1.1.weight",
+      "encoder.encoder.2.1.convs.posencoder.1.1.bias",
+      "encoder.encoder.2.1.convs.convs.0.1.weight",
+      "encoder.encoder.2.1.convs.convs.0.1.bias",
+      "encoder.encoder.2.1.pwconv.0.1.weight",
+      "encoder.encoder.2.1.pwconv.0.1.bias",
+      "encoder.encoder.2.1.pwconv.1.1.weight",
+      "encoder.encoder.2.1.pwconv.1.1.bias",
+      "encoder.encoder.2.2.convs.posencoder.0.1.weight",
+      "encoder.encoder.2.2.convs.posencoder.0.1.bias",
+      "encoder.encoder.2.2.convs.posencoder.1.1.weight",
+      "encoder.encoder.2.2.convs.posencoder.1.1.bias",
+      "encoder.encoder.2.2.convs.convs.0.1.weight",
+      "encoder.encoder.2.2.convs.convs.0.1.bias",
+      "encoder.encoder.2.2.pwconv.0.1.weight",
+      "encoder.encoder.2.2.pwconv.0.1.bias",
+      "encoder.encoder.2.2.pwconv.1.1.weight",
+      "encoder.encoder.2.2.pwconv.1.1.bias",
+      "encoder.encoder.2.3.convs.posencoder.0.1.weight",
+      "encoder.encoder.2.3.convs.posencoder.0.1.bias",
+      "encoder.encoder.2.3.convs.posencoder.1.1.weight",
+      "encoder.encoder.2.3.convs.posencoder.1.1.bias",
+      "encoder.encoder.2.3.convs.convs.0.1.weight",
+      "encoder.encoder.2.3.convs.convs.0.1.bias",
+      "encoder.encoder.2.3.pwconv.0.1.weight",
+      "encoder.encoder.2.3.pwconv.0.1.bias",
+      "encoder.encoder.2.3.pwconv.1.1.weight",
+      "encoder.encoder.2.3.pwconv.1.1.bias",
+      "encoder.encoder.2.4.convs.posencoder.0.1.weight",
+      "encoder.encoder.2.4.convs.posencoder.0.1.bias",
+      "encoder.encoder.2.4.convs.posencoder.1.1.weight",
+      "encoder.encoder.2.4.convs.posencoder.1.1.bias",
+      "encoder.encoder.2.4.convs.convs.0.1.weight",
+      "encoder.encoder.2.4.convs.convs.0.1.bias",
+      "encoder.encoder.2.4.pwconv.0.1.weight",
+      "encoder.encoder.2.4.pwconv.0.1.bias",
+      "encoder.encoder.2.4.pwconv.1.1.weight",
+      "encoder.encoder.2.4.pwconv.1.1.bias",
+      "encoder.encoder.3.0.posencoder.0.1.weight",
+      "encoder.encoder.3.0.posencoder.0.1.bias",
+      "encoder.encoder.3.0.posencoder.1.1.weight",
+      "encoder.encoder.3.0.posencoder.1.1.bias",
+      "encoder.encoder.3.0.convs.0.1.weight",
+      "encoder.encoder.3.0.convs.0.1.bias",
+      "encoder.encoder.3.1.convs.posencoder.0.1.weight",
+      "encoder.encoder.3.1.convs.posencoder.0.1.bias",
+      "encoder.encoder.3.1.convs.posencoder.1.1.weight",
+      "encoder.encoder.3.1.convs.posencoder.1.1.bias",
+      "encoder.encoder.3.1.convs.convs.0.1.weight",
+      "encoder.encoder.3.1.convs.convs.0.1.bias",
+      "encoder.encoder.3.1.pwconv.0.1.weight",
+      "encoder.encoder.3.1.pwconv.0.1.bias",
+      "encoder.encoder.3.1.pwconv.1.1.weight",
+      "encoder.encoder.3.1.pwconv.1.1.bias",
+      "encoder.encoder.3.2.convs.posencoder.0.1.weight",
+      "encoder.encoder.3.2.convs.posencoder.0.1.bias",
+      "encoder.encoder.3.2.convs.posencoder.1.1.weight",
+      "encoder.encoder.3.2.convs.posencoder.1.1.bias",
+      "encoder.encoder.3.2.convs.convs.0.1.weight",
+      "encoder.encoder.3.2.convs.convs.0.1.bias",
+      "encoder.encoder.3.2.pwconv.0.1.weight",
+      "encoder.encoder.3.2.pwconv.0.1.bias",
+      "encoder.encoder.3.2.pwconv.1.1.weight",
+      "encoder.encoder.3.2.pwconv.1.1.bias",
+      "encoder.encoder.4.0.posencoder.0.1.weight",
+      "encoder.encoder.4.0.posencoder.0.1.bias",
+      "encoder.encoder.4.0.posencoder.1.1.weight",
+      "encoder.encoder.4.0.posencoder.1.1.bias",
+      "encoder.encoder.4.0.convs.0.1.weight",
+      "encoder.encoder.4.0.convs.0.1.bias",
+      "encoder.encoder.4.1.convs.posencoder.0.1.weight",
+      "encoder.encoder.4.1.convs.posencoder.0.1.bias",
+      "encoder.encoder.4.1.convs.posencoder.1.1.weight",
+      "encoder.encoder.4.1.convs.posencoder.1.1.bias",
+      "encoder.encoder.4.1.convs.convs.0.1.weight",
+      "encoder.encoder.4.1.convs.convs.0.1.bias",
+      "encoder.encoder.4.1.pwconv.0.1.weight",
+      "encoder.encoder.4.1.pwconv.0.1.bias",
+      "encoder.encoder.4.1.pwconv.1.1.weight",
+      "encoder.encoder.4.1.pwconv.1.1.bias",
+      "encoder.encoder.4.2.convs.posencoder.0.1.weight",
+      "encoder.encoder.4.2.convs.posencoder.0.1.bias",
+      "encoder.encoder.4.2.convs.posencoder.1.1.weight",
+      "encoder.encoder.4.2.convs.posencoder.1.1.bias",
+      "encoder.encoder.4.2.convs.convs.0.1.weight",
+      "encoder.encoder.4.2.convs.convs.0.1.bias",
+      "encoder.encoder.4.2.pwconv.0.1.weight",
+      "encoder.encoder.4.2.pwconv.0.1.bias",
+      "encoder.encoder.4.2.pwconv.1.1.weight",
+      "encoder.encoder.4.2.pwconv.1.1.bias",
+      "decoder.decoder.0.0.convs.0.1.weight",
+      "decoder.decoder.0.0.convs.0.1.bias",
+      "decoder.decoder.0.0.convs.1.1.weight",
+      "decoder.decoder.0.0.convs.1.1.bias",
+      "decoder.decoder.1.0.convs.0.1.weight",
+      "decoder.decoder.1.0.convs.0.1.bias",
+      "decoder.decoder.1.0.convs.1.1.weight",
+      "decoder.decoder.1.0.convs.1.1.bias",
+      "decoder.decoder.2.0.convs.0.1.weight",
+      "decoder.decoder.2.0.convs.0.1.bias",
+      "decoder.decoder.2.0.convs.1.1.weight",
+      "decoder.decoder.2.0.convs.1.1.bias",
+      "decoder.decoder.3.0.convs.0.1.weight",
+      "decoder.decoder.3.0.convs.0.1.bias",
+      "decoder.decoder.3.0.convs.1.1.weight",
+      "decoder.decoder.3.0.convs.1.1.bias",
+      "propagation.pos_encoder.0.1.weight",
+      "propagation.pos_encoder.0.1.bias",
+      "propagation.pos_encoder.1.1.weight",
+      "propagation.pos_encoder.1.1.bias",
+      "propagation.pos_encoder_1.0.1.weight",
+      "propagation.pos_encoder_1.0.1.bias",
+      "propagation.pos_encoder_1.1.1.weight",
+      "propagation.pos_encoder_1.1.1.bias",
+      "propagation.mlp_proj1.0.bias",
+      "propagation.mlp_proj1.2.bias",
+      "propagation.mlp_proj2.0.bias",
+      "propagation.mlp_proj2.2.bias",
+      "head.head.0.1.weight",
+      "head.head.0.1.bias",
+      "head.head.2.0.bias"
+    ],
+    "lr_scale": 1.0
+  }
+}
+[07/02 14:07:23] ScanNet INFO: Totally 312 samples in val set.
+[07/02 14:07:23] ScanNet INFO: length of validation dataset: 312
+[07/02 14:07:23] ScanNet INFO: number of classes of the dataset: 20
+[07/02 14:07:24] ScanNet INFO: Successful Loading the ckpt from log/scannet/scannet-train-pointnext-l-20p-OTOC-ngpus2-20260630-194526-XzfVez5x6trnwRUX9CKWKr/checkpoint/scannet-train-pointnext-l-20p-OTOC-ngpus2-20260630-194526-XzfVez5x6trnwRUX9CKWKr_ckpt_best.pth
+[07/02 14:07:24] ScanNet INFO: ckpts @ 73 epoch( {'best_val': 64.71239471435547} )
+[07/02 14:07:24] ScanNet INFO: length of test dataset: 312
+[07/02 14:07:24] ScanNet INFO: Test [0]/[312] cloud
+[07/02 14:07:42] ScanNet INFO: [0]/[312] cloud,  test_oa , test_macc, test_miou: 82.65 81.17 69.50, 
+iou per cls is: [ 69.44  96.97  45.69 100.    79.28 100.    66.32  78.52  74.53 100.
+ 100.    31.54   0.   100.     1.85 100.   100.     9.72 100.    36.16]
+[07/02 14:07:42] ScanNet INFO: Test [1]/[312] cloud
+[07/02 14:07:57] ScanNet INFO: [1]/[312] cloud,  test_oa , test_macc, test_miou: 81.89 83.59 55.46, 
+iou per cls is: [ 69.33  96.53  32.84   0.    93.66   0.    85.24  88.6   45.85   0.
+ 100.    13.88 100.     0.     0.   100.   100.    52.75 100.    30.53]
+[07/02 14:07:57] ScanNet INFO: Test [2]/[312] cloud
+[07/02 14:08:10] ScanNet INFO: [2]/[312] cloud,  test_oa , test_macc, test_miou: 96.18 99.05 86.60, 
+iou per cls is: [ 91.44  95.7  100.   100.    96.26 100.    89.19 100.    59.42 100.
+ 100.   100.   100.     0.   100.   100.   100.   100.   100.     0.  ]
+[07/02 14:08:10] ScanNet INFO: Test [3]/[312] cloud
+[07/02 14:08:16] ScanNet INFO: [3]/[312] cloud,  test_oa , test_macc, test_miou: 77.77 90.01 66.18, 
+iou per cls is: [ 74.35  93.16   0.   100.    18.41  88.42 100.    22.7    0.     0.
+ 100.   100.   100.   100.     0.   100.   100.   100.   100.    26.57]
+[07/02 14:08:16] ScanNet INFO: Test [4]/[312] cloud
+[07/02 14:08:24] ScanNet INFO: [4]/[312] cloud,  test_oa , test_macc, test_miou: 79.65 89.82 61.87, 
+iou per cls is: [ 80.38  95.43   0.     0.    18.18  44.01 100.    62.75   0.     0.
+ 100.   100.   100.   100.     0.   100.   100.   100.   100.    36.72]
+[07/02 14:08:24] ScanNet INFO: Test [5]/[312] cloud
+[07/02 14:08:33] ScanNet INFO: [5]/[312] cloud,  test_oa , test_macc, test_miou: 87.33 90.43 72.50, 
+iou per cls is: [ 86.34  92.54  37.69 100.    94.36  90.25   0.    77.37  53.77   0.
+   0.   100.    69.49 100.   100.   100.   100.   100.   100.    48.21]
+[07/02 14:08:33] ScanNet INFO: Test [6]/[312] cloud
+[07/02 14:08:41] ScanNet INFO: [6]/[312] cloud,  test_oa , test_macc, test_miou: 86.19 89.00 69.57, 
+iou per cls is: [ 90.19  94.59  46.06   0.    96.9   90.02   1.83  89.46  45.02   0.
+ 100.   100.    37.27 100.   100.   100.   100.   100.   100.     0.  ]
+[07/02 14:08:41] ScanNet INFO: Test [7]/[312] cloud
+[07/02 14:08:51] ScanNet INFO: [7]/[312] cloud,  test_oa , test_macc, test_miou: 87.95 93.22 80.23, 
+iou per cls is: [ 92.91  90.99  40.36 100.    80.45  92.17   0.    91.13  69.46   0.
+ 100.   100.    47.14 100.   100.   100.   100.   100.   100.   100.  ]
+[07/02 14:08:51] ScanNet INFO: Test [8]/[312] cloud
+[07/02 14:09:16] ScanNet INFO: [8]/[312] cloud,  test_oa , test_macc, test_miou: 92.66 93.71 82.06, 
+iou per cls is: [ 78.77  95.65 100.   100.    92.69   0.    84.21  92.77  46.55  92.89
+ 100.   100.     0.   100.   100.   100.   100.   100.   100.    57.76]
+[07/02 14:09:16] ScanNet INFO: Test [9]/[312] cloud
+[07/02 14:09:37] ScanNet INFO: [9]/[312] cloud,  test_oa , test_macc, test_miou: 93.21 93.33 76.78, 
+iou per cls is: [ 81.5   96.32   0.   100.    90.43   0.    81.85  95.71  63.8   94.84
+ 100.   100.     0.   100.   100.   100.   100.   100.   100.    31.09]
+[07/02 14:09:37] ScanNet INFO: Test [10]/[312] cloud
+[07/02 14:10:02] ScanNet INFO: [10]/[312] cloud,  test_oa , test_macc, test_miou: 94.36 93.79 77.35, 
+iou per cls is: [ 84.43  95.88   0.   100.    94.56   0.    84.17  92.37  58.04  93.77
+ 100.   100.     0.   100.   100.   100.   100.   100.   100.    43.85]
+[07/02 14:10:02] ScanNet INFO: Test [11]/[312] cloud
+[07/02 14:10:12] ScanNet INFO: [11]/[312] cloud,  test_oa , test_macc, test_miou: 84.56 73.14 55.13, 
+iou per cls is: [ 81.02  91.93   0.    62.32  85.42   0.     0.14  69.28   0.   100.
+   0.   100.    65.04  89.91 100.    70.43  18.8   85.14  81.59   1.68]
+[07/02 14:10:12] ScanNet INFO: Test [12]/[312] cloud
+[07/02 14:10:26] ScanNet INFO: [12]/[312] cloud,  test_oa , test_macc, test_miou: 82.04 80.21 57.12, 
+iou per cls is: [ 81.37  91.31   0.    78.21  81.33   0.     0.    42.21   0.   100.
+ 100.   100.     0.    89.06 100.    80.84  30.5   80.12  85.44   2.02]
+[07/02 14:10:26] ScanNet INFO: Test [13]/[312] cloud
+[07/02 14:10:37] ScanNet INFO: [13]/[312] cloud,  test_oa , test_macc, test_miou: 83.56 79.73 60.80, 
+iou per cls is: [ 78.92  92.82  22.88  80.81  66.89   0.   100.    37.53   0.   100.
+ 100.   100.    85.16  80.78 100.     0.     7.19  73.34  86.29   3.41]
+[07/02 14:10:37] ScanNet INFO: Test [14]/[312] cloud
+[07/02 14:10:49] ScanNet INFO: [14]/[312] cloud,  test_oa , test_macc, test_miou: 71.79 90.54 57.25, 
+iou per cls is: [ 80.91  92.36   0.   100.    91.79  67.88   0.    32.74   0.     0.
+ 100.     0.    59.64   0.   100.   100.   100.   100.   100.    19.74]
+[07/02 14:10:49] ScanNet INFO: Test [15]/[312] cloud
+[07/02 14:11:00] ScanNet INFO: [15]/[312] cloud,  test_oa , test_macc, test_miou: 68.00 91.39 52.48, 
+iou per cls is: [ 70.33  93.08   0.   100.    92.97  59.77   0.    27.65   0.     0.
+ 100.     0.    91.64   0.   100.   100.   100.     0.   100.    14.25]
+[07/02 14:11:00] ScanNet INFO: Test [16]/[312] cloud
+[07/02 14:11:11] ScanNet INFO: [16]/[312] cloud,  test_oa , test_macc, test_miou: 73.86 83.67 60.32, 
+iou per cls is: [ 86.67  92.36   0.   100.    96.    61.6    0.    35.39   0.     0.
+ 100.   100.    77.89   0.     0.   100.   100.   100.   100.    56.43]
+[07/02 14:11:11] ScanNet INFO: Test [17]/[312] cloud
+[07/02 14:11:13] ScanNet INFO: [17]/[312] cloud,  test_oa , test_macc, test_miou: 92.78 94.64 77.73, 
+iou per cls is: [ 86.27  98.62  74.87 100.    81.03 100.    98.7   66.32 100.   100.
+ 100.    80.13   0.   100.    68.63 100.   100.     0.   100.     0.  ]
+[07/02 14:11:13] ScanNet INFO: Test [18]/[312] cloud
+[07/02 14:11:30] ScanNet INFO: [18]/[312] cloud,  test_oa , test_macc, test_miou: 88.73 93.39 74.02, 
+iou per cls is: [ 54.02  88.26   0.   100.    65.04  41.48  70.96  68.93   0.    91.63
+ 100.   100.   100.     0.   100.   100.   100.   100.   100.   100.  ]
+[07/02 14:11:30] ScanNet INFO: Test [19]/[312] cloud
+[07/02 14:11:40] ScanNet INFO: [19]/[312] cloud,  test_oa , test_macc, test_miou: 91.60 94.48 78.39, 
+iou per cls is: [ 64.1   91.85 100.   100.    87.22   0.    84.16  48.44   0.    92.09
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.     0.  ]
+[07/02 14:11:40] ScanNet INFO: Test [20]/[312] cloud
+[07/02 14:11:43] ScanNet INFO: [20]/[312] cloud,  test_oa , test_macc, test_miou: 90.83 94.00 81.94, 
+iou per cls is: [ 80.58  92.64  79.21 100.   100.     0.    66.98  79.55  95.98 100.
+ 100.    51.5    0.   100.   100.   100.   100.   100.   100.    92.31]
+[07/02 14:11:43] ScanNet INFO: Test [21]/[312] cloud
+[07/02 14:11:46] ScanNet INFO: [21]/[312] cloud,  test_oa , test_macc, test_miou: 93.55 96.45 90.05, 
+iou per cls is: [ 85.94  97.75  87.12 100.   100.   100.    96.48  74.02  93.35 100.
+ 100.    74.09 100.     0.   100.   100.   100.   100.   100.    92.3 ]
+[07/02 14:11:46] ScanNet INFO: Test [22]/[312] cloud
+[07/02 14:11:47] ScanNet INFO: [22]/[312] cloud,  test_oa , test_macc, test_miou: 94.06 95.63 89.80, 
+iou per cls is: [ 93.01  91.68   0.   100.   100.    93.46  75.99 100.   100.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.    41.8 ]
+[07/02 14:11:47] ScanNet INFO: Test [23]/[312] cloud
+[07/02 14:11:56] ScanNet INFO: [23]/[312] cloud,  test_oa , test_macc, test_miou: 94.48 98.84 78.44, 
+iou per cls is: [  0.    93.87 100.     0.    96.24 100.    78.76 100.   100.   100.
+ 100.   100.     0.   100.   100.   100.   100.   100.   100.     0.  ]
+[07/02 14:11:56] ScanNet INFO: Test [24]/[312] cloud
+[07/02 14:12:04] ScanNet INFO: [24]/[312] cloud,  test_oa , test_macc, test_miou: 97.11 99.38 89.17, 
+iou per cls is: [  0.    96.51 100.   100.    96.78 100.    90.08 100.     0.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.   100.  ]
+[07/02 14:12:04] ScanNet INFO: Test [25]/[312] cloud
+[07/02 14:12:10] ScanNet INFO: [25]/[312] cloud,  test_oa , test_macc, test_miou: 91.73 89.37 74.98, 
+iou per cls is: [ 88.89  96.12 100.   100.     0.   100.   100.    87.72  70.82 100.
+ 100.    40.03 100.     0.   100.    24.13  85.99  35.42 100.    70.38]
+[07/02 14:12:10] ScanNet INFO: Test [26]/[312] cloud
+[07/02 14:12:14] ScanNet INFO: [26]/[312] cloud,  test_oa , test_macc, test_miou: 91.42 90.62 71.61, 
+iou per cls is: [ 87.69  95.91 100.   100.     0.   100.     0.    85.69  76.52 100.
+ 100.    54.61 100.     0.   100.    39.13  84.56  39.74 100.    68.33]
+[07/02 14:12:14] ScanNet INFO: Test [27]/[312] cloud
+[07/02 14:12:18] ScanNet INFO: [27]/[312] cloud,  test_oa , test_macc, test_miou: 91.82 90.12 68.13, 
+iou per cls is: [ 87.4   96.27 100.   100.     0.   100.     0.    73.76  88.1  100.
+ 100.    56.28   0.     0.   100.    39.4   88.26  54.52 100.    78.57]
+[07/02 14:12:18] ScanNet INFO: Test [28]/[312] cloud
+[07/02 14:12:23] ScanNet INFO: [28]/[312] cloud,  test_oa , test_macc, test_miou: 89.17 90.55 84.10, 
+iou per cls is: [ 75.93  98.46   0.   100.   100.   100.   100.    78.44   4.79 100.
+ 100.   100.   100.   100.   100.   100.    91.28  91.9  100.    41.23]
+[07/02 14:12:23] ScanNet INFO: Test [29]/[312] cloud
+[07/02 14:12:29] ScanNet INFO: [29]/[312] cloud,  test_oa , test_macc, test_miou: 89.84 90.39 84.22, 
+iou per cls is: [ 78.28  98.74   0.   100.   100.   100.   100.    80.14   0.06 100.
+ 100.   100.   100.   100.   100.   100.    83.22  93.2  100.    50.74]
+[07/02 14:12:29] ScanNet INFO: Test [30]/[312] cloud
+[07/02 14:12:34] ScanNet INFO: [30]/[312] cloud,  test_oa , test_macc, test_miou: 88.45 91.76 80.44, 
+iou per cls is: [ 75.73  98.57   0.   100.     0.   100.   100.    70.16   5.01 100.
+ 100.   100.   100.   100.   100.   100.    94.43  94.92 100.    69.93]
+[07/02 14:12:34] ScanNet INFO: Test [31]/[312] cloud
+[07/02 14:12:42] ScanNet INFO: [31]/[312] cloud,  test_oa , test_macc, test_miou: 97.55 93.53 87.71, 
+iou per cls is: [ 90.52  98.18 100.   100.    97.12 100.    98.76  64.97  72.36 100.
+ 100.   100.     0.   100.   100.   100.   100.   100.   100.    32.36]
+[07/02 14:12:42] ScanNet INFO: Test [32]/[312] cloud
+[07/02 14:12:48] ScanNet INFO: [32]/[312] cloud,  test_oa , test_macc, test_miou: 91.41 91.66 68.59, 
+iou per cls is: [ 87.11  96.5    0.   100.    95.43   0.    88.11  11.06  45.13 100.
+ 100.   100.     0.     0.   100.   100.   100.   100.   100.    48.36]
+[07/02 14:12:48] ScanNet INFO: Test [33]/[312] cloud
+[07/02 14:12:56] ScanNet INFO: [33]/[312] cloud,  test_oa , test_macc, test_miou: 91.41 88.78 70.44, 
+iou per cls is: [ 78.46  96.35  24.64 100.    95.2    0.    75.21   6.26  57.22   0.
+ 100.   100.     0.   100.   100.   100.   100.   100.   100.    75.39]
+[07/02 14:12:56] ScanNet INFO: Test [34]/[312] cloud
+[07/02 14:13:02] ScanNet INFO: [34]/[312] cloud,  test_oa , test_macc, test_miou: 96.46 94.69 88.55, 
+iou per cls is: [ 82.82  98.4  100.   100.    98.14 100.    93.4   98.22   0.     0.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.   100.  ]
+[07/02 14:13:02] ScanNet INFO: Test [35]/[312] cloud
+[07/02 14:13:17] ScanNet INFO: [35]/[312] cloud,  test_oa , test_macc, test_miou: 87.41 86.25 79.39, 
+iou per cls is: [ 81.72  87.17  71.84 100.    96.99 100.    72.4    0.39   1.87 100.
+ 100.     0.   100.   100.   100.   100.   100.   100.   100.    75.39]
+[07/02 14:13:17] ScanNet INFO: Test [36]/[312] cloud
+[07/02 14:13:31] ScanNet INFO: [36]/[312] cloud,  test_oa , test_macc, test_miou: 97.17 90.20 89.60, 
+iou per cls is: [ 95.7   97.53  91.07 100.    92.61 100.    95.03 100.     3.13 100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.    17.  ]
+[07/02 14:13:31] ScanNet INFO: Test [37]/[312] cloud
+[07/02 14:13:32] ScanNet INFO: [37]/[312] cloud,  test_oa , test_macc, test_miou: 90.63 89.83 78.16, 
+iou per cls is: [ 88.3   93.71  82.49 100.   100.   100.   100.    55.49  77.4  100.
+ 100.     0.   100.   100.   100.     0.    92.93  60.41  76.21  36.25]
+[07/02 14:13:32] ScanNet INFO: Test [38]/[312] cloud
+[07/02 14:13:33] ScanNet INFO: [38]/[312] cloud,  test_oa , test_macc, test_miou: 90.69 92.57 81.05, 
+iou per cls is: [ 87.88  92.19  88.19 100.   100.   100.   100.    54.5  100.   100.
+ 100.     0.   100.   100.   100.     0.    95.13  79.81  85.13  38.2 ]
+[07/02 14:13:33] ScanNet INFO: Test [39]/[312] cloud
+[07/02 14:13:35] ScanNet INFO: [39]/[312] cloud,  test_oa , test_macc, test_miou: 91.92 85.61 74.00, 
+iou per cls is: [ 89.6   90.58  83.73 100.     0.   100.   100.    71.02 100.   100.
+ 100.     0.   100.   100.   100.     0.    94.14  30.67  78.19  42.02]
+[07/02 14:13:35] ScanNet INFO: Test [40]/[312] cloud
+[07/02 14:13:44] ScanNet INFO: [40]/[312] cloud,  test_oa , test_macc, test_miou: 91.18 88.53 67.85, 
+iou per cls is: [ 93.99  92.82   0.   100.    94.07   0.     0.   100.   100.     0.
+ 100.   100.    76.07 100.     0.   100.   100.   100.   100.     0.  ]
+[07/02 14:13:44] ScanNet INFO: Test [41]/[312] cloud
+[07/02 14:13:53] ScanNet INFO: [41]/[312] cloud,  test_oa , test_macc, test_miou: 87.87 89.11 58.09, 
+iou per cls is: [ 86.13  93.44   0.     0.    92.07  14.69   0.   100.     0.     0.
+ 100.   100.    75.38 100.     0.   100.   100.   100.   100.     0.  ]
+[07/02 14:13:53] ScanNet INFO: Test [42]/[312] cloud
+[07/02 14:14:01] ScanNet INFO: [42]/[312] cloud,  test_oa , test_macc, test_miou: 92.52 91.28 73.21, 
+iou per cls is: [ 91.82  92.05  44.11   0.    90.39  44.18   0.   100.   100.   100.
+ 100.   100.    88.14 100.    13.53 100.   100.   100.   100.     0.  ]
+[07/02 14:14:01] ScanNet INFO: Test [43]/[312] cloud
+[07/02 14:14:02] ScanNet INFO: [43]/[312] cloud,  test_oa , test_macc, test_miou: 89.69 87.94 71.65, 
+iou per cls is: [ 93.79  91.75   0.   100.   100.   100.    82.96  81.8  100.   100.
+ 100.   100.     0.   100.     0.   100.     0.     2.45 100.    80.3 ]
+[07/02 14:14:02] ScanNet INFO: Test [44]/[312] cloud
+[07/02 14:14:08] ScanNet INFO: [44]/[312] cloud,  test_oa , test_macc, test_miou: 83.96 86.84 63.75, 
+iou per cls is: [ 78.28  96.51   0.    88.75  98.13 100.     0.    44.65  68.65   0.
+ 100.   100.     0.     0.   100.   100.   100.   100.   100.     0.  ]
+[07/02 14:14:08] ScanNet INFO: Test [45]/[312] cloud
+[07/02 14:14:12] ScanNet INFO: [45]/[312] cloud,  test_oa , test_macc, test_miou: 87.99 91.61 78.70, 
+iou per cls is: [ 80.13  96.54   0.    84.31  94.87 100.   100.    45.    77.41 100.
+ 100.   100.    63.74  31.96 100.   100.   100.   100.   100.     0.  ]
+[07/02 14:14:12] ScanNet INFO: Test [46]/[312] cloud
+[07/02 14:14:14] ScanNet INFO: [46]/[312] cloud,  test_oa , test_macc, test_miou: 87.62 91.10 89.95, 
+iou per cls is: [ 82.44  96.49 100.   100.   100.   100.   100.     3.59 100.   100.
+ 100.   100.   100.   100.   100.   100.    91.5   90.97 100.    34.08]
+[07/02 14:14:14] ScanNet INFO: Test [47]/[312] cloud
+[07/02 14:14:16] ScanNet INFO: [47]/[312] cloud,  test_oa , test_macc, test_miou: 94.03 91.72 91.12, 
+iou per cls is: [ 90.71  97.96 100.   100.   100.   100.   100.     0.   100.   100.
+ 100.   100.   100.   100.   100.   100.    93.31  91.77 100.    48.59]
+[07/02 14:14:16] ScanNet INFO: Test [48]/[312] cloud
+[07/02 14:14:17] ScanNet INFO: [48]/[312] cloud,  test_oa , test_macc, test_miou: 90.86 90.17 89.35, 
+iou per cls is: [ 86.7   97.1  100.   100.   100.   100.   100.     0.   100.   100.
+ 100.   100.   100.   100.   100.   100.    85.29  91.89 100.    26.02]
+[07/02 14:14:17] ScanNet INFO: Test [49]/[312] cloud
+[07/02 14:14:25] ScanNet INFO: [49]/[312] cloud,  test_oa , test_macc, test_miou: 91.08 87.85 80.64, 
+iou per cls is: [ 87.2   92.5   82.72 100.    96.15 100.    84.78 100.    91.27 100.
+ 100.    48.68   0.   100.    89.39 100.   100.    40.18 100.     0.  ]
+[07/02 14:14:25] ScanNet INFO: Test [50]/[312] cloud
+[07/02 14:14:26] ScanNet INFO: [50]/[312] cloud,  test_oa , test_macc, test_miou: 96.20 96.13 95.21, 
+iou per cls is: [ 93.73  95.78  73.   100.   100.   100.   100.    95.12 100.   100.
+ 100.   100.   100.   100.   100.    96.53  94.05  65.07  90.86 100.  ]
+[07/02 14:14:26] ScanNet INFO: Test [51]/[312] cloud
+[07/02 14:14:27] ScanNet INFO: [51]/[312] cloud,  test_oa , test_macc, test_miou: 94.55 92.61 91.54, 
+iou per cls is: [ 91.88  95.42  64.9  100.   100.   100.   100.    91.04 100.   100.
+ 100.   100.   100.   100.   100.    95.84  92.36  10.82  88.53 100.  ]
+[07/02 14:14:27] ScanNet INFO: Test [52]/[312] cloud
+[07/02 14:14:30] ScanNet INFO: [52]/[312] cloud,  test_oa , test_macc, test_miou: 87.20 90.56 83.26, 
+iou per cls is: [ 74.98  97.37  76.51 100.   100.   100.   100.    50.52 100.   100.
+   0.    79.18 100.   100.    86.6  100.   100.     0.   100.   100.  ]
+[07/02 14:14:30] ScanNet INFO: Test [53]/[312] cloud
+[07/02 14:14:33] ScanNet INFO: [53]/[312] cloud,  test_oa , test_macc, test_miou: 85.13 88.14 85.70, 
+iou per cls is: [ 72.21  95.39  79.35 100.   100.   100.   100.    38.93 100.   100.
+   0.    83.72 100.   100.    89.25 100.   100.    55.23 100.   100.  ]
+[07/02 14:14:33] ScanNet INFO: Test [54]/[312] cloud
+[07/02 14:14:36] ScanNet INFO: [54]/[312] cloud,  test_oa , test_macc, test_miou: 83.83 87.40 84.53, 
+iou per cls is: [ 69.97  95.23  92.97 100.   100.   100.   100.    21.44 100.   100.
+   0.    71.26 100.   100.    89.64 100.   100.    50.17 100.   100.  ]
+[07/02 14:14:36] ScanNet INFO: Test [55]/[312] cloud
+[07/02 14:14:39] ScanNet INFO: [55]/[312] cloud,  test_oa , test_macc, test_miou: 82.25 89.41 82.16, 
+iou per cls is: [ 65.61  98.27  93.97 100.   100.   100.   100.     8.14 100.   100.
+   2.65  85.91 100.   100.    88.66 100.   100.     0.   100.   100.  ]
+[07/02 14:14:39] ScanNet INFO: Test [56]/[312] cloud
+[07/02 14:14:55] ScanNet INFO: [56]/[312] cloud,  test_oa , test_macc, test_miou: 89.97 90.30 72.00, 
+iou per cls is: [ 80.86  95.2   70.28 100.    88.71   0.    90.47  83.1    0.     0.
+  79.22 100.     0.   100.   100.   100.   100.   100.   100.    52.17]
+[07/02 14:14:55] ScanNet INFO: Test [57]/[312] cloud
+[07/02 14:15:08] ScanNet INFO: [57]/[312] cloud,  test_oa , test_macc, test_miou: 86.25 87.12 63.08, 
+iou per cls is: [ 68.03  96.12  81.22 100.    93.53   0.    86.5   79.65   0.     0.
+   0.     0.     0.   100.   100.   100.   100.   100.   100.    56.53]
+[07/02 14:15:08] ScanNet INFO: Test [58]/[312] cloud
+[07/02 14:15:18] ScanNet INFO: [58]/[312] cloud,  test_oa , test_macc, test_miou: 90.53 92.55 81.82, 
+iou per cls is: [ 96.06  96.7  100.   100.    31.33   0.    91.78 100.   100.   100.
+ 100.   100.   100.   100.   100.   100.     0.   100.   100.    20.48]
+[07/02 14:15:18] ScanNet INFO: Test [59]/[312] cloud
+[07/02 14:15:25] ScanNet INFO: [59]/[312] cloud,  test_oa , test_macc, test_miou: 88.25 90.92 85.27, 
+iou per cls is: [ 96.48  95.67 100.   100.    29.23   0.    84.02 100.   100.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.     0.02]
+[07/02 14:15:25] ScanNet INFO: Test [60]/[312] cloud
+[07/02 14:15:28] ScanNet INFO: [60]/[312] cloud,  test_oa , test_macc, test_miou: 90.83 96.29 84.70, 
+iou per cls is: [ 88.44  96.32   0.    90.33 100.   100.   100.    87.56 100.     0.
+ 100.   100.    50.51  92.19 100.   100.   100.   100.   100.    88.6 ]
+[07/02 14:15:28] ScanNet INFO: Test [61]/[312] cloud
+[07/02 14:15:31] ScanNet INFO: [61]/[312] cloud,  test_oa , test_macc, test_miou: 89.40 94.24 87.79, 
+iou per cls is: [ 87.42  96.61 100.    93.12  98.07 100.   100.    94.75  48.63   0.
+ 100.   100.    48.48  88.74 100.   100.   100.   100.   100.   100.  ]
+[07/02 14:15:31] ScanNet INFO: Test [62]/[312] cloud
+[07/02 14:15:37] ScanNet INFO: [62]/[312] cloud,  test_oa , test_macc, test_miou: 93.69 94.29 92.69, 
+iou per cls is: [ 84.1   95.2  100.   100.    90.83 100.    86.88   1.26 100.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.    95.44]
+[07/02 14:15:37] ScanNet INFO: Test [63]/[312] cloud
+[07/02 14:15:49] ScanNet INFO: [63]/[312] cloud,  test_oa , test_macc, test_miou: 70.69 68.50 54.97, 
+iou per cls is: [ 58.68  98.04 100.     0.     0.46  60.72  92.59   0.     0.    88.88
+   0.   100.     0.     0.   100.   100.   100.   100.   100.     0.  ]
+[07/02 14:15:49] ScanNet INFO: Test [64]/[312] cloud
+[07/02 14:16:01] ScanNet INFO: [64]/[312] cloud,  test_oa , test_macc, test_miou: 84.65 76.31 57.66, 
+iou per cls is: [ 69.32  97.47   0.     0.    37.1   64.03  60.54  31.74   0.    93.02
+   0.   100.   100.     0.   100.   100.   100.   100.   100.     0.  ]
+[07/02 14:16:01] ScanNet INFO: Test [65]/[312] cloud
+[07/02 14:16:16] ScanNet INFO: [65]/[312] cloud,  test_oa , test_macc, test_miou: 78.43 74.62 60.65, 
+iou per cls is: [ 53.27  97.61   0.     0.    82.99  80.14  93.76   2.79   0.    83.31
+   0.   100.   100.    19.08 100.   100.   100.   100.   100.     0.  ]
+[07/02 14:16:16] ScanNet INFO: Test [66]/[312] cloud
+[07/02 14:16:43] ScanNet INFO: [66]/[312] cloud,  test_oa , test_macc, test_miou: 81.65 74.16 59.52, 
+iou per cls is: [ 73.83  89.55  80.08  94.28  39.4   72.97  23.82  45.57  58.81   0.
+ 100.    81.15  92.13   0.    16.08  88.75  91.05  69.86  67.88   5.21]
+[07/02 14:16:43] ScanNet INFO: Test [67]/[312] cloud
+[07/02 14:17:03] ScanNet INFO: [67]/[312] cloud,  test_oa , test_macc, test_miou: 86.15 79.08 68.88, 
+iou per cls is: [ 86.37  91.46  74.85  92.15  57.2   76.91   0.22  65.39  60.64 100.
+ 100.    74.89   0.   100.    33.6   90.59  94.14  30.62  84.89  63.74]
+[07/02 14:17:03] ScanNet INFO: Test [68]/[312] cloud
+[07/02 14:17:38] ScanNet INFO: [68]/[312] cloud,  test_oa , test_macc, test_miou: 85.98 77.64 61.90, 
+iou per cls is: [ 79.23  94.66  66.17  87.03  57.98  84.64  10.2   41.28  81.71   0.
+ 100.    21.31  96.62   0.    93.91  83.97  89.67  24.43  91.7   33.49]
+[07/02 14:17:38] ScanNet INFO: Test [69]/[312] cloud
+[07/02 14:18:27] ScanNet INFO: [69]/[312] cloud,  test_oa , test_macc, test_miou: 79.86 89.74 56.60, 
+iou per cls is: [ 58.38  91.74   0.   100.     0.     0.     0.   100.     0.    81.86
+ 100.     0.     0.   100.   100.   100.   100.   100.   100.     0.07]
+[07/02 14:18:27] ScanNet INFO: Test [70]/[312] cloud
+[07/02 14:18:31] ScanNet INFO: [70]/[312] cloud,  test_oa , test_macc, test_miou: 94.39 96.22 95.00, 
+iou per cls is: [ 86.63  95.2  100.    89.    89.33 100.   100.    86.11  75.89 100.
+ 100.   100.    81.4  100.   100.   100.   100.   100.   100.    96.37]
+[07/02 14:18:31] ScanNet INFO: Test [71]/[312] cloud
+[07/02 14:18:43] ScanNet INFO: [71]/[312] cloud,  test_oa , test_macc, test_miou: 87.05 76.03 63.63, 
+iou per cls is: [ 76.41  91.37  68.12  94.84  86.34 100.    46.45  37.97   0.   100.
+  40.84   0.    68.57  83.65 100.   100.   100.    11.72   0.    66.25]
+[07/02 14:18:43] ScanNet INFO: Test [72]/[312] cloud
+[07/02 14:18:52] ScanNet INFO: [72]/[312] cloud,  test_oa , test_macc, test_miou: 85.30 83.05 79.54, 
+iou per cls is: [ 74.77  93.05   0.05  94.63  88.31 100.    81.35   7.72 100.   100.
+  61.64 100.    35.27  73.43 100.   100.   100.   100.   100.    80.58]
+[07/02 14:18:52] ScanNet INFO: Test [73]/[312] cloud
+[07/02 14:19:09] ScanNet INFO: [73]/[312] cloud,  test_oa , test_macc, test_miou: 86.30 86.36 63.65, 
+iou per cls is: [ 85.43  86.14   0.    85.5   83.18 100.   100.    90.67  43.52   0.
+   0.   100.    62.74   0.     0.   100.   100.   100.   100.    35.92]
+[07/02 14:19:09] ScanNet INFO: Test [74]/[312] cloud
+[07/02 14:19:23] ScanNet INFO: [74]/[312] cloud,  test_oa , test_macc, test_miou: 86.83 88.42 69.38, 
+iou per cls is: [ 85.38  85.19   0.    90.17  88.43 100.     0.    84.41  56.99   0.
+ 100.   100.    76.62 100.     0.   100.   100.   100.   100.    20.4 ]
+[07/02 14:19:23] ScanNet INFO: Test [75]/[312] cloud
+[07/02 14:20:07] ScanNet INFO: [75]/[312] cloud,  test_oa , test_macc, test_miou: 85.22 74.38 66.29, 
+iou per cls is: [ 71.45  93.64  76.77 100.    94.01  92.13  81.22  71.35   0.08   0.
+   0.22  65.83  77.96 100.    40.98 100.   100.    11.51 100.    48.57]
+[07/02 14:20:07] ScanNet INFO: Test [76]/[312] cloud
+[07/02 14:21:01] ScanNet INFO: [76]/[312] cloud,  test_oa , test_macc, test_miou: 79.70 66.39 55.68, 
+iou per cls is: [ 69.76  94.83  73.75 100.    73.92  64.76   0.    52.08   5.27   0.
+   0.    57.07  84.22 100.     0.03 100.   100.    15.05 100.    22.83]
+[07/02 14:21:01] ScanNet INFO: Test [77]/[312] cloud
+[07/02 14:21:34] ScanNet INFO: [77]/[312] cloud,  test_oa , test_macc, test_miou: 75.47 63.67 49.55, 
+iou per cls is: [ 60.23  93.38  77.05   0.    72.36  54.83  41.28   0.     5.48   0.
+   0.    47.47  86.58 100.     0.   100.   100.    15.16 100.    37.18]
+[07/02 14:21:34] ScanNet INFO: Test [78]/[312] cloud
+[07/02 14:21:45] ScanNet INFO: [78]/[312] cloud,  test_oa , test_macc, test_miou: 82.88 73.21 60.25, 
+iou per cls is: [ 76.15  95.36  23.29  95.87  90.22 100.     3.4  100.   100.   100.
+   0.     0.     0.    68.92 100.     0.    79.38   0.   100.    72.35]
+[07/02 14:21:45] ScanNet INFO: Test [79]/[312] cloud
+[07/02 14:22:14] ScanNet INFO: [79]/[312] cloud,  test_oa , test_macc, test_miou: 93.36 94.83 68.67, 
+iou per cls is: [ 81.96  96.02   0.   100.    91.57   0.    75.61   0.    54.9  100.
+ 100.     0.     0.   100.   100.   100.   100.   100.   100.    73.33]
+[07/02 14:22:14] ScanNet INFO: Test [80]/[312] cloud
+[07/02 14:22:36] ScanNet INFO: [80]/[312] cloud,  test_oa , test_macc, test_miou: 81.68 84.10 77.07, 
+iou per cls is: [ 61.62  96.57   0.   100.    95.92 100.    94.12   1.52   0.   100.
+ 100.   100.   100.     0.   100.   100.   100.   100.   100.    91.74]
+[07/02 14:22:36] ScanNet INFO: Test [81]/[312] cloud
+[07/02 14:22:40] ScanNet INFO: [81]/[312] cloud,  test_oa , test_macc, test_miou: 91.20 96.35 89.00, 
+iou per cls is: [ 78.27  83.62   0.   100.    87.47 100.    86.19 100.   100.   100.
+ 100.   100.   100.    91.89 100.   100.   100.   100.   100.    52.63]
+[07/02 14:22:40] ScanNet INFO: Test [82]/[312] cloud
+[07/02 14:22:43] ScanNet INFO: [82]/[312] cloud,  test_oa , test_macc, test_miou: 93.69 94.92 78.54, 
+iou per cls is: [ 87.45  86.86 100.   100.    94.79 100.    86.36   0.     0.   100.
+ 100.   100.     0.    93.77 100.   100.   100.   100.   100.    21.6 ]
+[07/02 14:22:43] ScanNet INFO: Test [83]/[312] cloud
+[07/02 14:22:46] ScanNet INFO: [83]/[312] cloud,  test_oa , test_macc, test_miou: 86.69 85.36 58.48, 
+iou per cls is: [ 81.38  91.86  15.52  89.6    0.   100.     0.   100.     0.     0.
+   0.   100.     0.    86.   100.   100.   100.   100.   100.     5.17]
+[07/02 14:22:46] ScanNet INFO: Test [84]/[312] cloud
+[07/02 14:22:55] ScanNet INFO: [84]/[312] cloud,  test_oa , test_macc, test_miou: 85.62 86.93 55.05, 
+iou per cls is: [ 77.06  97.9    0.   100.    87.74 100.    38.37   0.     0.   100.
+   0.     0.     0.   100.   100.   100.   100.     0.   100.     0.  ]
+[07/02 14:22:55] ScanNet INFO: Test [85]/[312] cloud
+[07/02 14:22:57] ScanNet INFO: [85]/[312] cloud,  test_oa , test_macc, test_miou: 89.07 91.28 87.44, 
+iou per cls is: [ 81.16  96.12   0.    95.95  68.86 100.   100.    48.1   87.72 100.
+ 100.   100.    87.   100.   100.   100.   100.   100.   100.    83.83]
+[07/02 14:22:57] ScanNet INFO: Test [86]/[312] cloud
+[07/02 14:23:00] ScanNet INFO: [86]/[312] cloud,  test_oa , test_macc, test_miou: 87.08 89.47 86.61, 
+iou per cls is: [ 75.77  93.71   0.    92.88  45.09 100.   100.    70.46  91.56 100.
+ 100.   100.    71.86 100.   100.   100.   100.   100.   100.    90.8 ]
+[07/02 14:23:00] ScanNet INFO: Test [87]/[312] cloud
+[07/02 14:23:03] ScanNet INFO: [87]/[312] cloud,  test_oa , test_macc, test_miou: 91.76 90.07 86.88, 
+iou per cls is: [ 85.61  95.79  50.    93.43   0.   100.   100.    65.24  84.26 100.
+ 100.   100.    83.77 100.   100.   100.   100.   100.   100.    79.57]
+[07/02 14:23:03] ScanNet INFO: Test [88]/[312] cloud
+[07/02 14:23:05] ScanNet INFO: [88]/[312] cloud,  test_oa , test_macc, test_miou: 93.58 95.58 79.38, 
+iou per cls is: [ 94.57  91.83  81.86 100.    75.06   0.     0.     0.   100.   100.
+ 100.    93.22 100.   100.   100.   100.   100.   100.   100.    51.01]
+[07/02 14:23:05] ScanNet INFO: Test [89]/[312] cloud
+[07/02 14:23:08] ScanNet INFO: [89]/[312] cloud,  test_oa , test_macc, test_miou: 87.72 97.18 81.31, 
+iou per cls is: [ 95.12  90.85  58.87 100.    88.12 100.     0.     0.   100.   100.
+ 100.     0.   100.   100.   100.   100.   100.   100.   100.    93.22]
+[07/02 14:23:08] ScanNet INFO: Test [90]/[312] cloud
+[07/02 14:23:14] ScanNet INFO: [90]/[312] cloud,  test_oa , test_macc, test_miou: 82.73 87.55 70.65, 
+iou per cls is: [ 72.19  93.21 100.     0.    86.61 100.    44.45   0.    89.33  59.35
+   0.   100.     0.   100.   100.   100.   100.   100.   100.    67.95]
+[07/02 14:23:14] ScanNet INFO: Test [91]/[312] cloud
+[07/02 14:23:23] ScanNet INFO: [91]/[312] cloud,  test_oa , test_macc, test_miou: 84.61 87.32 70.21, 
+iou per cls is: [ 64.37  95.27   0.   100.    72.46 100.     0.     0.    58.73  95.47
+  26.84 100.    34.74 100.   100.   100.   100.   100.   100.    56.36]
+[07/02 14:23:23] ScanNet INFO: Test [92]/[312] cloud
+[07/02 14:23:32] ScanNet INFO: [92]/[312] cloud,  test_oa , test_macc, test_miou: 93.92 97.29 76.21, 
+iou per cls is: [ 90.29  96.69  78.7  100.   100.   100.     0.    64.27 100.   100.
+ 100.     0.     0.     0.   100.   100.   100.   100.   100.    94.16]
+[07/02 14:23:32] ScanNet INFO: Test [93]/[312] cloud
+[07/02 14:24:11] ScanNet INFO: [93]/[312] cloud,  test_oa , test_macc, test_miou: 72.63 83.14 55.89, 
+iou per cls is: [ 68.55  94.19  45.22   0.    28.89   0.    77.48  43.4   70.46   0.
+ 100.   100.     0.   100.    27.58 100.   100.    54.22 100.     7.85]
+[07/02 14:24:11] ScanNet INFO: Test [94]/[312] cloud
+[07/02 14:24:58] ScanNet INFO: [94]/[312] cloud,  test_oa , test_macc, test_miou: 72.58 77.92 55.20, 
+iou per cls is: [ 65.    93.96  29.22 100.    19.86 100.    44.51  53.3   61.9    0.
+ 100.   100.     0.     0.     0.11 100.   100.    26.36 100.     9.87]
+[07/02 14:24:58] ScanNet INFO: Test [95]/[312] cloud
+[07/02 14:25:44] ScanNet INFO: [95]/[312] cloud,  test_oa , test_macc, test_miou: 63.25 77.06 45.59, 
+iou per cls is: [ 38.02  95.26  34.22   0.    22.38   0.    70.15  29.34  57.82   0.
+ 100.     0.     0.   100.     0.   100.   100.    51.68 100.    12.91]
+[07/02 14:25:44] ScanNet INFO: Test [96]/[312] cloud
+[07/02 14:25:47] ScanNet INFO: [96]/[312] cloud,  test_oa , test_macc, test_miou: 61.53 89.76 60.91, 
+iou per cls is: [ 32.41  90.78   0.   100.    94.61   0.     0.     0.   100.     0.
+ 100.   100.     0.   100.   100.   100.   100.   100.   100.     0.31]
+[07/02 14:25:47] ScanNet INFO: Test [97]/[312] cloud
+[07/02 14:25:49] ScanNet INFO: [97]/[312] cloud,  test_oa , test_macc, test_miou: 92.77 94.74 93.41, 
+iou per cls is: [ 85.96  98.27 100.   100.    95.98 100.    88.08   7.28 100.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.    92.55]
+[07/02 14:25:49] ScanNet INFO: Test [98]/[312] cloud
+[07/02 14:25:53] ScanNet INFO: [98]/[312] cloud,  test_oa , test_macc, test_miou: 77.99 78.64 66.38, 
+iou per cls is: [ 64.28  96.38  80.79 100.   100.   100.   100.   100.     0.   100.
+   0.    66.35   0.   100.     8.4  100.   100.    11.48 100.     0.  ]
+[07/02 14:25:53] ScanNet INFO: Test [99]/[312] cloud
+[07/02 14:26:29] ScanNet INFO: [99]/[312] cloud,  test_oa , test_macc, test_miou: 93.07 87.00 70.02, 
+iou per cls is: [ 87.4   95.69  35.51   0.    97.59  97.35  70.47  65.26   0.   100.
+   0.   100.     0.   100.   100.   100.   100.   100.   100.    51.13]
+[07/02 14:26:29] ScanNet INFO: Test [100]/[312] cloud
+[07/02 14:27:03] ScanNet INFO: [100]/[312] cloud,  test_oa , test_macc, test_miou: 93.95 86.09 69.93, 
+iou per cls is: [ 91.4   96.84  47.43 100.    89.81  95.18  47.87  78.74   0.     0.
+   0.   100.     0.   100.   100.   100.   100.   100.   100.    51.38]
+[07/02 14:27:03] ScanNet INFO: Test [101]/[312] cloud
+[07/02 14:27:40] ScanNet INFO: [101]/[312] cloud,  test_oa , test_macc, test_miou: 87.94 79.44 74.63, 
+iou per cls is: [ 84.71  95.62  18.73 100.    92.24  94.44  39.19  72.35 100.    31.87
+   0.   100.    17.06 100.   100.   100.   100.   100.   100.    46.48]
+[07/02 14:27:40] ScanNet INFO: Test [102]/[312] cloud
+[07/02 14:27:51] ScanNet INFO: [102]/[312] cloud,  test_oa , test_macc, test_miou: 96.40 95.73 83.30, 
+iou per cls is: [ 98.67  98.74 100.     0.     0.    97.74  35.91 100.   100.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.    35.05]
+[07/02 14:27:51] ScanNet INFO: Test [103]/[312] cloud
+[07/02 14:28:04] ScanNet INFO: [103]/[312] cloud,  test_oa , test_macc, test_miou: 93.95 95.24 91.46, 
+iou per cls is: [ 98.38  96.52 100.   100.   100.    95.37  28.   100.   100.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.    10.91]
+[07/02 14:28:04] ScanNet INFO: Test [104]/[312] cloud
+[07/02 14:28:16] ScanNet INFO: [104]/[312] cloud,  test_oa , test_macc, test_miou: 95.01 92.57 81.54, 
+iou per cls is: [ 98.72  97.95 100.   100.     0.    96.56   0.   100.     0.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.    37.64]
+[07/02 14:28:16] ScanNet INFO: Test [105]/[312] cloud
+[07/02 14:28:21] ScanNet INFO: [105]/[312] cloud,  test_oa , test_macc, test_miou: 91.88 95.00 78.58, 
+iou per cls is: [ 91.96  96.    79.47 100.   100.   100.   100.    68.02   0.   100.
+   0.    47.8  100.     0.   100.   100.   100.   100.   100.    88.26]
+[07/02 14:28:21] ScanNet INFO: Test [106]/[312] cloud
+[07/02 14:28:23] ScanNet INFO: [106]/[312] cloud,  test_oa , test_macc, test_miou: 94.98 97.49 86.48, 
+iou per cls is: [ 92.27  97.29  86.79 100.   100.   100.   100.    88.32   0.     0.
+ 100.    77.15 100.   100.   100.   100.   100.   100.   100.    87.73]
+[07/02 14:28:23] ScanNet INFO: Test [107]/[312] cloud
+[07/02 14:28:25] ScanNet INFO: [107]/[312] cloud,  test_oa , test_macc, test_miou: 95.32 96.87 86.12, 
+iou per cls is: [ 92.67  96.28  91.17 100.   100.   100.   100.    69.48   0.   100.
+ 100.    83.08 100.     0.   100.   100.   100.   100.   100.    89.7 ]
+[07/02 14:28:25] ScanNet INFO: Test [108]/[312] cloud
+[07/02 14:28:28] ScanNet INFO: [108]/[312] cloud,  test_oa , test_macc, test_miou: 94.76 97.69 82.42, 
+iou per cls is: [ 85.36  96.98 100.     0.    88.79   0.    77.34 100.   100.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.     0.  ]
+[07/02 14:28:28] ScanNet INFO: Test [109]/[312] cloud
+[07/02 14:28:36] ScanNet INFO: [109]/[312] cloud,  test_oa , test_macc, test_miou: 90.61 97.91 61.41, 
+iou per cls is: [ 91.48  95.2    0.     0.    68.     0.    73.5  100.   100.     0.
+ 100.   100.     0.   100.   100.   100.     0.   100.   100.     0.  ]
+[07/02 14:28:36] ScanNet INFO: Test [110]/[312] cloud
+[07/02 14:28:44] ScanNet INFO: [110]/[312] cloud,  test_oa , test_macc, test_miou: 94.41 93.96 87.59, 
+iou per cls is: [ 89.34  91.03   0.75 100.    91.83 100.   100.   100.    95.3  100.
+ 100.   100.    96.04 100.   100.     0.   100.   100.   100.    87.41]
+[07/02 14:28:44] ScanNet INFO: Test [111]/[312] cloud
+[07/02 14:28:52] ScanNet INFO: [111]/[312] cloud,  test_oa , test_macc, test_miou: 89.39 91.22 79.52, 
+iou per cls is: [ 85.19  93.23  16.84   0.    85.46 100.     0.    73.17  75.49 100.
+ 100.   100.    85.79 100.   100.   100.   100.   100.   100.    75.15]
+[07/02 14:28:52] ScanNet INFO: Test [112]/[312] cloud
+[07/02 14:29:03] ScanNet INFO: [112]/[312] cloud,  test_oa , test_macc, test_miou: 82.94 82.83 73.95, 
+iou per cls is: [ 80.25  86.33   0.    66.31  79.67  89.35 100.    12.46  71.22  65.45
+ 100.   100.    87.92  83.09   0.   100.   100.   100.   100.    57.04]
+[07/02 14:29:03] ScanNet INFO: Test [113]/[312] cloud
+[07/02 14:29:14] ScanNet INFO: [113]/[312] cloud,  test_oa , test_macc, test_miou: 76.29 82.51 66.84, 
+iou per cls is: [ 78.13  88.59   0.    27.38  63.73  72.82 100.    13.28  73.18  73.58
+ 100.   100.     0.    82.78   0.   100.   100.   100.   100.    63.41]
+[07/02 14:29:14] ScanNet INFO: Test [114]/[312] cloud
+[07/02 14:29:28] ScanNet INFO: [114]/[312] cloud,  test_oa , test_macc, test_miou: 74.02 79.79 64.24, 
+iou per cls is: [ 69.86  84.56   0.    43.06  65.44  78.39 100.    10.79  59.11  54.13
+ 100.   100.     0.    60.71   0.   100.   100.   100.   100.    58.78]
+[07/02 14:29:28] ScanNet INFO: Test [115]/[312] cloud
+[07/02 14:29:32] ScanNet INFO: [115]/[312] cloud,  test_oa , test_macc, test_miou: 94.99 95.37 93.30, 
+iou per cls is: [ 91.24  91.9  100.   100.    99.72 100.    94.14  68.6   59.4  100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.    61.09]
+[07/02 14:29:32] ScanNet INFO: Test [116]/[312] cloud
+[07/02 14:29:39] ScanNet INFO: [116]/[312] cloud,  test_oa , test_macc, test_miou: 95.84 99.06 78.89, 
+iou per cls is: [ 84.94  98.34   0.   100.    99.75   0.    94.8    0.   100.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.     0.  ]
+[07/02 14:29:39] ScanNet INFO: Test [117]/[312] cloud
+[07/02 14:29:41] ScanNet INFO: [117]/[312] cloud,  test_oa , test_macc, test_miou: 95.52 98.72 88.62, 
+iou per cls is: [ 81.89  98.19   0.   100.   100.   100.    92.22 100.   100.   100.
+ 100.   100.   100.     0.   100.   100.   100.   100.   100.   100.  ]
+[07/02 14:29:41] ScanNet INFO: Test [118]/[312] cloud
+[07/02 14:29:44] ScanNet INFO: [118]/[312] cloud,  test_oa , test_macc, test_miou: 91.28 95.11 92.95, 
+iou per cls is: [ 78.04  97.44 100.    86.48  94.91 100.   100.    78.31  77.97 100.
+ 100.   100.    84.19 100.   100.   100.   100.   100.   100.    61.72]
+[07/02 14:29:44] ScanNet INFO: Test [119]/[312] cloud
+[07/02 14:29:48] ScanNet INFO: [119]/[312] cloud,  test_oa , test_macc, test_miou: 88.99 95.87 88.68, 
+iou per cls is: [ 75.1   95.62 100.    90.33  87.45 100.   100.    56.77  93.66   0.
+ 100.   100.    82.26 100.   100.   100.   100.   100.   100.    92.41]
+[07/02 14:29:48] ScanNet INFO: Test [120]/[312] cloud
+[07/02 14:29:51] ScanNet INFO: [120]/[312] cloud,  test_oa , test_macc, test_miou: 91.58 95.10 88.04, 
+iou per cls is: [ 80.1   97.38 100.    90.04  93.81 100.   100.    84.73  72.71   0.
+ 100.   100.    87.05 100.   100.   100.   100.   100.   100.    55.09]
+[07/02 14:29:51] ScanNet INFO: Test [121]/[312] cloud
+[07/02 14:29:57] ScanNet INFO: [121]/[312] cloud,  test_oa , test_macc, test_miou: 76.45 84.54 67.26, 
+iou per cls is: [ 60.05  93.76  55.98 100.     0.   100.    78.34  57.12   0.   100.
+ 100.   100.     0.     0.   100.   100.   100.   100.   100.     0.  ]
+[07/02 14:29:57] ScanNet INFO: Test [122]/[312] cloud
+[07/02 14:30:03] ScanNet INFO: [122]/[312] cloud,  test_oa , test_macc, test_miou: 71.24 82.23 70.01, 
+iou per cls is: [ 60.69  94.18  38.28 100.   100.   100.    85.65  20.94   0.36 100.
+ 100.   100.     0.     0.05 100.   100.   100.   100.   100.     0.  ]
+[07/02 14:30:03] ScanNet INFO: Test [123]/[312] cloud
+[07/02 14:30:07] ScanNet INFO: [123]/[312] cloud,  test_oa , test_macc, test_miou: 86.15 90.02 58.48, 
+iou per cls is: [ 85.51  89.69   0.     0.    24.01 100.   100.     0.     3.15   0.
+ 100.   100.     0.   100.     0.   100.   100.   100.   100.    67.24]
+[07/02 14:30:07] ScanNet INFO: Test [124]/[312] cloud
+[07/02 14:30:13] ScanNet INFO: [124]/[312] cloud,  test_oa , test_macc, test_miou: 91.31 95.03 69.30, 
+iou per cls is: [ 88.88  89.72   0.     0.    51.04 100.   100.     0.    75.39 100.
+ 100.   100.     0.     0.   100.   100.   100.   100.   100.    80.91]
+[07/02 14:30:13] ScanNet INFO: Test [125]/[312] cloud
+[07/02 14:30:16] ScanNet INFO: [125]/[312] cloud,  test_oa , test_macc, test_miou: 87.73 91.34 80.61, 
+iou per cls is: [ 84.97  94.89 100.   100.    57.71 100.   100.   100.     1.28 100.
+ 100.   100.     0.     0.   100.   100.   100.   100.   100.    73.4 ]
+[07/02 14:30:16] ScanNet INFO: Test [126]/[312] cloud
+[07/02 14:30:23] ScanNet INFO: [126]/[312] cloud,  test_oa , test_macc, test_miou: 93.68 96.21 89.03, 
+iou per cls is: [ 86.31  92.47  74.75 100.    89.99 100.     0.    77.59  98.65  93.7
+ 100.   100.    79.02 100.   100.   100.   100.   100.   100.    88.21]
+[07/02 14:30:23] ScanNet INFO: Test [127]/[312] cloud
+[07/02 14:30:34] ScanNet INFO: [127]/[312] cloud,  test_oa , test_macc, test_miou: 90.42 94.56 77.08, 
+iou per cls is: [ 77.48  90.14  82.1  100.    88.38 100.     0.    63.36  81.77  89.41
+   0.   100.    79.99   0.   100.   100.   100.   100.   100.    89.07]
+[07/02 14:30:34] ScanNet INFO: Test [128]/[312] cloud
+[07/02 14:30:43] ScanNet INFO: [128]/[312] cloud,  test_oa , test_macc, test_miou: 92.38 95.24 87.99, 
+iou per cls is: [ 84.28  93.83  74.63 100.    92.83 100.     0.    66.13  86.69  91.64
+ 100.   100.    80.84 100.   100.   100.   100.   100.   100.    88.88]
+[07/02 14:30:43] ScanNet INFO: Test [129]/[312] cloud
+[07/02 14:30:46] ScanNet INFO: [129]/[312] cloud,  test_oa , test_macc, test_miou: 90.09 90.25 82.99, 
+iou per cls is: [ 83.15  96.75 100.     0.   100.   100.   100.    16.9   84.82   0.
+ 100.   100.    97.28 100.   100.   100.   100.   100.   100.    80.94]
+[07/02 14:30:46] ScanNet INFO: Test [130]/[312] cloud
+[07/02 14:30:49] ScanNet INFO: [130]/[312] cloud,  test_oa , test_macc, test_miou: 75.74 81.03 72.23, 
+iou per cls is: [ 74.38  81.72 100.     0.    92.55 100.     0.     0.95  72.47 100.
+ 100.   100.    78.67  20.22 100.   100.   100.   100.   100.    23.57]
+[07/02 14:30:49] ScanNet INFO: Test [131]/[312] cloud
+[07/02 14:31:04] ScanNet INFO: [131]/[312] cloud,  test_oa , test_macc, test_miou: 87.97 79.06 61.21, 
+iou per cls is: [ 82.89  93.79  77.17  72.02  82.55   0.    36.37  40.31   0.   100.
+  29.85 100.     0.    91.07   0.   100.   100.   100.   100.    18.12]
+[07/02 14:31:04] ScanNet INFO: Test [132]/[312] cloud
+[07/02 14:31:06] ScanNet INFO: [132]/[312] cloud,  test_oa , test_macc, test_miou: 90.92 89.02 83.48, 
+iou per cls is: [ 94.71  96.22   0.   100.   100.   100.   100.    92.73 100.   100.
+  20.31   0.   100.   100.   100.    99.81  95.4   77.3   96.23  96.98]
+[07/02 14:31:06] ScanNet INFO: Test [133]/[312] cloud
+[07/02 14:31:06] ScanNet INFO: [133]/[312] cloud,  test_oa , test_macc, test_miou: 95.98 93.58 92.46, 
+iou per cls is: [ 93.68  95.13  86.7  100.   100.   100.   100.    89.32 100.   100.
+  20.2  100.   100.   100.   100.    99.97  94.47  79.23  93.89  96.54]
+[07/02 14:31:06] ScanNet INFO: Test [134]/[312] cloud
+[07/02 14:31:07] ScanNet INFO: [134]/[312] cloud,  test_oa , test_macc, test_miou: 95.97 93.59 92.58, 
+iou per cls is: [ 93.15  94.32  87.68 100.   100.   100.   100.    92.56 100.   100.
+  12.95 100.   100.   100.   100.    99.26  93.29  85.78  95.98  96.71]
+[07/02 14:31:07] ScanNet INFO: Test [135]/[312] cloud
+[07/02 14:31:17] ScanNet INFO: [135]/[312] cloud,  test_oa , test_macc, test_miou: 82.27 90.47 39.04, 
+iou per cls is: [ 87.04  90.34   0.     0.     0.   100.     0.07  87.61   0.     0.
+ 100.     0.     0.     0.   100.     0.     0.    54.13 100.    61.54]
+[07/02 14:31:17] ScanNet INFO: Test [136]/[312] cloud
+[07/02 14:31:22] ScanNet INFO: [136]/[312] cloud,  test_oa , test_macc, test_miou: 72.66 80.02 46.95, 
+iou per cls is: [ 65.24  91.87   0.   100.     0.   100.    29.44  52.28  48.01   0.
+ 100.     4.56   0.     0.   100.   100.   100.     0.     0.    47.54]
+[07/02 14:31:22] ScanNet INFO: Test [137]/[312] cloud
+[07/02 14:31:33] ScanNet INFO: [137]/[312] cloud,  test_oa , test_macc, test_miou: 79.81 83.21 64.81, 
+iou per cls is: [ 76.35  86.71  14.6  100.    68.73   0.    49.79   0.   100.   100.
+   0.   100.     0.   100.   100.   100.   100.   100.   100.     0.03]
+[07/02 14:31:33] ScanNet INFO: Test [138]/[312] cloud
+[07/02 14:31:34] ScanNet INFO: [138]/[312] cloud,  test_oa , test_macc, test_miou: 98.61 98.18 98.01, 
+iou per cls is: [100.    99.58 100.   100.    97.11 100.    63.51 100.   100.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.   100.  ]
+[07/02 14:31:34] ScanNet INFO: Test [139]/[312] cloud
+[07/02 14:31:35] ScanNet INFO: [139]/[312] cloud,  test_oa , test_macc, test_miou: 99.67 99.58 99.55, 
+iou per cls is: [100.    99.56 100.   100.    99.81 100.    91.6  100.   100.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.   100.  ]
+[07/02 14:31:35] ScanNet INFO: Test [140]/[312] cloud
+[07/02 14:31:36] ScanNet INFO: [140]/[312] cloud,  test_oa , test_macc, test_miou: 99.75 99.78 94.72, 
+iou per cls is: [  0.    99.6  100.   100.    99.79 100.    95.   100.   100.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.   100.  ]
+[07/02 14:31:36] ScanNet INFO: Test [141]/[312] cloud
+[07/02 14:31:43] ScanNet INFO: [141]/[312] cloud,  test_oa , test_macc, test_miou: 87.48 86.24 73.66, 
+iou per cls is: [ 78.76  96.87   0.    94.69  89.71   0.   100.    65.35  43.68 100.
+   0.   100.    71.98 100.   100.   100.   100.   100.   100.    32.09]
+[07/02 14:31:43] ScanNet INFO: Test [142]/[312] cloud
+[07/02 14:31:48] ScanNet INFO: [142]/[312] cloud,  test_oa , test_macc, test_miou: 85.91 88.33 75.52, 
+iou per cls is: [ 79.16  96.87   0.    86.33  84.56 100.     0.    55.66  29.35 100.
+ 100.   100.    62.65 100.   100.   100.   100.   100.   100.    15.89]
+[07/02 14:31:48] ScanNet INFO: Test [143]/[312] cloud
+[07/02 14:31:53] ScanNet INFO: [143]/[312] cloud,  test_oa , test_macc, test_miou: 84.80 83.30 76.69, 
+iou per cls is: [ 76.52  97.21 100.    93.    84.2    0.   100.    51.98   0.   100.
+   0.   100.    91.82 100.   100.   100.   100.   100.   100.    39.08]
+[07/02 14:31:53] ScanNet INFO: Test [144]/[312] cloud
+[07/02 14:32:00] ScanNet INFO: [144]/[312] cloud,  test_oa , test_macc, test_miou: 84.73 82.91 71.32, 
+iou per cls is: [ 75.7   96.08   0.    93.14  86.     0.   100.    58.     0.   100.
+   0.   100.    86.29 100.   100.   100.   100.   100.   100.    31.1 ]
+[07/02 14:32:00] ScanNet INFO: Test [145]/[312] cloud
+[07/02 14:32:02] ScanNet INFO: [145]/[312] cloud,  test_oa , test_macc, test_miou: 96.68 97.38 96.52, 
+iou per cls is: [ 96.18  93.67 100.   100.    92.78 100.    94.42  85.98  79.16 100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.    88.25]
+[07/02 14:32:02] ScanNet INFO: Test [146]/[312] cloud
+[07/02 14:32:15] ScanNet INFO: [146]/[312] cloud,  test_oa , test_macc, test_miou: 95.57 95.67 89.68, 
+iou per cls is: [ 90.79  95.05 100.   100.    88.74 100.    92.14  92.3   34.63 100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.     0.  ]
+[07/02 14:32:15] ScanNet INFO: Test [147]/[312] cloud
+[07/02 14:32:20] ScanNet INFO: [147]/[312] cloud,  test_oa , test_macc, test_miou: 94.63 96.80 90.86, 
+iou per cls is: [ 87.97  93.45 100.   100.    90.35 100.    90.2  100.    55.32 100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.     0.  ]
+[07/02 14:32:20] ScanNet INFO: Test [148]/[312] cloud
+[07/02 14:32:21] ScanNet INFO: [148]/[312] cloud,  test_oa , test_macc, test_miou: 98.45 99.58 94.26, 
+iou per cls is: [ 95.89  98.25 100.   100.    93.13 100.    97.86 100.     0.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.   100.  ]
+[07/02 14:32:21] ScanNet INFO: Test [149]/[312] cloud
+[07/02 14:32:21] ScanNet INFO: [149]/[312] cloud,  test_oa , test_macc, test_miou: 98.80 99.66 89.48, 
+iou per cls is: [ 98.58  97.9  100.   100.    96.63   0.    96.54 100.     0.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.   100.  ]
+[07/02 14:32:21] ScanNet INFO: Test [150]/[312] cloud
+[07/02 14:32:41] ScanNet INFO: [150]/[312] cloud,  test_oa , test_macc, test_miou: 93.56 85.85 71.41, 
+iou per cls is: [ 90.34  92.45  69.75  95.29  91.67 100.   100.    78.51 100.     0.
+  53.08   0.    84.    92.1    1.2   71.3   91.95  69.34  93.04  54.14]
+[07/02 14:32:41] ScanNet INFO: Test [151]/[312] cloud
+[07/02 14:33:01] ScanNet INFO: [151]/[312] cloud,  test_oa , test_macc, test_miou: 86.81 78.80 60.86, 
+iou per cls is: [ 86.9   91.13   0.    88.44  86.67 100.   100.    80.58 100.     0.
+  39.48   0.    78.37  79.67   0.    65.28  85.52  32.67  94.77   7.64]
+[07/02 14:33:01] ScanNet INFO: Test [152]/[312] cloud
+[07/02 14:33:14] ScanNet INFO: [152]/[312] cloud,  test_oa , test_macc, test_miou: 89.53 86.18 74.61, 
+iou per cls is: [ 92.31  90.78   0.    90.74  91.63 100.   100.    67.99 100.     0.
+  66.4  100.    85.08  93.12   5.22 100.   100.   100.   100.     8.99]
+[07/02 14:33:14] ScanNet INFO: Test [153]/[312] cloud
+[07/02 14:33:26] ScanNet INFO: [153]/[312] cloud,  test_oa , test_macc, test_miou: 91.12 88.36 76.66, 
+iou per cls is: [ 93.75  92.24   0.    94.1   90.01 100.   100.    91.31 100.     0.
+  68.83 100.    83.62  89.2   22.44 100.   100.   100.   100.     7.68]
+[07/02 14:33:26] ScanNet INFO: Test [154]/[312] cloud
+[07/02 14:33:29] ScanNet INFO: [154]/[312] cloud,  test_oa , test_macc, test_miou: 92.24 92.96 82.26, 
+iou per cls is: [ 89.39  97.13   0.   100.   100.   100.   100.    33.1  100.   100.
+ 100.   100.   100.   100.     0.   100.    78.3   91.57 100.    55.8 ]
+[07/02 14:33:29] ScanNet INFO: Test [155]/[312] cloud
+[07/02 14:33:30] ScanNet INFO: [155]/[312] cloud,  test_oa , test_macc, test_miou: 84.43 88.29 74.71, 
+iou per cls is: [ 66.66  92.86  68.05 100.     0.   100.   100.    17.78  93.99   0.
+ 100.   100.   100.   100.   100.   100.    88.28  45.8  100.    20.71]
+[07/02 14:33:30] ScanNet INFO: Test [156]/[312] cloud
+[07/02 14:33:32] ScanNet INFO: [156]/[312] cloud,  test_oa , test_macc, test_miou: 83.18 90.10 77.47, 
+iou per cls is: [ 59.26  89.14  92.36 100.   100.   100.   100.     0.    90.75 100.
+ 100.   100.   100.     0.   100.     0.    88.61 100.   100.    29.3 ]
+[07/02 14:33:32] ScanNet INFO: Test [157]/[312] cloud
+[07/02 14:33:34] ScanNet INFO: [157]/[312] cloud,  test_oa , test_macc, test_miou: 94.49 97.64 96.58, 
+iou per cls is: [ 89.17  94.26 100.   100.    86.78 100.    67.22 100.    94.24 100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.   100.  ]
+[07/02 14:33:34] ScanNet INFO: Test [158]/[312] cloud
+[07/02 14:33:41] ScanNet INFO: [158]/[312] cloud,  test_oa , test_macc, test_miou: 83.93 91.47 83.19, 
+iou per cls is: [ 78.55  96.31  75.18 100.   100.   100.   100.    48.28 100.     0.
+ 100.   100.   100.   100.     0.   100.   100.   100.   100.    65.51]
+[07/02 14:33:41] ScanNet INFO: Test [159]/[312] cloud
+[07/02 14:33:50] ScanNet INFO: [159]/[312] cloud,  test_oa , test_macc, test_miou: 84.87 91.02 83.35, 
+iou per cls is: [ 71.34  94.19 100.     0.    92.52  78.12 100.    58.16  28.2   94.81
+ 100.   100.    92.5  100.   100.   100.   100.   100.   100.    57.11]
+[07/02 14:33:50] ScanNet INFO: Test [160]/[312] cloud
+[07/02 14:34:03] ScanNet INFO: [160]/[312] cloud,  test_oa , test_macc, test_miou: 86.95 89.10 72.19, 
+iou per cls is: [ 80.72  95.12   0.     0.    90.17  51.42 100.    63.    55.06  91.04
+   0.   100.    87.44 100.   100.   100.   100.   100.   100.    29.74]
+[07/02 14:34:03] ScanNet INFO: Test [161]/[312] cloud
+[07/02 14:34:23] ScanNet INFO: [161]/[312] cloud,  test_oa , test_macc, test_miou: 87.81 88.87 76.99, 
+iou per cls is: [ 85.18  92.77   0.     0.    89.12  58.33 100.    48.99  64.28  92.61
+ 100.   100.    86.52 100.   100.   100.   100.   100.   100.    21.97]
+[07/02 14:34:23] ScanNet INFO: Test [162]/[312] cloud
+[07/02 14:34:34] ScanNet INFO: [162]/[312] cloud,  test_oa , test_macc, test_miou: 90.01 85.13 81.68, 
+iou per cls is: [ 87.62  94.19   0.   100.    95.46  93.66 100.    42.47  77.72  71.64
+ 100.   100.    70.43 100.   100.   100.   100.   100.   100.     0.44]
+[07/02 14:34:34] ScanNet INFO: Test [163]/[312] cloud
+[07/02 14:34:43] ScanNet INFO: [163]/[312] cloud,  test_oa , test_macc, test_miou: 80.53 78.06 72.59, 
+iou per cls is: [ 72.05  90.35   0.   100.    97.88  95.04 100.    60.3   36.56  29.
+   0.   100.    61.59 100.   100.   100.   100.   100.   100.     9.12]
+[07/02 14:34:43] ScanNet INFO: Test [164]/[312] cloud
+[07/02 14:34:49] ScanNet INFO: [164]/[312] cloud,  test_oa , test_macc, test_miou: 91.21 90.88 78.38, 
+iou per cls is: [ 82.8   91.33   0.05   0.    94.85  89.68   0.    91.74  74.02  95.5
+ 100.   100.    74.3  100.   100.   100.   100.   100.   100.    73.35]
+[07/02 14:34:49] ScanNet INFO: Test [165]/[312] cloud
+[07/02 14:34:54] ScanNet INFO: [165]/[312] cloud,  test_oa , test_macc, test_miou: 94.88 95.76 94.35, 
+iou per cls is: [ 87.62  96.68  93.83 100.   100.   100.   100.   100.   100.   100.
+ 100.    74.06 100.   100.    89.8  100.   100.    45.08 100.   100.  ]
+[07/02 14:34:54] ScanNet INFO: Test [166]/[312] cloud
+[07/02 14:35:00] ScanNet INFO: [166]/[312] cloud,  test_oa , test_macc, test_miou: 92.70 95.43 88.52, 
+iou per cls is: [ 87.95  94.44  89.54 100.   100.   100.   100.     0.   100.   100.
+ 100.    55.83 100.   100.    87.33 100.   100.    55.35 100.   100.  ]
+[07/02 14:35:00] ScanNet INFO: Test [167]/[312] cloud
+[07/02 14:35:06] ScanNet INFO: [167]/[312] cloud,  test_oa , test_macc, test_miou: 96.77 99.13 98.55, 
+iou per cls is: [ 97.2   92.37 100.   100.    96.09 100.    85.32 100.   100.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.   100.  ]
+[07/02 14:35:06] ScanNet INFO: Test [168]/[312] cloud
+[07/02 14:35:07] ScanNet INFO: [168]/[312] cloud,  test_oa , test_macc, test_miou: 96.71 94.21 93.28, 
+iou per cls is: [ 97.43  96.55 100.   100.    97.37 100.    91.24  77.06   8.78 100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.    97.14]
+[07/02 14:35:07] ScanNet INFO: Test [169]/[312] cloud
+[07/02 14:35:17] ScanNet INFO: [169]/[312] cloud,  test_oa , test_macc, test_miou: 95.17 95.59 84.67, 
+iou per cls is: [ 88.55  94.2  100.   100.    95.46 100.    94.11  80.7   59.77 100.
+ 100.   100.     0.   100.   100.   100.   100.   100.     0.    80.66]
+[07/02 14:35:17] ScanNet INFO: Test [170]/[312] cloud
+[07/02 14:35:58] ScanNet INFO: [170]/[312] cloud,  test_oa , test_macc, test_miou: 92.13 94.21 51.61, 
+iou per cls is: [ 72.52  94.27   0.   100.    93.31   0.    83.02  46.9   42.22   0.
+ 100.     0.     0.     0.     0.   100.   100.   100.   100.     0.  ]
+[07/02 14:35:58] ScanNet INFO: Test [171]/[312] cloud
+[07/02 14:36:43] ScanNet INFO: [171]/[312] cloud,  test_oa , test_macc, test_miou: 91.03 89.88 82.65, 
+iou per cls is: [ 69.07  94.8   15.31 100.    91.42 100.    86.62 100.    60.38 100.
+ 100.   100.     0.   100.   100.   100.   100.   100.   100.    35.48]
+[07/02 14:36:43] ScanNet INFO: Test [172]/[312] cloud
+[07/02 14:36:47] ScanNet INFO: [172]/[312] cloud,  test_oa , test_macc, test_miou: 82.67 84.07 66.65, 
+iou per cls is: [ 69.02  90.09   0.13 100.    98.25  97.79  93.72   0.   100.     0.
+   0.   100.    83.17 100.     0.   100.   100.   100.   100.     0.88]
+[07/02 14:36:47] ScanNet INFO: Test [173]/[312] cloud
+[07/02 14:36:49] ScanNet INFO: [173]/[312] cloud,  test_oa , test_macc, test_miou: 70.78 81.82 68.37, 
+iou per cls is: [ 47.54  91.78  44.64 100.     0.   100.     0.73  61.73 100.   100.
+   0.   100.   100.    85.68 100.   100.   100.    35.35 100.     0.  ]
+[07/02 14:36:49] ScanNet INFO: Test [174]/[312] cloud
+[07/02 14:36:52] ScanNet INFO: [174]/[312] cloud,  test_oa , test_macc, test_miou: 72.57 81.21 64.66, 
+iou per cls is: [ 78.04  88.     0.   100.    86.98 100.     0.     0.    86.52  31.36
+   0.   100.    22.37 100.   100.   100.   100.   100.   100.     0.  ]
+[07/02 14:36:52] ScanNet INFO: Test [175]/[312] cloud
+[07/02 14:36:59] ScanNet INFO: [175]/[312] cloud,  test_oa , test_macc, test_miou: 89.14 89.26 82.63, 
+iou per cls is: [ 59.4   96.97 100.   100.    98.29  95.84  96.31   1.15   4.61   0.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.   100.  ]
+[07/02 14:36:59] ScanNet INFO: Test [176]/[312] cloud
+[07/02 14:37:10] ScanNet INFO: [176]/[312] cloud,  test_oa , test_macc, test_miou: 93.80 93.81 83.51, 
+iou per cls is: [ 83.98  97.   100.   100.    97.92  95.31  95.91 100.     0.     0.
+   0.   100.   100.   100.   100.   100.   100.   100.   100.   100.  ]
+[07/02 14:37:10] ScanNet INFO: Test [177]/[312] cloud
+[07/02 14:37:15] ScanNet INFO: [177]/[312] cloud,  test_oa , test_macc, test_miou: 71.56 84.93 64.25, 
+iou per cls is: [ 48.74  81.99  34.53 100.     0.   100.   100.    82.79  64.04   0.
+ 100.     0.   100.   100.   100.     0.    84.69  21.04 100.    67.22]
+[07/02 14:37:15] ScanNet INFO: Test [178]/[312] cloud
+[07/02 14:37:19] ScanNet INFO: [178]/[312] cloud,  test_oa , test_macc, test_miou: 90.08 84.20 66.77, 
+iou per cls is: [ 89.23  95.86  72.34 100.    99.72   0.    87.32   0.     0.   100.
+ 100.    69.03   0.   100.    30.94 100.   100.    42.84 100.    48.18]
+[07/02 14:37:19] ScanNet INFO: Test [179]/[312] cloud
+[07/02 14:37:22] ScanNet INFO: [179]/[312] cloud,  test_oa , test_macc, test_miou: 90.57 88.03 75.64, 
+iou per cls is: [ 92.7   94.94  70.22 100.   100.   100.    89.32   0.   100.   100.
+ 100.    70.4    0.   100.    35.55 100.   100.    38.19 100.    21.46]
+[07/02 14:37:22] ScanNet INFO: Test [180]/[312] cloud
+[07/02 14:37:24] ScanNet INFO: [180]/[312] cloud,  test_oa , test_macc, test_miou: 86.60 94.39 93.26, 
+iou per cls is: [ 80.    95.82 100.   100.   100.   100.   100.    12.67 100.   100.
+ 100.   100.   100.   100.   100.   100.    96.85  94.06 100.    85.85]
+[07/02 14:37:24] ScanNet INFO: Test [181]/[312] cloud
+[07/02 14:37:25] ScanNet INFO: [181]/[312] cloud,  test_oa , test_macc, test_miou: 96.44 93.90 93.55, 
+iou per cls is: [ 94.51  97.1  100.   100.   100.   100.   100.     4.29 100.   100.
+ 100.   100.   100.   100.   100.   100.    94.59  93.   100.    87.59]
+[07/02 14:37:25] ScanNet INFO: Test [182]/[312] cloud
+[07/02 14:37:28] ScanNet INFO: [182]/[312] cloud,  test_oa , test_macc, test_miou: 97.22 93.93 93.57, 
+iou per cls is: [ 95.9   97.23 100.   100.   100.   100.   100.     0.94 100.   100.
+ 100.   100.   100.   100.   100.   100.    95.87  95.43 100.    86.03]
+[07/02 14:37:28] ScanNet INFO: Test [183]/[312] cloud
+[07/02 14:37:31] ScanNet INFO: [183]/[312] cloud,  test_oa , test_macc, test_miou: 91.60 90.88 88.60, 
+iou per cls is: [ 50.19  97.08 100.   100.    89.17   0.    98.42 100.    47.33  89.75
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.   100.  ]
+[07/02 14:37:31] ScanNet INFO: Test [184]/[312] cloud
+[07/02 14:37:37] ScanNet INFO: [184]/[312] cloud,  test_oa , test_macc, test_miou: 93.01 96.85 89.61, 
+iou per cls is: [ 58.22  97.32   0.   100.    95.58 100.    98.82 100.    51.91  90.35
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.   100.  ]
+[07/02 14:37:37] ScanNet INFO: Test [185]/[312] cloud
+[07/02 14:37:46] ScanNet INFO: [185]/[312] cloud,  test_oa , test_macc, test_miou: 92.05 97.12 84.89, 
+iou per cls is: [ 56.09  95.52   0.   100.    95.53 100.    98.64 100.    62.49  89.61
+ 100.   100.     0.   100.   100.   100.   100.   100.   100.   100.  ]
+[07/02 14:37:46] ScanNet INFO: Test [186]/[312] cloud
+[07/02 14:37:49] ScanNet INFO: [186]/[312] cloud,  test_oa , test_macc, test_miou: 92.23 94.16 82.67, 
+iou per cls is: [ 98.23  95.9  100.   100.     0.    66.26  81.14 100.   100.   100.
+ 100.   100.     0.   100.   100.   100.   100.   100.   100.    11.83]
+[07/02 14:37:49] ScanNet INFO: Test [187]/[312] cloud
+[07/02 14:37:51] ScanNet INFO: [187]/[312] cloud,  test_oa , test_macc, test_miou: 88.40 88.23 66.51, 
+iou per cls is: [ 89.07  93.22   0.   100.     0.    73.34  65.17   0.     0.   100.
+ 100.   100.     0.   100.   100.   100.   100.   100.   100.     9.41]
+[07/02 14:37:51] ScanNet INFO: Test [188]/[312] cloud
+[07/02 14:37:56] ScanNet INFO: [188]/[312] cloud,  test_oa , test_macc, test_miou: 92.41 94.56 73.19, 
+iou per cls is: [ 98.25  95.19   0.   100.     0.    70.24  86.89   0.   100.   100.
+ 100.   100.     0.   100.   100.   100.   100.   100.   100.    13.13]
+[07/02 14:37:56] ScanNet INFO: Test [189]/[312] cloud
+[07/02 14:38:03] ScanNet INFO: [189]/[312] cloud,  test_oa , test_macc, test_miou: 72.72 84.65 70.63, 
+iou per cls is: [ 33.8   95.76   0.   100.    83.94 100.     0.    61.34   2.23   0.
+ 100.   100.    60.02 100.   100.   100.   100.   100.   100.    75.47]
+[07/02 14:38:03] ScanNet INFO: Test [190]/[312] cloud
+[07/02 14:38:20] ScanNet INFO: [190]/[312] cloud,  test_oa , test_macc, test_miou: 90.70 87.75 66.44, 
+iou per cls is: [ 87.21  90.45   0.     0.    26.12  95.96  53.41 100.     0.    94.75
+   0.   100.     0.    95.09 100.   100.   100.   100.   100.    85.75]
+[07/02 14:38:20] ScanNet INFO: Test [191]/[312] cloud
+[07/02 14:38:36] ScanNet INFO: [191]/[312] cloud,  test_oa , test_macc, test_miou: 92.42 88.30 66.95, 
+iou per cls is: [ 90.35  90.89   0.     0.    34.99  86.91  65.91 100.     0.    92.7
+   0.   100.     0.    91.89 100.   100.   100.   100.   100.    85.28]
+[07/02 14:38:36] ScanNet INFO: Test [192]/[312] cloud
+[07/02 14:38:52] ScanNet INFO: [192]/[312] cloud,  test_oa , test_macc, test_miou: 93.01 88.40 72.31, 
+iou per cls is: [ 92.05  90.55   0.     0.    35.03  94.7   64.66 100.   100.    92.31
+   0.   100.     0.    95.61 100.   100.   100.   100.   100.    81.21]
+[07/02 14:38:52] ScanNet INFO: Test [193]/[312] cloud
+[07/02 14:38:53] ScanNet INFO: [193]/[312] cloud,  test_oa , test_macc, test_miou: 85.46 90.27 72.75, 
+iou per cls is: [ 76.11  96.32  72.67 100.     0.     0.     0.    83.64 100.   100.
+ 100.   100.   100.   100.   100.   100.   100.     0.77 100.    25.42]
+[07/02 14:38:53] ScanNet INFO: Test [194]/[312] cloud
+[07/02 14:38:54] ScanNet INFO: [194]/[312] cloud,  test_oa , test_macc, test_miou: 81.64 90.33 73.02, 
+iou per cls is: [ 73.74  95.72  78.64 100.     0.     0.     0.    81.85 100.   100.
+ 100.   100.   100.   100.   100.   100.   100.    18.89 100.    11.56]
+[07/02 14:38:54] ScanNet INFO: Test [195]/[312] cloud
+[07/02 14:38:56] ScanNet INFO: [195]/[312] cloud,  test_oa , test_macc, test_miou: 85.03 89.04 71.29, 
+iou per cls is: [ 80.94  92.4   78.44 100.     0.     0.    43.03  78.52 100.   100.
+ 100.   100.     0.   100.   100.   100.   100.    28.83 100.    23.7 ]
+[07/02 14:38:56] ScanNet INFO: Test [196]/[312] cloud
+[07/02 14:39:07] ScanNet INFO: [196]/[312] cloud,  test_oa , test_macc, test_miou: 94.67 95.42 94.03, 
+iou per cls is: [ 93.73  92.22 100.   100.    94.22 100.    93.27  55.94  65.96 100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.    85.34]
+[07/02 14:39:07] ScanNet INFO: Test [197]/[312] cloud
+[07/02 14:39:18] ScanNet INFO: [197]/[312] cloud,  test_oa , test_macc, test_miou: 91.43 90.09 83.57, 
+iou per cls is: [ 90.77  83.03 100.   100.    93.6  100.    93.27  56.36  53.69 100.
+   0.   100.   100.   100.   100.   100.   100.   100.   100.     0.67]
+[07/02 14:39:18] ScanNet INFO: Test [198]/[312] cloud
+[07/02 14:39:31] ScanNet INFO: [198]/[312] cloud,  test_oa , test_macc, test_miou: 93.12 95.26 93.88, 
+iou per cls is: [ 89.85  88.75 100.   100.    95.31 100.    96.99  61.48  69.37 100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.    75.86]
+[07/02 14:39:31] ScanNet INFO: Test [199]/[312] cloud
+[07/02 14:39:38] ScanNet INFO: [199]/[312] cloud,  test_oa , test_macc, test_miou: 93.55 94.76 88.04, 
+iou per cls is: [ 91.05  96.24 100.   100.    88.07 100.    83.06  72.31  44.87 100.
+ 100.   100.     0.   100.   100.   100.   100.   100.   100.    85.12]
+[07/02 14:39:38] ScanNet INFO: Test [200]/[312] cloud
+[07/02 14:39:42] ScanNet INFO: [200]/[312] cloud,  test_oa , test_macc, test_miou: 90.22 88.40 82.16, 
+iou per cls is: [ 85.95  94.11 100.   100.    92.54 100.    69.94  50.04  25.59 100.
+ 100.   100.     0.   100.   100.   100.   100.   100.   100.    25.  ]
+[07/02 14:39:42] ScanNet INFO: Test [201]/[312] cloud
+[07/02 14:39:48] ScanNet INFO: [201]/[312] cloud,  test_oa , test_macc, test_miou: 94.50 91.91 90.06, 
+iou per cls is: [ 94.77  93.45 100.   100.    93.29 100.    73.48  93.27  81.62 100.
+ 100.   100.     0.   100.   100.   100.   100.   100.   100.    71.39]
+[07/02 14:39:48] ScanNet INFO: Test [202]/[312] cloud
+[07/02 14:39:56] ScanNet INFO: [202]/[312] cloud,  test_oa , test_macc, test_miou: 79.77 75.42 61.48, 
+iou per cls is: [ 82.89  83.01   0.    91.11  17.13   0.     0.    38.96   0.    61.95
+ 100.   100.   100.    54.5  100.   100.   100.   100.   100.     0.  ]
+[07/02 14:39:56] ScanNet INFO: Test [203]/[312] cloud
+[07/02 14:40:05] ScanNet INFO: [203]/[312] cloud,  test_oa , test_macc, test_miou: 76.64 73.07 53.33, 
+iou per cls is: [ 76.1   74.5   13.94  85.89  47.17   0.    27.76   0.     0.13  86.14
+ 100.     0.     0.    55.04 100.   100.   100.   100.   100.     0.  ]
+[07/02 14:40:05] ScanNet INFO: Test [204]/[312] cloud
+[07/02 14:40:11] ScanNet INFO: [204]/[312] cloud,  test_oa , test_macc, test_miou: 76.16 80.02 66.83, 
+iou per cls is: [ 64.87  92.81  81.72 100.     0.   100.   100.    52.65  85.72 100.
+   5.85 100.   100.     0.   100.    43.89  88.98  51.8    0.    68.38]
+[07/02 14:40:11] ScanNet INFO: Test [205]/[312] cloud
+[07/02 14:40:15] ScanNet INFO: [205]/[312] cloud,  test_oa , test_macc, test_miou: 73.10 78.08 59.63, 
+iou per cls is: [ 71.55  86.7   80.87 100.     0.   100.   100.    65.11  70.24   0.
+  40.37 100.   100.     0.   100.    35.22  91.16  22.02   0.    29.43]
+[07/02 14:40:15] ScanNet INFO: Test [206]/[312] cloud
+[07/02 14:40:18] ScanNet INFO: [206]/[312] cloud,  test_oa , test_macc, test_miou: 72.65 77.28 63.87, 
+iou per cls is: [ 70.45  89.32   0.   100.   100.   100.   100.    71.94  65.59 100.
+  33.2  100.   100.     0.   100.    39.39  96.32   6.39   0.     4.72]
+[07/02 14:40:18] ScanNet INFO: Test [207]/[312] cloud
+[07/02 14:40:27] ScanNet INFO: [207]/[312] cloud,  test_oa , test_macc, test_miou: 92.02 95.23 82.61, 
+iou per cls is: [ 81.6   92.64  75.49 100.    91.01  93.3    0.    84.29  78.19  93.35
+ 100.   100.    85.7  100.     0.   100.   100.   100.   100.    76.59]
+[07/02 14:40:27] ScanNet INFO: Test [208]/[312] cloud
+[07/02 14:40:37] ScanNet INFO: [208]/[312] cloud,  test_oa , test_macc, test_miou: 90.62 94.29 82.18, 
+iou per cls is: [ 84.57  91.7   74.57 100.    93.95  93.43   0.    68.49  84.56   0.
+ 100.   100.    83.75 100.   100.   100.   100.   100.   100.    68.49]
+[07/02 14:40:37] ScanNet INFO: Test [209]/[312] cloud
+[07/02 14:40:48] ScanNet INFO: [209]/[312] cloud,  test_oa , test_macc, test_miou: 92.62 95.42 87.26, 
+iou per cls is: [ 90.3   92.9   66.08 100.    74.23  91.59   0.    84.92  95.05  85.69
+ 100.   100.    84.7  100.   100.   100.   100.   100.   100.    79.66]
+[07/02 14:40:48] ScanNet INFO: Test [210]/[312] cloud
+[07/02 14:41:01] ScanNet INFO: [210]/[312] cloud,  test_oa , test_macc, test_miou: 86.54 88.82 71.02, 
+iou per cls is: [ 80.6   96.12  67.84   0.     0.    88.46  31.5   64.1   49.28 100.
+ 100.     0.   100.   100.   100.   100.   100.   100.   100.    42.51]
+[07/02 14:41:01] ScanNet INFO: Test [211]/[312] cloud
+[07/02 14:41:10] ScanNet INFO: [211]/[312] cloud,  test_oa , test_macc, test_miou: 79.51 84.34 60.88, 
+iou per cls is: [ 76.29  91.87  45.92 100.     0.    93.06   9.07  59.71   7.6  100.
+ 100.     0.     0.     0.   100.   100.   100.   100.   100.    33.99]
+[07/02 14:41:10] ScanNet INFO: Test [212]/[312] cloud
+[07/02 14:41:15] ScanNet INFO: [212]/[312] cloud,  test_oa , test_macc, test_miou: 89.29 95.22 64.16, 
+iou per cls is: [ 88.74  88.54   0.   100.     0.   100.    96.93   0.   100.   100.
+  33.76   0.     0.     0.   100.   100.   100.   100.   100.    75.26]
+[07/02 14:41:15] ScanNet INFO: Test [213]/[312] cloud
+[07/02 14:41:22] ScanNet INFO: [213]/[312] cloud,  test_oa , test_macc, test_miou: 70.81 92.62 73.45, 
+iou per cls is: [ 23.98  93.95   0.   100.    87.29 100.    61.88   0.     2.33  99.52
+ 100.   100.     0.   100.   100.   100.   100.   100.   100.   100.  ]
+[07/02 14:41:22] ScanNet INFO: Test [214]/[312] cloud
+[07/02 14:41:25] ScanNet INFO: [214]/[312] cloud,  test_oa , test_macc, test_miou: 87.60 91.67 78.40, 
+iou per cls is: [ 47.02  96.54 100.   100.    85.78 100.    79.81  42.65   0.   100.
+ 100.   100.     0.   100.   100.   100.   100.   100.   100.    16.26]
+[07/02 14:41:25] ScanNet INFO: Test [215]/[312] cloud
+[07/02 14:41:34] ScanNet INFO: [215]/[312] cloud,  test_oa , test_macc, test_miou: 97.13 99.67 94.23, 
+iou per cls is: [ 92.21  97.51 100.   100.   100.   100.   100.     0.   100.    94.84
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.   100.  ]
+[07/02 14:41:34] ScanNet INFO: Test [216]/[312] cloud
+[07/02 14:41:40] ScanNet INFO: [216]/[312] cloud,  test_oa , test_macc, test_miou: 93.52 92.48 86.55, 
+iou per cls is: [ 88.    95.45   0.   100.    95.82 100.    91.95   0.    86.69 100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.    73.12]
+[07/02 14:41:40] ScanNet INFO: Test [217]/[312] cloud
+[07/02 14:41:47] ScanNet INFO: [217]/[312] cloud,  test_oa , test_macc, test_miou: 91.07 92.08 80.58, 
+iou per cls is: [ 81.82  94.24   0.   100.    93.44 100.    89.35   0.    77.94 100.
+   0.   100.   100.   100.   100.   100.   100.   100.   100.    74.8 ]
+[07/02 14:41:47] ScanNet INFO: Test [218]/[312] cloud
+[07/02 14:41:52] ScanNet INFO: [218]/[312] cloud,  test_oa , test_macc, test_miou: 89.87 92.92 91.03, 
+iou per cls is: [ 74.47  94.9  100.   100.    95.15 100.    94.75   0.05  79.93 100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.    81.37]
+[07/02 14:41:52] ScanNet INFO: Test [219]/[312] cloud
+[07/02 14:41:59] ScanNet INFO: [219]/[312] cloud,  test_oa , test_macc, test_miou: 76.49 77.39 47.18, 
+iou per cls is: [ 68.94  88.56  60.81   0.    73.65   0.    50.18  43.33  41.09 100.
+   0.     9.23   0.     0.     7.82 100.   100.   100.   100.     0.  ]
+[07/02 14:41:59] ScanNet INFO: Test [220]/[312] cloud
+[07/02 14:42:06] ScanNet INFO: [220]/[312] cloud,  test_oa , test_macc, test_miou: 80.36 78.21 58.79, 
+iou per cls is: [ 76.75  92.36  59.59 100.    75.49   0.    32.31  61.21  67.92   0.
+   0.    10.12   0.   100.   100.   100.   100.   100.   100.     0.  ]
+[07/02 14:42:06] ScanNet INFO: Test [221]/[312] cloud
+[07/02 14:42:13] ScanNet INFO: [221]/[312] cloud,  test_oa , test_macc, test_miou: 78.18 81.75 57.72, 
+iou per cls is: [ 69.79  88.74  61.63   0.    74.35   0.    43.79  52.19  49.7  100.
+   0.    14.24   0.   100.   100.   100.   100.   100.   100.     0.  ]
+[07/02 14:42:13] ScanNet INFO: Test [222]/[312] cloud
+[07/02 14:42:18] ScanNet INFO: [222]/[312] cloud,  test_oa , test_macc, test_miou: 94.46 94.72 91.56, 
+iou per cls is: [ 88.05  97.84  71.91 100.    85.62 100.    92.09 100.   100.   100.
+ 100.    58.58 100.   100.    67.39 100.   100.    69.7  100.   100.  ]
+[07/02 14:42:18] ScanNet INFO: Test [223]/[312] cloud
+[07/02 14:42:20] ScanNet INFO: [223]/[312] cloud,  test_oa , test_macc, test_miou: 93.50 94.85 86.58, 
+iou per cls is: [ 93.29  97.59  73.61 100.    64.15 100.    83.97 100.   100.   100.
+ 100.    76.3  100.   100.    70.48 100.   100.    72.13 100.     0.  ]
+[07/02 14:42:20] ScanNet INFO: Test [224]/[312] cloud
+[07/02 14:42:29] ScanNet INFO: [224]/[312] cloud,  test_oa , test_macc, test_miou: 77.53 78.84 64.24, 
+iou per cls is: [ 71.54  81.43   0.   100.    86.81  90.51  54.51   0.    33.79 100.
+  52.55 100.     0.    10.51 100.   100.   100.   100.   100.     3.06]
+[07/02 14:42:29] ScanNet INFO: Test [225]/[312] cloud
+[07/02 14:42:41] ScanNet INFO: [225]/[312] cloud,  test_oa , test_macc, test_miou: 76.34 78.39 54.80, 
+iou per cls is: [ 65.46  82.22   0.     0.    88.42  95.45  46.69   0.    42.08   0.
+  65.47 100.     0.    10.28 100.   100.   100.   100.   100.     0.  ]
+[07/02 14:42:41] ScanNet INFO: Test [226]/[312] cloud
+[07/02 14:42:55] ScanNet INFO: [226]/[312] cloud,  test_oa , test_macc, test_miou: 78.41 72.95 54.03, 
+iou per cls is: [ 70.02  86.8    5.74   0.    91.5   94.38  48.86   0.    48.39 100.
+  34.98   0.     0.     0.   100.   100.   100.   100.   100.     0.  ]
+[07/02 14:42:55] ScanNet INFO: Test [227]/[312] cloud
+[07/02 14:42:57] ScanNet INFO: [227]/[312] cloud,  test_oa , test_macc, test_miou: 80.42 94.15 80.98, 
+iou per cls is: [ 48.05  94.07 100.   100.    91.15   0.    86.26 100.     0.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.     0.  ]
+[07/02 14:42:57] ScanNet INFO: Test [228]/[312] cloud
+[07/02 14:43:00] ScanNet INFO: [228]/[312] cloud,  test_oa , test_macc, test_miou: 82.61 94.16 83.68, 
+iou per cls is: [  0.    95.46 100.   100.    86.96   0.    90.45 100.   100.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.     0.7 ]
+[07/02 14:43:00] ScanNet INFO: Test [229]/[312] cloud
+[07/02 14:43:06] ScanNet INFO: [229]/[312] cloud,  test_oa , test_macc, test_miou: 89.48 94.26 78.80, 
+iou per cls is: [  0.    94.9  100.     0.    93.23   0.    87.57 100.   100.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.     0.34]
+[07/02 14:43:06] ScanNet INFO: Test [230]/[312] cloud
+[07/02 14:43:08] ScanNet INFO: [230]/[312] cloud,  test_oa , test_macc, test_miou: 97.78 99.00 98.62, 
+iou per cls is: [ 98.96  97.4  100.   100.    96.66 100.    82.02 100.   100.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.    97.41]
+[07/02 14:43:08] ScanNet INFO: Test [231]/[312] cloud
+[07/02 14:43:32] ScanNet INFO: [231]/[312] cloud,  test_oa , test_macc, test_miou: 73.86 88.82 70.08, 
+iou per cls is: [ 59.06  93.     0.   100.    95.28   0.    91.36  14.69  69.52 100.
+   0.   100.     0.   100.   100.   100.   100.   100.   100.    78.61]
+[07/02 14:43:32] ScanNet INFO: Test [232]/[312] cloud
+[07/02 14:43:55] ScanNet INFO: [232]/[312] cloud,  test_oa , test_macc, test_miou: 78.92 88.63 65.15, 
+iou per cls is: [ 65.49  91.81   0.   100.    95.2  100.    89.17  14.52  70.18   0.
+   0.   100.   100.     0.   100.     0.   100.   100.   100.    76.71]
+[07/02 14:43:55] ScanNet INFO: Test [233]/[312] cloud
+[07/02 14:44:11] ScanNet INFO: [233]/[312] cloud,  test_oa , test_macc, test_miou: 89.82 90.28 63.72, 
+iou per cls is: [ 86.31  92.37   0.   100.    59.37 100.    55.02   0.     0.   100.
+ 100.     0.     0.   100.   100.   100.   100.     0.   100.    81.28]
+[07/02 14:44:11] ScanNet INFO: Test [234]/[312] cloud
+[07/02 14:44:29] ScanNet INFO: [234]/[312] cloud,  test_oa , test_macc, test_miou: 92.43 94.41 83.29, 
+iou per cls is: [ 84.24  97.04 100.   100.    90.84 100.    93.54   0.11   0.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.     0.  ]
+[07/02 14:44:29] ScanNet INFO: Test [235]/[312] cloud
+[07/02 14:44:46] ScanNet INFO: [235]/[312] cloud,  test_oa , test_macc, test_miou: 85.17 86.23 58.88, 
+iou per cls is: [ 85.78  93.66  74.95   0.    66.36   0.    59.55  86.18   0.     0.
+  11.14 100.     0.   100.   100.   100.   100.   100.   100.     0.  ]
+[07/02 14:44:46] ScanNet INFO: Test [236]/[312] cloud
+[07/02 14:45:03] ScanNet INFO: [236]/[312] cloud,  test_oa , test_macc, test_miou: 81.60 80.86 52.78, 
+iou per cls is: [ 81.96  94.5   76.73   0.    22.04   0.    44.72  85.62   0.     0.
+  24.18   0.    25.77 100.   100.   100.   100.   100.   100.     0.  ]
+[07/02 14:45:03] ScanNet INFO: Test [237]/[312] cloud
+[07/02 14:45:19] ScanNet INFO: [237]/[312] cloud,  test_oa , test_macc, test_miou: 82.67 79.77 56.20, 
+iou per cls is: [ 85.56  95.11  73.52   0.     6.54   0.    40.96  72.01 100.     0.
+  37.58   0.    12.81 100.   100.   100.   100.   100.   100.     0.  ]
+[07/02 14:45:19] ScanNet INFO: Test [238]/[312] cloud
+[07/02 14:45:22] ScanNet INFO: [238]/[312] cloud,  test_oa , test_macc, test_miou: 77.41 82.59 59.41, 
+iou per cls is: [ 76.03  90.35   0.     0.    81.55   0.    10.53 100.     0.   100.
+   0.   100.     0.    74.79 100.   100.   100.   100.   100.    54.86]
+[07/02 14:45:22] ScanNet INFO: Test [239]/[312] cloud
+[07/02 14:45:25] ScanNet INFO: [239]/[312] cloud,  test_oa , test_macc, test_miou: 69.07 80.49 57.69, 
+iou per cls is: [ 78.08  83.6    0.     0.    88.68   0.     0.   100.     0.   100.
+   0.   100.     0.    76.36 100.   100.   100.   100.   100.    27.15]
+[07/02 14:45:25] ScanNet INFO: Test [240]/[312] cloud
+[07/02 14:45:35] ScanNet INFO: [240]/[312] cloud,  test_oa , test_macc, test_miou: 86.18 81.29 74.54, 
+iou per cls is: [ 75.92  92.32   0.   100.    85.7  100.     0.    73.5    0.    89.44
+ 100.   100.    85.77 100.     8.18 100.   100.   100.   100.    80.05]
+[07/02 14:45:35] ScanNet INFO: Test [241]/[312] cloud
+[07/02 14:45:59] ScanNet INFO: [241]/[312] cloud,  test_oa , test_macc, test_miou: 79.28 88.10 79.64, 
+iou per cls is: [ 62.54  91.93  75.96 100.    86.74 100.    33.58  27.43  51.71 100.
+ 100.   100.     0.   100.   100.   100.   100.   100.   100.    62.88]
+[07/02 14:45:59] ScanNet INFO: Test [242]/[312] cloud
+[07/02 14:46:38] ScanNet INFO: [242]/[312] cloud,  test_oa , test_macc, test_miou: 86.63 72.61 65.94, 
+iou per cls is: [ 88.3   94.1   93.18  95.22  67.5   88.28  31.14  70.64  13.8  100.
+   0.   100.    11.3   35.53 100.    84.3   95.7   22.77  95.56  31.52]
+[07/02 14:46:38] ScanNet INFO: Test [243]/[312] cloud
+[07/02 14:47:08] ScanNet INFO: [243]/[312] cloud,  test_oa , test_macc, test_miou: 91.77 80.08 75.13, 
+iou per cls is: [ 90.56  92.87  94.26  95.39  72.5   87.11  50.76  78.07  41.42 100.
+  12.61 100.    81.18  71.33 100.    79.33  92.17  29.58  91.11  42.3 ]
+[07/02 14:47:08] ScanNet INFO: Test [244]/[312] cloud
+[07/02 14:47:30] ScanNet INFO: [244]/[312] cloud,  test_oa , test_macc, test_miou: 90.67 82.36 73.62, 
+iou per cls is: [ 90.29  94.64  95.01  92.07  74.85  83.88  49.    87.36  42.76 100.
+   0.   100.    73.41  60.01   0.   100.   100.   100.   100.    29.17]
+[07/02 14:47:30] ScanNet INFO: Test [245]/[312] cloud
+[07/02 14:47:41] ScanNet INFO: [245]/[312] cloud,  test_oa , test_macc, test_miou: 78.57 85.60 75.30, 
+iou per cls is: [ 67.95  97.27 100.   100.    93.31  94.86  27.85  15.27 100.   100.
+   5.74 100.     0.   100.   100.   100.   100.   100.   100.     3.73]
+[07/02 14:47:41] ScanNet INFO: Test [246]/[312] cloud
+[07/02 14:47:53] ScanNet INFO: [246]/[312] cloud,  test_oa , test_macc, test_miou: 92.16 90.72 87.44, 
+iou per cls is: [ 93.38  95.11 100.   100.    92.88  96.44  44.05  22.42 100.   100.
+  64.12 100.   100.   100.   100.   100.   100.   100.   100.    40.5 ]
+[07/02 14:47:53] ScanNet INFO: Test [247]/[312] cloud
+[07/02 14:48:00] ScanNet INFO: [247]/[312] cloud,  test_oa , test_macc, test_miou: 77.57 80.35 74.90, 
+iou per cls is: [ 64.78  78.88  31.15  79.71  72.41 100.   100.    71.7   97.93  26.27
+   0.   100.    70.48 100.   100.   100.   100.   100.   100.     4.62]
+[07/02 14:48:00] ScanNet INFO: Test [248]/[312] cloud
+[07/02 14:48:08] ScanNet INFO: [248]/[312] cloud,  test_oa , test_macc, test_miou: 81.42 82.93 69.44, 
+iou per cls is: [ 69.92  80.03   0.    87.07  68.01 100.   100.     0.38  96.18   0.
+   0.   100.    74.   100.   100.   100.   100.   100.   100.    13.21]
+[07/02 14:48:08] ScanNet INFO: Test [249]/[312] cloud
+[07/02 14:48:11] ScanNet INFO: [249]/[312] cloud,  test_oa , test_macc, test_miou: 92.65 93.87 81.31, 
+iou per cls is: [ 87.54  93.74  87.72 100.    85.5  100.    90.46 100.     0.   100.
+ 100.    80.86 100.     0.    84.36 100.   100.    70.58 100.    45.38]
+[07/02 14:48:11] ScanNet INFO: Test [250]/[312] cloud
+[07/02 14:48:14] ScanNet INFO: [250]/[312] cloud,  test_oa , test_macc, test_miou: 90.92 93.26 89.08, 
+iou per cls is: [ 85.77  92.98  87.88 100.    75.73 100.    51.56 100.   100.   100.
+ 100.    84.47 100.   100.    86.43 100.   100.    65.51 100.    51.17]
+[07/02 14:48:14] ScanNet INFO: Test [251]/[312] cloud
+[07/02 14:48:19] ScanNet INFO: [251]/[312] cloud,  test_oa , test_macc, test_miou: 94.48 92.25 85.05, 
+iou per cls is: [ 89.31  94.61  84.24 100.    92.55  87.07  95.04   0.   100.   100.
+ 100.    79.38 100.   100.    93.5  100.   100.    36.33 100.    48.9 ]
+[07/02 14:48:19] ScanNet INFO: Test [252]/[312] cloud
+[07/02 14:48:22] ScanNet INFO: [252]/[312] cloud,  test_oa , test_macc, test_miou: 80.36 82.68 73.51, 
+iou per cls is: [ 55.54  93.43  85.46  83.5    0.    92.94 100.   100.     0.   100.
+   0.   100.   100.    55.72 100.   100.   100.   100.   100.     3.7 ]
+[07/02 14:48:22] ScanNet INFO: Test [253]/[312] cloud
+[07/02 14:48:45] ScanNet INFO: [253]/[312] cloud,  test_oa , test_macc, test_miou: 90.02 88.11 74.93, 
+iou per cls is: [ 88.41  85.73  39.46 100.    93.09 100.     0.     0.    94.69 100.
+ 100.     0.    57.41 100.   100.   100.   100.   100.   100.    39.87]
+[07/02 14:48:45] ScanNet INFO: Test [254]/[312] cloud
+[07/02 14:49:14] ScanNet INFO: [254]/[312] cloud,  test_oa , test_macc, test_miou: 89.05 91.13 82.86, 
+iou per cls is: [ 87.03  85.83  37.79 100.    93.53 100.     0.    79.22  90.95 100.
+ 100.   100.    55.35 100.   100.   100.   100.   100.   100.    27.59]
+[07/02 14:49:14] ScanNet INFO: Test [255]/[312] cloud
+[07/02 14:49:21] ScanNet INFO: [255]/[312] cloud,  test_oa , test_macc, test_miou: 99.04 99.81 99.58, 
+iou per cls is: [ 98.3   98.68 100.   100.    97.5  100.    97.05 100.   100.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.   100.  ]
+[07/02 14:49:21] ScanNet INFO: Test [256]/[312] cloud
+[07/02 14:49:29] ScanNet INFO: [256]/[312] cloud,  test_oa , test_macc, test_miou: 97.84 99.57 99.18, 
+iou per cls is: [ 93.98  97.38 100.   100.    95.29 100.    96.99 100.   100.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.   100.  ]
+[07/02 14:49:29] ScanNet INFO: Test [257]/[312] cloud
+[07/02 14:49:36] ScanNet INFO: [257]/[312] cloud,  test_oa , test_macc, test_miou: 99.12 99.83 99.66, 
+iou per cls is: [ 98.38  98.56 100.   100.    97.52 100.    98.79 100.   100.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.   100.  ]
+[07/02 14:49:36] ScanNet INFO: Test [258]/[312] cloud
+[07/02 14:49:41] ScanNet INFO: [258]/[312] cloud,  test_oa , test_macc, test_miou: 93.02 90.90 82.29, 
+iou per cls is: [ 92.43  90.9   43.42  87.49  79.07 100.   100.    97.22  86.52   0.
+ 100.   100.    44.86 100.   100.   100.   100.   100.   100.    23.81]
+[07/02 14:49:41] ScanNet INFO: Test [259]/[312] cloud
+[07/02 14:49:45] ScanNet INFO: [259]/[312] cloud,  test_oa , test_macc, test_miou: 99.08 99.73 99.38, 
+iou per cls is: [ 99.4   99.2  100.   100.    96.24 100.    92.66 100.   100.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.   100.  ]
+[07/02 14:49:45] ScanNet INFO: Test [260]/[312] cloud
+[07/02 14:49:57] ScanNet INFO: [260]/[312] cloud,  test_oa , test_macc, test_miou: 92.53 91.01 89.14, 
+iou per cls is: [ 88.92  88.49  70.43 100.    98.51 100.   100.    89.44  90.39 100.
+   0.   100.    76.78 100.   100.   100.   100.   100.   100.    79.85]
+[07/02 14:49:57] ScanNet INFO: Test [261]/[312] cloud
+[07/02 14:50:18] ScanNet INFO: [261]/[312] cloud,  test_oa , test_macc, test_miou: 92.59 95.21 78.21, 
+iou per cls is: [ 89.14  90.74  72.81 100.    98.31   0.     0.    71.15  80.76   0.
+ 100.   100.    75.37 100.   100.   100.   100.   100.   100.    85.83]
+[07/02 14:50:18] ScanNet INFO: Test [262]/[312] cloud
+[07/02 14:50:19] ScanNet INFO: [262]/[312] cloud,  test_oa , test_macc, test_miou: 71.57 74.93 64.79, 
+iou per cls is: [ 70.61  81.34   0.27 100.    87.54 100.     0.     0.    23.11   0.
+ 100.   100.    32.98 100.   100.   100.   100.   100.   100.     0.  ]
+[07/02 14:50:19] ScanNet INFO: Test [263]/[312] cloud
+[07/02 14:50:19] ScanNet INFO: [263]/[312] cloud,  test_oa , test_macc, test_miou: 95.05 93.43 91.36, 
+iou per cls is: [ 91.14  95.93  85.49 100.   100.   100.   100.    90.54 100.   100.
+  29.79 100.   100.   100.   100.    98.8   96.99  80.6   95.89  62.12]
+[07/02 14:50:19] ScanNet INFO: Test [264]/[312] cloud
+[07/02 14:50:20] ScanNet INFO: [264]/[312] cloud,  test_oa , test_macc, test_miou: 90.10 88.73 82.80, 
+iou per cls is: [ 92.46  95.76   0.   100.   100.   100.   100.    90.67 100.   100.
+  26.88   0.   100.   100.   100.    98.65  94.32  84.82  96.05  76.42]
+[07/02 14:50:20] ScanNet INFO: Test [265]/[312] cloud
+[07/02 14:50:22] ScanNet INFO: [265]/[312] cloud,  test_oa , test_macc, test_miou: 89.91 89.00 83.36, 
+iou per cls is: [ 92.72  96.38   0.   100.   100.   100.   100.    87.42 100.   100.
+  46.35   0.   100.   100.   100.    98.61  96.5   77.39  96.6   75.15]
+[07/02 14:50:22] ScanNet INFO: Test [266]/[312] cloud
+[07/02 14:50:38] ScanNet INFO: [266]/[312] cloud,  test_oa , test_macc, test_miou: 91.15 92.21 90.20, 
+iou per cls is: [ 78.3   96.54   0.   100.    83.89 100.    80.6   93.21 100.   100.
+ 100.   100.    71.47 100.   100.   100.   100.   100.   100.   100.  ]
+[07/02 14:50:38] ScanNet INFO: Test [267]/[312] cloud
+[07/02 14:50:48] ScanNet INFO: [267]/[312] cloud,  test_oa , test_macc, test_miou: 90.47 96.46 82.69, 
+iou per cls is: [ 85.85  94.85 100.   100.    80.   100.    65.82  59.62   0.   100.
+ 100.   100.    67.63 100.   100.   100.   100.   100.   100.     0.  ]
+[07/02 14:50:48] ScanNet INFO: Test [268]/[312] cloud
+[07/02 14:50:58] ScanNet INFO: [268]/[312] cloud,  test_oa , test_macc, test_miou: 79.22 84.93 79.84, 
+iou per cls is: [ 63.42  94.48  53.23 100.   100.   100.   100.   100.    39.65 100.
+   0.38  52.66 100.   100.    87.3  100.   100.    17.37 100.    88.28]
+[07/02 14:50:58] ScanNet INFO: Test [269]/[312] cloud
+[07/02 14:51:18] ScanNet INFO: [269]/[312] cloud,  test_oa , test_macc, test_miou: 71.54 74.45 58.89, 
+iou per cls is: [ 57.24  91.01  33.66 100.    70.82 100.    90.91  16.54  26.75   0.
+   0.27  26.29   0.   100.    77.02 100.   100.     0.08 100.    87.13]
+[07/02 14:51:18] ScanNet INFO: Test [270]/[312] cloud
+[07/02 14:51:20] ScanNet INFO: [270]/[312] cloud,  test_oa , test_macc, test_miou: 88.30 89.78 87.32, 
+iou per cls is: [ 69.69  96.96   0.   100.    86.04 100.    93.74 100.   100.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.     0.  ]
+[07/02 14:51:20] ScanNet INFO: Test [271]/[312] cloud
+[07/02 14:51:21] ScanNet INFO: [271]/[312] cloud,  test_oa , test_macc, test_miou: 92.31 89.69 82.56, 
+iou per cls is: [ 87.32  97.13   0.   100.    74.49 100.    92.36 100.     0.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.     0.  ]
+[07/02 14:51:21] ScanNet INFO: Test [272]/[312] cloud
+[07/02 14:52:01] ScanNet INFO: [272]/[312] cloud,  test_oa , test_macc, test_miou: 83.32 87.31 63.57, 
+iou per cls is: [ 43.3   97.11   0.   100.     0.   100.   100.    41.46   7.63 100.
+   0.     0.     0.   100.   100.   100.   100.   100.   100.    81.93]
+[07/02 14:52:01] ScanNet INFO: Test [273]/[312] cloud
+[07/02 14:52:39] ScanNet INFO: [273]/[312] cloud,  test_oa , test_macc, test_miou: 85.38 81.58 42.88, 
+iou per cls is: [ 52.    96.28   0.   100.     0.   100.    49.24  58.85  11.97   0.
+   0.     0.     0.     0.   100.     0.   100.     2.36 100.    86.87]
+[07/02 14:52:39] ScanNet INFO: Test [274]/[312] cloud
+[07/02 14:53:16] ScanNet INFO: [274]/[312] cloud,  test_oa , test_macc, test_miou: 87.39 84.52 51.16, 
+iou per cls is: [ 56.99  97.15   0.   100.     0.     0.     0.    50.69  19.33 100.
+   0.    48.63   0.   100.     0.   100.   100.    62.85 100.    87.63]
+[07/02 14:53:16] ScanNet INFO: Test [275]/[312] cloud
+[07/02 14:53:17] ScanNet INFO: [275]/[312] cloud,  test_oa , test_macc, test_miou: 92.71 92.99 92.18, 
+iou per cls is: [ 86.93  96.19 100.   100.    91.22 100.    90.78  74.22   4.17 100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.   100.  ]
+[07/02 14:53:17] ScanNet INFO: Test [276]/[312] cloud
+[07/02 14:53:18] ScanNet INFO: [276]/[312] cloud,  test_oa , test_macc, test_miou: 94.06 92.51 91.81, 
+iou per cls is: [ 89.52  95.5  100.   100.    89.19 100.    93.01  68.88   0.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.   100.  ]
+[07/02 14:53:18] ScanNet INFO: Test [277]/[312] cloud
+[07/02 14:53:24] ScanNet INFO: [277]/[312] cloud,  test_oa , test_macc, test_miou: 94.72 93.00 81.76, 
+iou per cls is: [ 93.4   94.3    0.     0.   100.   100.    75.44  88.17 100.   100.
+   0.   100.   100.   100.   100.   100.   100.   100.   100.    83.93]
+[07/02 14:53:24] ScanNet INFO: Test [278]/[312] cloud
+[07/02 14:53:30] ScanNet INFO: [278]/[312] cloud,  test_oa , test_macc, test_miou: 95.54 93.72 82.85, 
+iou per cls is: [ 93.86  95.78   0.   100.   100.   100.    87.92  91.34 100.   100.
+   0.   100.     0.   100.   100.   100.   100.   100.   100.    88.07]
+[07/02 14:53:30] ScanNet INFO: Test [279]/[312] cloud
+[07/02 14:53:46] ScanNet INFO: [279]/[312] cloud,  test_oa , test_macc, test_miou: 95.19 92.39 76.70, 
+iou per cls is: [ 94.82  95.01   0.     0.   100.   100.    66.88  88.91 100.   100.
+   0.   100.     0.   100.   100.   100.   100.   100.   100.    88.4 ]
+[07/02 14:53:46] ScanNet INFO: Test [280]/[312] cloud
+[07/02 14:53:50] ScanNet INFO: [280]/[312] cloud,  test_oa , test_macc, test_miou: 98.40 98.82 98.58, 
+iou per cls is: [ 96.98  97.88 100.   100.   100.   100.   100.    96.91 100.   100.
+ 100.   100.   100.   100.   100.   100.    96.5   97.18 100.    86.2 ]
+[07/02 14:53:50] ScanNet INFO: Test [281]/[312] cloud
+[07/02 14:53:53] ScanNet INFO: [281]/[312] cloud,  test_oa , test_macc, test_miou: 98.51 98.71 98.49, 
+iou per cls is: [ 97.27  97.92 100.   100.   100.   100.   100.    99.26 100.   100.
+ 100.   100.   100.   100.   100.   100.    96.25  96.83 100.    82.23]
+[07/02 14:53:53] ScanNet INFO: Test [282]/[312] cloud
+[07/02 14:53:56] ScanNet INFO: [282]/[312] cloud,  test_oa , test_macc, test_miou: 97.66 98.72 97.79, 
+iou per cls is: [ 96.    97.73 100.   100.   100.   100.   100.    90.5  100.   100.
+ 100.   100.   100.   100.   100.   100.    92.35  98.34 100.    80.88]
+[07/02 14:53:56] ScanNet INFO: Test [283]/[312] cloud
+[07/02 14:54:00] ScanNet INFO: [283]/[312] cloud,  test_oa , test_macc, test_miou: 89.62 92.66 90.52, 
+iou per cls is: [ 66.28  92.75 100.   100.    99.49 100.    97.83   0.    67.88 100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.    86.08]
+[07/02 14:54:00] ScanNet INFO: Test [284]/[312] cloud
+[07/02 14:54:04] ScanNet INFO: [284]/[312] cloud,  test_oa , test_macc, test_miou: 76.20 96.13 85.70, 
+iou per cls is: [  5.93  97.08  29.87 100.    95.26  88.48  97.44 100.   100.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.     0.  ]
+[07/02 14:54:04] ScanNet INFO: Test [285]/[312] cloud
+[07/02 14:54:08] ScanNet INFO: [285]/[312] cloud,  test_oa , test_macc, test_miou: 64.95 94.18 82.58, 
+iou per cls is: [ 14.52  93.96   7.28 100.    79.84  62.82  93.92 100.   100.    99.34
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.     0.  ]
+[07/02 14:54:08] ScanNet INFO: Test [286]/[312] cloud
+[07/02 14:54:09] ScanNet INFO: [286]/[312] cloud,  test_oa , test_macc, test_miou: 80.97 81.02 63.91, 
+iou per cls is: [ 71.6   93.91  88.43 100.     0.     0.   100.    28.79   0.   100.
+ 100.   100.   100.   100.   100.     0.    95.06  60.98  20.48  18.89]
+[07/02 14:54:09] ScanNet INFO: Test [287]/[312] cloud
+[07/02 14:54:10] ScanNet INFO: [287]/[312] cloud,  test_oa , test_macc, test_miou: 83.56 74.64 72.88, 
+iou per cls is: [ 79.84  93.32  88.19 100.   100.   100.   100.    14.5    0.   100.
+   0.   100.   100.   100.   100.   100.    94.62  61.46  25.73   0.  ]
+[07/02 14:54:10] ScanNet INFO: Test [288]/[312] cloud
+[07/02 14:54:10] ScanNet INFO: [288]/[312] cloud,  test_oa , test_macc, test_miou: 80.40 79.90 63.01, 
+iou per cls is: [ 75.28  93.22  88.58 100.   100.   100.   100.    26.68   0.     0.
+   0.18 100.   100.   100.   100.     0.    93.92  61.92  20.36   0.  ]
+[07/02 14:54:10] ScanNet INFO: Test [289]/[312] cloud
+[07/02 14:54:16] ScanNet INFO: [289]/[312] cloud,  test_oa , test_macc, test_miou: 83.59 82.06 66.73, 
+iou per cls is: [ 77.22  89.17   0.    92.09  97.12 100.   100.    78.68  84.8   19.29
+   0.     0.    49.53  81.77 100.     0.   100.   100.   100.    64.85]
+[07/02 14:54:16] ScanNet INFO: Test [290]/[312] cloud
+[07/02 14:54:21] ScanNet INFO: [290]/[312] cloud,  test_oa , test_macc, test_miou: 87.29 91.80 78.77, 
+iou per cls is: [ 89.08  85.58   0.    93.27  93.56 100.   100.     0.   100.     9.11
+ 100.   100.    64.02  77.93 100.   100.   100.   100.   100.    62.83]
+[07/02 14:54:21] ScanNet INFO: Test [291]/[312] cloud
+[07/02 14:54:28] ScanNet INFO: [291]/[312] cloud,  test_oa , test_macc, test_miou: 89.48 93.13 69.85, 
+iou per cls is: [ 86.8   87.46   0.    85.58  91.46 100.   100.     0.   100.    39.49
+ 100.     0.    73.42  73.57 100.   100.   100.     0.   100.    59.26]
+[07/02 14:54:28] ScanNet INFO: Test [292]/[312] cloud
+[07/02 14:54:40] ScanNet INFO: [292]/[312] cloud,  test_oa , test_macc, test_miou: 93.99 89.77 76.64, 
+iou per cls is: [ 94.9   91.3    0.    89.84  95.15 100.   100.     0.   100.    34.64
+ 100.   100.    62.52  92.98 100.     0.   100.   100.   100.    71.46]
+[07/02 14:54:40] ScanNet INFO: Test [293]/[312] cloud
+[07/02 14:54:56] ScanNet INFO: [293]/[312] cloud,  test_oa , test_macc, test_miou: 85.85 87.61 64.36, 
+iou per cls is: [ 76.    88.21  81.33   0.    86.46   0.    75.56  83.54 100.     0.
+ 100.   100.     0.    96.02   0.   100.   100.   100.   100.     0.  ]
+[07/02 14:54:56] ScanNet INFO: Test [294]/[312] cloud
+[07/02 14:55:23] ScanNet INFO: [294]/[312] cloud,  test_oa , test_macc, test_miou: 83.49 85.40 60.46, 
+iou per cls is: [ 63.34  91.42  64.95   0.54  83.31  58.87  90.54  66.2    0.     0.
+ 100.     0.     0.    90.07 100.   100.   100.   100.   100.     0.04]
+[07/02 14:55:23] ScanNet INFO: Test [295]/[312] cloud
+[07/02 14:55:52] ScanNet INFO: [295]/[312] cloud,  test_oa , test_macc, test_miou: 85.37 86.32 62.10, 
+iou per cls is: [ 73.29  90.74  84.51   0.02  86.05  58.13  87.49  81.92   0.     0.
+   0.   100.   100.    79.93   0.   100.   100.   100.   100.     0.  ]
+[07/02 14:55:52] ScanNet INFO: Test [296]/[312] cloud
+[07/02 14:55:58] ScanNet INFO: [296]/[312] cloud,  test_oa , test_macc, test_miou: 73.83 82.14 49.44, 
+iou per cls is: [ 73.64  66.46   0.    77.14   0.     0.   100.     1.58  69.95   0.
+   0.   100.     0.     0.   100.   100.   100.   100.   100.     0.  ]
+[07/02 14:55:58] ScanNet INFO: Test [297]/[312] cloud
+[07/02 14:56:04] ScanNet INFO: [297]/[312] cloud,  test_oa , test_macc, test_miou: 73.97 87.06 53.55, 
+iou per cls is: [ 66.86  62.87   0.    74.92   0.   100.   100.     0.    65.88   0.
+   0.   100.     0.     0.   100.   100.   100.   100.   100.     0.38]
+[07/02 14:56:04] ScanNet INFO: Test [298]/[312] cloud
+[07/02 14:56:13] ScanNet INFO: [298]/[312] cloud,  test_oa , test_macc, test_miou: 75.96 88.81 56.21, 
+iou per cls is: [ 77.88  67.91   0.    78.31 100.   100.   100.     0.     0.     0.
+   0.   100.     0.     0.   100.   100.   100.   100.   100.     0.  ]
+[07/02 14:56:13] ScanNet INFO: Test [299]/[312] cloud
+[07/02 14:56:21] ScanNet INFO: [299]/[312] cloud,  test_oa , test_macc, test_miou: 71.86 78.68 55.67, 
+iou per cls is: [ 72.84  65.28   0.    74.62 100.   100.   100.     0.03   0.     0.
+   0.   100.     0.     0.   100.   100.   100.   100.   100.     0.55]
+[07/02 14:56:21] ScanNet INFO: Test [300]/[312] cloud
+[07/02 14:56:28] ScanNet INFO: [300]/[312] cloud,  test_oa , test_macc, test_miou: 81.22 79.55 67.35, 
+iou per cls is: [ 74.    91.14  50.87  97.21  94.93 100.    87.32  32.98  74.47 100.
+   0.     0.     0.   100.   100.   100.    36.8  100.   100.     7.24]
+[07/02 14:56:28] ScanNet INFO: Test [301]/[312] cloud
+[07/02 14:56:36] ScanNet INFO: [301]/[312] cloud,  test_oa , test_macc, test_miou: 79.56 83.65 75.28, 
+iou per cls is: [ 61.93  86.22  24.73 100.    94.2  100.     0.     2.21  97.29  61.79
+ 100.   100.    52.73 100.   100.   100.   100.   100.   100.    24.53]
+[07/02 14:56:36] ScanNet INFO: Test [302]/[312] cloud
+[07/02 14:56:43] ScanNet INFO: [302]/[312] cloud,  test_oa , test_macc, test_miou: 72.44 86.04 71.68, 
+iou per cls is: [ 41.16  81.37  17.6    0.    92.05 100.     0.    73.09  92.98  34.49
+ 100.   100.    41.27 100.   100.   100.   100.   100.   100.    59.64]
+[07/02 14:56:43] ScanNet INFO: Test [303]/[312] cloud
+[07/02 14:56:49] ScanNet INFO: [303]/[312] cloud,  test_oa , test_macc, test_miou: 79.12 88.32 74.65, 
+iou per cls is: [ 58.04  92.6   15.17 100.    93.72 100.     0.     0.06  90.78   0.
+ 100.   100.    60.37 100.   100.   100.   100.   100.   100.    82.18]
+[07/02 14:56:49] ScanNet INFO: Test [304]/[312] cloud
+[07/02 14:56:51] ScanNet INFO: [304]/[312] cloud,  test_oa , test_macc, test_miou: 98.38 99.39 99.20, 
+iou per cls is: [ 93.38  96.05 100.   100.   100.    97.59  97.   100.   100.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.   100.  ]
+[07/02 14:56:51] ScanNet INFO: Test [305]/[312] cloud
+[07/02 14:56:54] ScanNet INFO: [305]/[312] cloud,  test_oa , test_macc, test_miou: 96.95 99.34 99.00, 
+iou per cls is: [ 95.34  90.68 100.   100.   100.    94.46  99.44 100.   100.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.   100.  ]
+[07/02 14:56:54] ScanNet INFO: Test [306]/[312] cloud
+[07/02 14:56:58] ScanNet INFO: [306]/[312] cloud,  test_oa , test_macc, test_miou: 86.89 96.02 89.23, 
+iou per cls is: [ 87.15  72.21 100.     0.   100.    88.8   36.51 100.   100.   100.
+ 100.   100.   100.   100.   100.   100.   100.   100.   100.   100.  ]
+[07/02 14:56:58] ScanNet INFO: Test [307]/[312] cloud
+[07/02 14:56:59] ScanNet INFO: [307]/[312] cloud,  test_oa , test_macc, test_miou: 97.68 93.52 93.04, 
+iou per cls is: [ 96.1   97.48 100.   100.   100.   100.   100.    89.46 100.   100.
+   0.   100.   100.   100.   100.    98.71  98.73 100.    95.97  84.39]
+[07/02 14:56:59] ScanNet INFO: Test [308]/[312] cloud
+[07/02 14:57:01] ScanNet INFO: [308]/[312] cloud,  test_oa , test_macc, test_miou: 90.01 91.80 75.02, 
+iou per cls is: [ 86.36  95.25   0.   100.     0.   100.   100.    72.35 100.   100.
+ 100.   100.     0.     0.   100.    98.66  97.59 100.    95.73  54.5 ]
+[07/02 14:57:01] ScanNet INFO: Test [309]/[312] cloud
+[07/02 14:57:02] ScanNet INFO: [309]/[312] cloud,  test_oa , test_macc, test_miou: 90.24 93.02 87.44, 
+iou per cls is: [ 96.12  93.66 100.   100.   100.   100.   100.    82.24 100.   100.
+ 100.   100.   100.     0.   100.     0.    96.73 100.    95.32  84.76]
+[07/02 14:57:02] ScanNet INFO: Test [310]/[312] cloud
+[07/02 14:57:10] ScanNet INFO: [310]/[312] cloud,  test_oa , test_macc, test_miou: 89.26 88.42 66.96, 
+iou per cls is: [ 87.07  92.31  90.64 100.     0.   100.    25.01  97.87 100.     0.
+   0.    79.07   0.   100.     0.   100.   100.   100.   100.    67.19]
+[07/02 14:57:10] ScanNet INFO: Test [311]/[312] cloud
+[07/02 14:57:17] ScanNet INFO: [311]/[312] cloud,  test_oa , test_macc, test_miou: 90.53 92.23 66.16, 
+iou per cls is: [ 88.85  95.78  91.79 100.     0.     0.     3.2  100.   100.     0.
+ 100.    80.22   0.   100.     0.   100.   100.   100.   100.    63.32]
+[07/02 14:57:17] ScanNet INFO:  Please select and zip all the files (DON'T INCLUDE THE FOLDER) in results/scannet/val/pointnext-l-20p-OTOC and submit it to Scannet Benchmark https://kaldir.vc.in.tum.de/scannet_benchmark/. 
+[07/02 14:57:17] ScanNet INFO: Best ckpt @E73,  test_oa , test_macc, test_miou: 87.22 72.29 64.83, 
+iou per cls is: [80.24 93.73 57.81 77.09 86.6  77.52 70.88 52.52 56.44 79.34 10.55 54.93
+ 58.52 69.94 42.24 57.45 87.26 52.45 81.41 49.66]
